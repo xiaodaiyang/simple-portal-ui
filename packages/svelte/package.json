@@ -1,0 +1,45 @@
+{
+  "name": "@simple-portal-ui/svelte",
+  "version": "1.0.0",
+  "description": "Svelte 5 component bindings for Simple Portal UI — runes, snippets and types powered by the shared design tokens.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "svelte": "./dist/index.js",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "svelte": ">=5.0.0"
+  },
+  "dependencies": {
+    "@simple-portal-ui/core": "1.0.0"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/emit-types.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "svelte",
+    "svelte5",
+    "ui-kit",
+    "admin-dashboard",
+    "design-system",
+    "simple-portal-ui"
+  ]
+}

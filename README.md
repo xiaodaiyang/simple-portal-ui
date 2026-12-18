@@ -6,11 +6,34 @@ A dependency-free admin portal UI kit — design tokens, 11 component groups, an
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-1e5eff)](LICENSE)
 [![Dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-06a561)](#设计原则)
+[![Frameworks](https://img.shields.io/badge/bindings-Vue%203%20%C2%B7%20React%20%C2%B7%20Svelte%205-7b4dff)](#多框架支持--framework-bindings)
 [![Version](https://img.shields.io/badge/version-1.0.0-333752)](package.json)
 
 - 在线文档：https://xiaodaiyang.github.io/simple-portal-ui/docs/index.html
 - 在线示例：https://xiaodaiyang.github.io/simple-portal-ui/pages/dashboard.html
 - 仓库地址：https://github.com/xiaodaiyang/simple-portal-ui
+
+---
+
+## 界面预览
+
+![Simple Portal UI — Dashboard](assets/screenshots/dashboard.png)
+
+| 数据分析看板 | 报表中心 |
+| --- | --- |
+| ![Analytics dashboard](assets/screenshots/analytics.png) | ![Reports](assets/screenshots/reports.png) |
+| 商品管理 | 收件箱会话 |
+| ![Products](assets/screenshots/products.png) | ![Inbox](assets/screenshots/inbox.png) |
+| 设计 Token 与色板 | 导航布局变体 |
+| ![Design tokens](assets/screenshots/tokens.png) | ![Navigation variations](assets/screenshots/variations.png) |
+| 组件文档 | 移动端适配 |
+| ![Component documentation](assets/screenshots/components.png) | ![Mobile layout](assets/screenshots/mobile.png) |
+
+框架绑定示例（React / Vue 3 / Svelte 5 运行同一套订单工作台，支持筛选、排序、分页、增删改查与 Toast 反馈）：
+
+| React 18 / 19 | Vue 3 | Svelte 5 |
+| --- | --- | --- |
+| ![React example](assets/screenshots/react-example.png) | ![Vue example](assets/screenshots/vue-example.png) | ![Svelte example](assets/screenshots/svelte-example.png) |
 
 ---
 
@@ -21,6 +44,7 @@ Simple Portal UI 将一套现代后台设计系统（Modernize 风格）完整�
 - 学习后台设计系统如何从设计 Token 逐层落到组件与页面
 - 作为内部管理系统、原型或静态站点的样式与页面基础
 - 作为设计稿还原的参考实现，对照 Figma 中的结构、尺寸与配色
+- 通过官方 Vue 3、React、Svelte 5 绑定，在主流前端框架中直接复用同一套设计系统与交互组件
 
 文档站的内容与 Figma 文件的六个分区一一对应：Components、Colors、Typography、Icons & Illustrations、Designed Pages、Design Variations。
 
@@ -35,6 +59,73 @@ Simple Portal UI 将一套现代后台设计系统（Modernize 风格）完整�
 | 可读性优先 | 源码按功能拆分为小模块，命名统一为 `spui-` 前缀 + BEM 风格，便于逐行阅读 |
 
 ---
+
+## 多框架支持 · Framework bindings
+
+Simple Portal UI 以“一套设计系统、多种运行时”的方式组织：根目录的原生实现是参考基准，同时提供 **Vue 3、React、Svelte 5** 三个官方组件绑定包。三者与原生版共享同一份设计 Token、样式表与图标集（`@simple-portal-ui/core`），组件 API 按各框架习惯封装（`v-model`、受控 props、runes / snippets），因此可以在任意主流前端技术栈中获得一致的视觉效果与交互体验。未提供独立绑定的框架可直接使用核心样式表与 `data-spui-*` 数据属性。
+
+| 运行时 | 包名 | 状态 | 在线示例 |
+| --- | --- | --- | --- |
+| 原生 HTML / CSS / JS | 仓库根目录 `dist/` | 参考实现（34 个页面） | [pages/dashboard.html](https://xiaodaiyang.github.io/simple-portal-ui/pages/dashboard.html) |
+| React 18 / 19 | `@simple-portal-ui/react` | 官方绑定（20 个组件 + TypeScript） | [examples/react](https://xiaodaiyang.github.io/simple-portal-ui/examples/react/dist/index.html) |
+| Vue 3.4+ | `@simple-portal-ui/vue` | 官方绑定（SFC + `v-model` + 插件） | [examples/vue](https://xiaodaiyang.github.io/simple-portal-ui/examples/vue/dist/index.html) |
+| Svelte 5 | `@simple-portal-ui/svelte` | 官方绑定（runes + snippets） | [examples/svelte](https://xiaodaiyang.github.io/simple-portal-ui/examples/svelte/dist/index.html) |
+
+**共享内核** — `packages/core`（`@simple-portal-ui/core`）由根目录构建脚本同步输出：
+
+| 入口 | 文件 | 说明 |
+| --- | --- | --- |
+| `@simple-portal-ui/core/css` | `simple-portal-ui.css` | 设计 Token 与全部组件样式 |
+| `@simple-portal-ui/core/icons` | `icons.mjs` | 181 个图标与 31 张插画的 ESM 数据 |
+| `@simple-portal-ui/core/charts` | `spui-charts.js` | 声明式 SVG 图表运行时 |
+
+**React**
+
+```tsx
+import '@simple-portal-ui/react/style.css';
+import { SpButton, SpModal, ToastProvider, useToast } from '@simple-portal-ui/react';
+
+function App() {
+  const { toast } = useToast(); // 需在 <ToastProvider> 内使用
+  return <SpButton icon="plus" onClick={() => toast('Order created')}>New order</SpButton>;
+}
+
+export default () => <ToastProvider><App /></ToastProvider>;
+```
+
+**Vue 3**
+
+```vue
+<script setup lang="ts">
+import '@simple-portal-ui/vue/style.css';
+import { SpButton, SpModal, useToast } from '@simple-portal-ui/vue';
+import { ref } from 'vue';
+
+const open = ref(false);
+const { toast } = useToast();
+</script>
+
+<template>
+  <SpButton icon="plus" @click="open = true">New order</SpButton>
+  <SpModal v-model:open="open" title="New order">…</SpModal>
+</template>
+```
+
+**Svelte 5**
+
+```svelte
+<script lang="ts">
+  import '@simple-portal-ui/svelte/style.css';
+  import { SpButton, SpModal, SpToastHost, toast } from '@simple-portal-ui/svelte';
+  let open = $state(false);
+</script>
+
+<SpButton icon="plus" onclick={() => (open = true)}>New order</SpButton>
+<SpModal bind:open title="New order">…</SpModal>
+<SpToastHost />
+```
+
+完整 API 对照、组件清单与各框架运行说明见文档站 [Frameworks](docs/frameworks.html)。三个示例应用均为零额外依赖的 Vite 单页应用，源码位于 `examples/{react,vue,svelte}`。
 
 ## 快速开始
 
@@ -69,12 +160,18 @@ Simple Portal UI 将一套现代后台设计系统（Modernize 风格）完整�
 
 ```bash
 npm run dev      # 构建并启动本地预览：http://localhost:5173
-npm run build    # 重新生成 dist/、docs/、pages/ 与根目录 index.html
+npm run build    # 重新生成 dist/、docs/、pages/ 与根目录 index.html（并同步 packages/core）
 npm run clean    # 清理生成物并重新构建
+
+# 多框架绑定与示例应用（首次执行前需 npm install 安装工作区依赖）
+npm run build:frameworks   # 构建 @simple-portal-ui/{react,vue,svelte}
+npm run build:examples     # 构建 examples/{react,vue,svelte} → dist/（构建产物已提交）
+npm run build:all          # 依次执行以上全部
 ```
 
 - 文档站：`http://localhost:5173/docs/index.html`
 - 页面示例：`http://localhost:5173/pages/dashboard.html`
+- 框架示例：`http://localhost:5173/examples/react/dist/index.html`（Vue / Svelte 同理）
 
 ---
 
@@ -104,14 +201,25 @@ simple-portal-ui/
 │   └── docs/                  文档站模板
 ├── docs/                      文档站（生成物）
 ├── pages/                     页面示例（生成物）
-├── assets/img/                logo 与 favicon
+├── packages/                  多框架绑定（npm workspaces）
+│   ├── core/                  @simple-portal-ui/core   共享样式、图标与图表运行时
+│   ├── react/                 @simple-portal-ui/react  React 18/19 组件库 + 类型声明
+│   ├── vue/                   @simple-portal-ui/vue    Vue 3 SFC 组件库 + 类型声明
+│   └── svelte/                @simple-portal-ui/svelte Svelte 5 组件库 + 类型声明
+├── examples/                  各框架可交互示例应用（构建产物已提交，可直接在线访问）
+│   ├── react/                 Vite + React 订单工作台
+│   ├── vue/                   Vite + Vue 3 订单工作台
+│   └── svelte/                Vite + Svelte 5 订单工作台
+├── assets/
+│   ├── img/                   logo 与 favicon
+│   └── screenshots/           README 预览截图
 ├── .github/                   Issue / PR 模板与 Pages 工作流
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
 
-`dist/`、`docs/`、`pages/` 与根目录 `index.html` 均为构建产物，请修改 `src/` 或 `tools/` 后执行 `npm run build`，不要直接编辑产物。
+`dist/`、`docs/`、`pages/`、根目录 `index.html` 与 `packages/core/dist/` 均为页面与核心样式构建产物，请修改 `src/` 或 `tools/` 后执行 `npm run build`，不要直接编辑产物。
 
 ---
 
@@ -288,6 +396,10 @@ SPUI.charts.refresh();
 | `data-spui-accordion-trigger` | 手风琴标题按钮 | 展开 / 收起面板；容器加 `data-spui-single` 时仅保留一项展开 |
 | `data-spui-check-all="#table"` / `data-spui-check-item` | 复选框 | 全选、取消全选与半选状态同步 |
 | `data-spui-table-filter="#table"` | 搜索输入框 | 按行文本实时过滤表格 |
+| `data-spui-table-pager="#table"` + `data-page-size="5"` | `.spui-pagination` | 客户端分页：动态渲染页码、切片表格行并更新 `[data-spui-table-info]` 计数 |
+| `data-spui-chart-sets='{…}'` + `data-spui-chart-select="#chart"` | 图表容器 / 周期下拉 | 切换周期时替换图表数据、指标与图例 |
+| `data-spui-composer` / `data-spui-inbox-search` | 收件箱元素 | 发送消息追加到会话、更新预览并按关键字筛选会话 |
+| `data-spui-clear-badge` | 通知菜单按钮 | 清除通知计数 |
 | `data-spui-toast="Message"` | 任意可点击元素 | 点击后弹出成功提示 |
 | `data-spui-tooltip="Text"` + `data-spui-placement` | 任意元素 | 纯 CSS Tooltip，支持 `top` / `bottom` / `left` / `right` |
 | `data-spui-password-toggle="#input"` | 输入框后缀按钮 | 切换密码明文显示 |

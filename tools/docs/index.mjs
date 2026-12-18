@@ -2,6 +2,7 @@
 import { componentsDoc } from './components.mjs';
 import { colorsDoc, typographyDoc, iconsDoc } from './foundations.mjs';
 import { homeDoc, gettingStartedDoc, variationsDoc } from './site.mjs';
+import { frameworksDoc } from './frameworks.mjs';
 
 export const docs = {
   'docs/index.html': homeDoc(),
@@ -10,5 +11,6 @@ export const docs = {
   'docs/typography.html': typographyDoc(),
   'docs/icons.html': iconsDoc(),
   'docs/components.html': componentsDoc(),
+  'docs/frameworks.html': frameworksDoc(),
   'docs/variations.html': variationsDoc()
 };

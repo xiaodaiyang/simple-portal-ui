@@ -3,6 +3,11 @@ import { appPage, pageHeader, icon, badge, avatar, productThumb } from '../lib.m
 import { TRANSACTIONS, PRODUCTS } from '../data.mjs';
 
 const chartAttr = (cfg) => `data-spui-chart='${JSON.stringify(cfg)}'`;
+const chartSetsAttr = (sets) => `data-spui-chart-sets='${JSON.stringify(sets)}'`;
+const periodSelect = (targetId, options) => `<div class="spui-dropdown spui-chart-select" data-spui-chart-select="#${targetId}">
+              <button type="button" class="spui-dropdown__toggle" data-spui-dropdown-toggle aria-haspopup="listbox" aria-expanded="false"><span class="spui-dropdown__value">${options[0]}</span>${icon('chevron-down', { size: 20 })}</button>
+              <div class="spui-dropdown__menu" role="listbox">${options.map((o, i) => `<button type="button" class="spui-dropdown__item${i === 0 ? ' is-selected' : ''}" role="option" data-value="${o}">${o}</button>`).join('')}</div>
+            </div>`;
 
 function statStrip(stats) {
   return `<section class="spui-card spui-stat-strip" aria-label="Key metrics">
@@ -58,6 +63,26 @@ export function dashboard1Content() {
     { name: 'May 21', color: '#a1a7c4', width: 3, values: [25, 8, 5, 5, 8, 24, 25, 28, 30, 10, 18, 33] },
     { name: 'May 22', color: '#1e5eff', width: 3, values: [10, 5, 15, 10, 23, 34, 30, 37, 50, 43, 25, 32], marker: { index: 4, label: '34 Orders', sub: 'May 22, 8:00 AM' } }
   ];
+  const ordersSets = {
+    'Last 12 Hours': {
+      chart: { type: 'line', width: 769, height: 300, labels: ['4am', '5am', '6am', '7am', '8am', '9am', '10am', '11am', '12pm', '1pm', '2pm', '3pm'], series: ordersSeries, yMin: 0, yMax: 50, yTicks: 5, title: 'Orders over time' },
+      metrics: ['645', '472'], metricLabels: ['Orders on May 22', 'Orders on May 21'], legend: ['May 21', 'May 22']
+    },
+    'Last 24 Hours': {
+      chart: { type: 'line', width: 769, height: 300, labels: ['12am', '2am', '4am', '6am', '8am', '10am', '12pm', '2pm', '4pm', '6pm', '8pm', '10pm'], series: [
+        { name: 'Previous day', color: '#a1a7c4', width: 3, values: [18, 14, 12, 20, 24, 30, 36, 42, 38, 33, 28, 22] },
+        { name: 'Today', color: '#1e5eff', width: 3, values: [12, 8, 10, 18, 26, 41, 52, 48, 60, 55, 42, 30], marker: { index: 8, label: '60 Orders', sub: '4:00 PM' } }
+      ], yMin: 0, yMax: 60, yTicks: 5, title: 'Orders over the last 24 hours' },
+      metrics: ['1,284', '946'], metricLabels: ['Orders today', 'Orders previous day'], legend: ['Previous day', 'Today']
+    },
+    'Last 7 Days': {
+      chart: { type: 'line', width: 769, height: 300, labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], series: [
+        { name: 'Previous week', color: '#a1a7c4', width: 3, values: [98, 118, 126, 140, 152, 178, 160] },
+        { name: 'This week', color: '#1e5eff', width: 3, values: [120, 145, 132, 168, 190, 215, 176], marker: { index: 5, label: '215 Orders', sub: 'Saturday' } }
+      ], yMin: 0, yMax: 240, yTicks: 5, title: 'Orders over the last 7 days' },
+      metrics: ['4,820', '3,915'], metricLabels: ['Orders this week', 'Orders previous week'], legend: ['Previous week', 'This week']
+    }
+  };
   const content = `${pageHeader('Dashboard', {
     actions: `<a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="settings.html">${icon('settings-sliders', { size: 20 })}<span>Manage</span></a>`
   })}
@@ -73,17 +98,17 @@ export function dashboard1Content() {
           <section class="spui-card spui-col-9">
             <div class="spui-chart-card__head">
               <h2 class="spui-chart-card__title">Orders Over Time</h2>
-              <button type="button" class="spui-chart-dropdown">Last 12 Hours ${icon('chevron-down', { size: 20 })}</button>
+              ${periodSelect('ordersChart', ['Last 12 Hours', 'Last 24 Hours', 'Last 7 Days'])}
             </div>
             <div class="spui-chart-metrics">
-              <div><div class="spui-chart-metric__value">645</div><div class="spui-chart-metric__label">Orders on May 22</div></div>
-              <div><div class="spui-chart-metric__value">472</div><div class="spui-chart-metric__label">Orders on May 21</div></div>
+              <div><div class="spui-chart-metric__value" data-spui-metric>645</div><div class="spui-chart-metric__label" data-spui-metric-label>Orders on May 22</div></div>
+              <div><div class="spui-chart-metric__value" data-spui-metric>472</div><div class="spui-chart-metric__label" data-spui-metric-label>Orders on May 21</div></div>
               <div class="spui-chart-legend" style="margin-left:auto;align-self:flex-end">
-                <span class="spui-chart-legend__item"><span class="spui-chart-legend__swatch" style="background:#a1a7c4"></span>May 21</span>
-                <span class="spui-chart-legend__item"><span class="spui-chart-legend__swatch" style="background:#1e5eff"></span>May 22</span>
+                <span class="spui-chart-legend__item"><span class="spui-chart-legend__swatch" style="background:#a1a7c4"></span><span data-spui-legend>May 21</span></span>
+                <span class="spui-chart-legend__item"><span class="spui-chart-legend__swatch" style="background:#1e5eff"></span><span data-spui-legend>May 22</span></span>
               </div>
             </div>
-            <div class="spui-chart" ${chartAttr({ type: 'line', width: 769, height: 300, labels: ['4am', '5am', '6am', '7am', '8am', '9am', '10am', '11am', '12pm', '1pm', '2pm', '3pm'], series: ordersSeries, yMin: 0, yMax: 50, yTicks: 5, title: 'Orders over time' })}></div>
+            <div class="spui-chart" id="ordersChart" ${chartAttr(ordersSets['Last 12 Hours'].chart)} ${chartSetsAttr(ordersSets)}></div>
           </section>
 
           <section class="spui-card spui-col-3" style="padding:28px">
@@ -107,6 +132,14 @@ function dashboard1() {
 
 /* ---- 02 · Funnel & social dashboard ------------------------------------------- */
 function dashboard2() {
+  const funnelSets = {
+    'Last 7 Days': {
+      chart: { type: 'bar', width: 760, height: 280, values: [190, 140, 100, 70], labels: ['Visited Site', 'Added to Cart', 'Proceed to Checkout', 'Made a Purchase'], color: '#1e5eff', barWidth: 64, yMax: 200, grid: true, yTicks: 4, padding: { top: 20, right: 16, bottom: 34, left: 44 }, title: 'Store funnel — last 7 days' }
+    },
+    'Last 30 Days': {
+      chart: { type: 'bar', width: 760, height: 280, values: [196, 150, 112, 82], labels: ['Visited Site', 'Added to Cart', 'Proceed to Checkout', 'Made a Purchase'], color: '#1e5eff', barWidth: 64, yMax: 200, grid: true, yTicks: 4, padding: { top: 20, right: 16, bottom: 34, left: 44 }, title: 'Store funnel — last 30 days' }
+    }
+  };
   const content = `${pageHeader('Dashboard', {
     actions: `<a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="settings.html">${icon('settings-sliders', { size: 20 })}<span>Manage</span></a>`
   })}
@@ -127,9 +160,9 @@ function dashboard2() {
                 </div>
                 <p class="spui-body-sm spui-text-muted spui-mt-2">Conversion Rate: <strong class="spui-text-heading">28%</strong></p>
               </div>
-              <button type="button" class="spui-chart-dropdown">Last 7 Days ${icon('chevron-down', { size: 20 })}</button>
+              ${periodSelect('funnelChart', ['Last 7 Days', 'Last 30 Days'])}
             </div>
-            <div class="spui-chart" ${chartAttr({ type: 'bar', width: 760, height: 280, values: [190, 140, 100, 70], labels: ['Visited Site', 'Added to Cart', 'Proceed to Checkout', 'Made a Purchase'], color: '#1e5eff', barWidth: 64, yMax: 200, grid: true, yTicks: 4, padding: { top: 20, right: 16, bottom: 34, left: 44 }, title: 'Store funnel' })}></div>
+            <div class="spui-chart" id="funnelChart" ${chartAttr(funnelSets['Last 7 Days'].chart)} ${chartSetsAttr(funnelSets)}></div>
           </section>
 
           <section class="spui-card spui-col-3" style="padding:28px">
@@ -179,6 +212,15 @@ function dashboard3() {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const finance = [180, 240, 210, 320, 280, 350, 300, 420, 380, 460, 410, 520];
   const prev = [140, 180, 190, 210, 230, 250, 240, 290, 270, 310, 300, 340];
+  const financeChart = (labels, cur, old, marker) => ({ type: 'line', width: 1030, height: 290, labels, series: [
+    { name: '2025', color: '#d9e4ff', width: 3, values: old, fill: true, fillOpacity: 0.35 },
+    { name: '2026', color: '#1e5eff', width: 3, values: cur, fill: true, fillOpacity: 0.14, marker }
+  ], yMin: 0, yMax: 600, yTicks: 6, padding: { top: 24, right: 20, bottom: 34, left: 52 } });
+  const financeSets = {
+    'Last 12 Months': { chart: financeChart(months, finance, prev, { index: 4, label: '$28,540', sub: 'May 2026' }) },
+    'Last 6 Months': { chart: financeChart(months.slice(6), finance.slice(6), prev.slice(6), { index: 5, label: '$52,000', sub: 'Dec 2026' }) },
+    'Last Quarter': { chart: financeChart(months.slice(9), finance.slice(9), prev.slice(9), { index: 2, label: '$52,000', sub: 'Dec 2026' }) }
+  };
   const content = `${pageHeader('Dashboard', {
     actions: `<a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="settings.html">${icon('settings-sliders', { size: 20 })}<span>Manage</span></a>`
   })}
@@ -192,9 +234,9 @@ function dashboard3() {
                 <span class="spui-chart-legend__item"><span class="spui-chart-legend__swatch" style="background:#d9e4ff"></span>2025 Revenue</span>
               </div>
             </div>
-            <button type="button" class="spui-chart-dropdown">Last 12 Months ${icon('chevron-down', { size: 20 })}</button>
+            ${periodSelect('financeChart', ['Last 12 Months', 'Last 6 Months', 'Last Quarter'])}
           </div>
-          <div class="spui-chart" ${chartAttr({ type: 'line', width: 1030, height: 290, labels: months, series: [{ name: '2025', color: '#d9e4ff', width: 3, values: prev, fill: true, fillOpacity: 0.35 }, { name: '2026', color: '#1e5eff', width: 3, values: finance, fill: true, fillOpacity: 0.14, marker: { index: 4, label: '$28,540', sub: 'May 2026' } }], yMin: 0, yMax: 600, yTicks: 6, yFormat: (v) => '$' + v + 'k', padding: { top: 24, right: 20, bottom: 34, left: 52 }, title: 'Finance report' })}></div>
+          <div class="spui-chart" id="financeChart" ${chartAttr(financeSets['Last 12 Months'].chart)} ${chartSetsAttr(financeSets)}></div>
         </section>
 
         ${statStrip([
@@ -244,6 +286,15 @@ function dashboard4() {
   const hours = ['12 AM', '1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM', '9 PM', '10 PM', '11 PM'];
   const newUsers = [120, 180, 150, 260, 220, 320, 290, 380, 340, 420, 390, 460];
   const returning = [80, 110, 140, 120, 190, 160, 240, 200, 280, 240, 300, 270];
+  const usersChart = (labels, ret, neu, marker, yMax) => ({ type: 'line', width: 1030, height: 290, labels, series: [
+    { name: 'Returning Users', color: '#b6cbff', width: 3, values: ret, fill: true, fillOpacity: 0.18 },
+    { name: 'New Users', color: '#1e5eff', width: 3, values: neu, fill: true, fillOpacity: 0.12, marker }
+  ], yMin: 0, yMax, yTicks: 5, padding: { top: 24, right: 20, bottom: 34, left: 46 } });
+  const userSets = {
+    'Today': { chart: usersChart(hours, returning, newUsers, { index: 5, label: '320 Users', sub: '5:00 PM' }, 500) },
+    'Last 7 Days': { chart: usersChart(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], [300, 340, 320, 380, 420, 460, 510], [420, 480, 450, 520, 610, 580, 690], { index: 6, label: '690 Users', sub: 'Sunday' }, 800) },
+    'Last 30 Days': { chart: usersChart(['Week 1', 'Week 2', 'Week 3', 'Week 4'], [980, 1120, 1060, 1280], [1420, 1680, 1540, 1920], { index: 3, label: '1,920 Users', sub: 'Week 4' }, 2000) }
+  };
   const content = `${pageHeader('Dashboard', {
     actions: `<a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="settings.html">${icon('settings-sliders', { size: 20 })}<span>Manage</span></a>`
   })}
@@ -264,9 +315,9 @@ function dashboard4() {
                 <span class="spui-chart-legend__item"><span class="spui-chart-legend__swatch" style="background:#b6cbff"></span>Returning Users</span>
               </div>
             </div>
-            <button type="button" class="spui-chart-dropdown">Today ${icon('chevron-down', { size: 20 })}</button>
+            ${periodSelect('usersChart', ['Today', 'Last 7 Days', 'Last 30 Days'])}
           </div>
-          <div class="spui-chart" ${chartAttr({ type: 'line', width: 1030, height: 290, labels: hours, series: [{ name: 'Returning Users', color: '#b6cbff', width: 3, values: returning, fill: true, fillOpacity: 0.18 }, { name: 'New Users', color: '#1e5eff', width: 3, values: newUsers, fill: true, fillOpacity: 0.12, marker: { index: 5, label: '320 Users', sub: '5:00 PM' } }], yMin: 0, yMax: 500, yTicks: 5, padding: { top: 24, right: 20, bottom: 34, left: 46 }, title: 'New users by hour' })}></div>
+          <div class="spui-chart" id="usersChart" ${chartAttr(userSets['Today'].chart)} ${chartSetsAttr(userSets)}></div>
         </section>
 
         <div class="spui-row">
@@ -292,4 +343,4 @@ export const dashboardPages = {
   'pages/dashboard-4.html': dashboard4()
 };
 
-export { statStrip, transactionsCard, topProductsCard, chartAttr };
+export { statStrip, transactionsCard, topProductsCard, chartAttr, chartSetsAttr, periodSelect };

@@ -1,0 +1,43 @@
+{
+  "name": "@simple-portal-ui/react",
+  "version": "1.0.0",
+  "description": "React 18/19 component bindings for Simple Portal UI — typed, accessible and powered by the shared design tokens.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "@simple-portal-ui/core": "1.0.0"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "react",
+    "ui-kit",
+    "admin-dashboard",
+    "design-system",
+    "simple-portal-ui"
+  ]
+}

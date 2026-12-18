@@ -56,6 +56,23 @@
 
 .spui-chart-head__title { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--spui-text-heading); }
 
+.spui-chart-select { width: auto; }
+.spui-chart-select .spui-dropdown__toggle {
+  height: auto;
+  padding: 2px 4px;
+  gap: 4px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--spui-text-body);
+  font-size: 14px;
+  line-height: 20px;
+}
+.spui-chart-select .spui-dropdown__toggle:hover { color: var(--spui-text-heading); }
+.spui-chart-select.is-open .spui-dropdown__toggle,
+.spui-chart-select .spui-dropdown__toggle:focus-visible { border-color: transparent; box-shadow: none; }
+.spui-chart-select .spui-dropdown__menu { left: auto; right: 0; width: 190px; }
+
 .spui-chart-dropdown {
   display: inline-flex;
   align-items: center;

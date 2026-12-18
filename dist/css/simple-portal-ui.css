@@ -540,6 +540,14 @@ hr {
 
 .spui-topbar__toggle { display: none; }
 
+.spui-topbar .spui-topbar__dd { position: relative; width: auto; flex: none; }
+.spui-topbar__menu { left: auto; right: 0; width: 300px; padding: 8px; }
+.spui-topbar__menu-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 8px; font-size: 14px; font-weight: 600; color: var(--spui-text-heading); }
+.spui-topbar__menu .spui-dropdown__item { align-items: flex-start; }
+.spui-topbar__menu .spui-dropdown__item .spui-mail-item__preview { white-space: normal; }
+.spui-topbar__menu .spui-avatar { margin-top: 1px; }
+.spui-topbar__menu-foot { display: block; width: 100%; padding: 8px 10px 6px; border-top: 1px solid var(--spui-border); margin-top: 6px; font-size: 13px; font-weight: 500; text-align: center; color: var(--spui-color-primary); }
+
 /* ---- Shell ---------------------------------------------------------------- */
 .spui-shell {
   display: flex;
@@ -557,7 +565,7 @@ hr {
   flex-direction: column;
   justify-content: space-between;
   width: var(--spui-sidebar-width);
-  padding: 12px 16px 16px;
+  padding: 10px 16px 12px;
   overflow-y: auto;
   background: var(--spui-bg-body);
   scrollbar-width: thin;
@@ -567,7 +575,7 @@ hr {
 .spui-sidebar__nav { display: flex; flex-direction: column; gap: 2px; flex: none; }
 
 .spui-sidebar__label {
-  margin: 18px 0 6px;
+  margin: 16px 0 6px;
   padding: 0 16px;
   font-size: 13px;
   line-height: 16px;
@@ -3010,6 +3018,23 @@ body.spui-modal-open { overflow: hidden; }
 }
 
 .spui-chart-head__title { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--spui-text-heading); }
+
+.spui-chart-select { width: auto; }
+.spui-chart-select .spui-dropdown__toggle {
+  height: auto;
+  padding: 2px 4px;
+  gap: 4px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--spui-text-body);
+  font-size: 14px;
+  line-height: 20px;
+}
+.spui-chart-select .spui-dropdown__toggle:hover { color: var(--spui-text-heading); }
+.spui-chart-select.is-open .spui-dropdown__toggle,
+.spui-chart-select .spui-dropdown__toggle:focus-visible { border-color: transparent; box-shadow: none; }
+.spui-chart-select .spui-dropdown__menu { left: auto; right: 0; width: 190px; }
 
 .spui-chart-dropdown {
   display: inline-flex;

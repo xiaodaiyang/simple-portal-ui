@@ -4,7 +4,11 @@
   "description": "A clean, dependency-free admin portal UI kit — design tokens, components, charts and ready-to-use pages. Built for learning and reference.",
   "license": "MIT",
   "type": "module",
-  "private": false,
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
   "files": [
     "dist",
     "src",
@@ -18,7 +22,10 @@
     "build": "node tools/build.mjs",
     "dev": "node tools/build.mjs && node tools/serve.mjs",
     "start": "node tools/serve.mjs",
-    "clean": "node tools/build.mjs --clean"
+    "clean": "node tools/build.mjs --clean",
+    "build:frameworks": "npm run build -w @simple-portal-ui/react && npm run build -w @simple-portal-ui/vue && npm run build -w @simple-portal-ui/svelte",
+    "build:examples": "npm run build -w @simple-portal-ui/example-react && npm run build -w @simple-portal-ui/example-vue && npm run build -w @simple-portal-ui/example-svelte",
+    "build:all": "npm run build && npm run build:frameworks && npm run build:examples"
   },
   "keywords": [
     "ui-kit",
@@ -27,11 +34,28 @@
     "html",
     "css",
     "vanilla-js",
+    "vue3",
+    "react",
+    "svelte",
     "charts",
     "figma",
     "reference"
   ],
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.61.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.3"
   }
 }

@@ -47,18 +47,18 @@ export function ordersPage() {
             <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="More actions for ${o.id}">${icon('more-horizontal', { size: 18 })}</button></td>
           </tr>`).join('\n');
   const content = `${pageHeader('Orders', {
-    actions: `<a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="reports.html">${icon('download', { size: 20 })}<span>Export</span></a>
-          <a class="spui-btn spui-btn--md spui-btn--icon" href="add-product.html">${icon('plus', { size: 20 })}<span>Add Order</span></a>`
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-toast="Orders exported as CSV">${icon('download', { size: 20 })}<span>Export</span></button>
+          <button class="spui-btn spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#createOrderModal">${icon('plus', { size: 20 })}<span>Add Order</span></button>`
   })}
       <section class="spui-card">
         <div class="spui-toolbar">
           ${dropdown('All Status', ['All Status', 'Paid', 'Pending', 'Shipped', 'Failed'])}
           ${searchInput('Search orders...', 'data-spui-table-filter="#ordersTable"')}
           <span class="spui-toolbar__spacer"></span>
-          <button class="spui-btn spui-btn--white spui-btn--sm spui-btn--icon" type="button">${icon('calendar', { size: 18 })}<span>May 2026</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--sm spui-btn--icon" type="button" data-spui-toast="Showing orders for May 2026">${icon('calendar', { size: 18 })}<span>May 2026</span></button>
         </div>
         <div class="spui-table-wrap">
-          <table class="spui-table spui-table--hover" id="ordersTable">
+          <table class="spui-table spui-table--hover" id="ordersTable" data-spui-check-scope="#ordersTable">
             <thead><tr><th>Order</th><th>Customer</th><th>Product</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
             <tbody>
 ${rows}
@@ -66,10 +66,27 @@ ${rows}
           </table>
         </div>
         <div class="spui-table-footer">
-          ${pagination({ pages: 6, current: 1 })}
-          <span>274 Results · Showing 1–13</span>
+          ${pagination({ pages: 2, current: 1, tableId: 'ordersTable', pageSize: 8 })}
+          <span data-spui-table-info="#ordersTable">Showing 1–8 of 13 results</span>
         </div>
-      </section>`;
+      </section>
+      <div class="spui-modal" id="createOrderModal" role="dialog" aria-modal="true" aria-labelledby="createOrderTitle">
+        <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+        <div class="spui-modal__dialog" style="max-width:540px">
+          <div class="spui-modal__header"><h2 class="spui-modal__title" id="createOrderTitle">Add Order</h2><button class="spui-modal__close" type="button" data-spui-modal-close aria-label="Close">${icon('close', { size: 22 })}</button></div>
+          <div class="spui-modal__body">
+            <div class="spui-form-stack">
+              <label class="spui-field spui-field--lg"><span class="spui-field__label">Customer</span><input class="spui-input spui-input--lg" type="text" placeholder="e.g. Jessica Smith"></label>
+              <label class="spui-field spui-field--lg"><span class="spui-field__label">Product</span><input class="spui-input spui-input--lg" type="text" placeholder="e.g. Men Grey Hoodie"></label>
+              <div class="spui-form-grid">
+                <label class="spui-field spui-field--lg"><span class="spui-field__label">Amount</span><input class="spui-input" type="number" placeholder="0.00" min="0" step="0.01"></label>
+                <div class="spui-field spui-field--lg"><span class="spui-field__label">Status</span>${dropdown('Paid', ['Paid', 'Pending', 'Shipped', 'Failed'], { selected: 'Paid' })}</div>
+              </div>
+            </div>
+          </div>
+          <div class="spui-modal__footer"><button class="spui-btn spui-btn--ghost spui-btn--md" type="button" data-spui-modal-close>Cancel</button><button class="spui-btn spui-btn--md" type="button" data-spui-modal-close data-spui-toast="Order created">Create Order</button></div>
+        </div>
+      </div>`;
   return appPage({ title: 'Orders', active: 'orders', content });
 }
 
@@ -97,7 +114,7 @@ function productsCard() {
           ${searchInput('Search products...', 'data-spui-table-filter="#productsTable"')}
           ${dropdown('All Categories', ['All Categories', 'Men Clothes', 'Women Clothes', 'Unisex'])}
           <span class="spui-toolbar__spacer"></span>
-          <button class="spui-btn spui-btn--white spui-btn--sm spui-btn--icon" type="button">${icon('filter', { size: 18 })}<span>Filters</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--sm spui-btn--icon" type="button" data-spui-toast="Showing all active filters">${icon('filter', { size: 18 })}<span>Filters</span></button>
         </div>
         <div class="spui-table-wrap">
           <table class="spui-table spui-table--hover spui-table--lg" id="productsTable" data-spui-check-scope="#productsTable">
@@ -111,8 +128,8 @@ ${productRows(PRODUCTS)}
           </table>
         </div>
         <div class="spui-table-footer">
-          ${pagination({ pages: 6, current: 1 })}
-          <span>146 Results · Showing 1–10</span>
+          ${pagination({ pages: 2, current: 1, tableId: 'productsTable', pageSize: 5 })}
+          <span data-spui-table-info="#productsTable">Showing 1–5 of 10 results</span>
         </div>
       </section>`;
 }
@@ -152,7 +169,7 @@ function productModals() {
 
 export function productsPage() {
   const content = `${pageHeader('Products', {
-    actions: `<a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="reports.html">${icon('download', { size: 20 })}<span>Export</span></a>
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-toast="Products exported as CSV">${icon('download', { size: 20 })}<span>Export</span></button>
           <a class="spui-btn spui-btn--md spui-btn--icon" href="add-product.html">${icon('plus', { size: 20 })}<span>Add Product</span></a>`
   })}
       ${productsCard()}`;
@@ -165,8 +182,8 @@ export function productsPage() {
 export function addProductPage() {
   const content = `${pageHeader('Add Product', {
     back: { label: 'Back', href: 'products.html' },
-    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button">Save Draft</button>
-          <button class="spui-btn spui-btn--md" type="button">Publish</button>`
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Draft saved">Save Draft</button>
+          <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Product published">Publish</button>`
   })}
       <form class="spui-row" onsubmit="return false">
         <div class="spui-col-8">
@@ -258,7 +275,7 @@ export function addProductPage() {
         <div class="spui-col-12">
           <div class="spui-actionbar">
             <a class="spui-btn spui-btn--white spui-btn--md" href="products.html">Cancel</a>
-            <button class="spui-btn spui-btn--md" type="submit">Save Product</button>
+            <button class="spui-btn spui-btn--md" type="submit" data-spui-toast="Product saved">Save Product</button>
           </div>
         </div>
       </form>`;
@@ -301,8 +318,8 @@ export function createCategoryPage() {
   ];
   const content = `${pageHeader('Women Clothes', {
     back: { label: 'Back', href: 'categories.html' },
-    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button">Cancel</button>
-          <button class="spui-btn spui-btn--md" type="button">Save</button>`
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Changes discarded" data-spui-toast-type="neutral">Cancel</button>
+          <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Changes saved">Save</button>`
   })}
       <div class="spui-row">
         <div class="spui-col-8">
@@ -340,7 +357,7 @@ ${g.map((p) => `                <div class="spui-product-row">
         <div class="spui-col-12">
           <div class="spui-actionbar">
             <a class="spui-btn spui-btn--white spui-btn--md" href="categories.html">Cancel</a>
-            <button class="spui-btn spui-btn--md" type="button">Save Category</button>
+            <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Category saved">Save Category</button>
           </div>
         </div>
       </div>`;
@@ -378,7 +395,7 @@ ${customerRows(rows, id)}
 
 export function customersPage() {
   const content = `${pageHeader('Customers', {
-    actions: `<a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="reports.html">${icon('download', { size: 20 })}<span>Export</span></a>
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-toast="Customers exported as CSV">${icon('download', { size: 20 })}<span>Export</span></button>
           <a class="spui-btn spui-btn--md spui-btn--icon" href="add-customer.html">${icon('user-plus', { size: 20 })}<span>Add Customer</span></a>`
   })}
       <section class="spui-card">
@@ -392,22 +409,22 @@ export function customersPage() {
           <div data-spui-panel="all">
             <div class="spui-toolbar spui-mt-6">${searchInput('Search customers...', 'data-spui-table-filter="#customersTableAll"')}<span class="spui-toolbar__spacer"></span>${dropdown('All Locations', ['All Locations', 'United States', 'United Kingdom', 'Canada', 'Germany'])}</div>
             ${customerTable(CUSTOMERS, 'customersTableAll')}
-            <div class="spui-table-footer">${pagination({ pages: 8, current: 1 })}<span>154 Results · Showing 1–10</span></div>
+            <div class="spui-table-footer">${pagination({ pages: 2, current: 1, tableId: 'customersTableAll', pageSize: 5 })}<span data-spui-table-info="#customersTableAll">Showing 1–5 of 10 results</span></div>
           </div>
           <div data-spui-panel="active" hidden>
-            <div class="spui-toolbar spui-mt-6">${searchInput('Search customers...')}</div>
+            <div class="spui-toolbar spui-mt-6">${searchInput('Search customers...', 'data-spui-table-filter="#customersTableActive"')}</div>
             ${customerTable(CUSTOMERS.slice(0, 6), 'customersTableActive')}
-            <div class="spui-table-footer">${pagination({ pages: 4, current: 1 })}<span>62 Results · Showing 1–6</span></div>
+            <div class="spui-table-footer">${pagination({ pages: 2, current: 1, tableId: 'customersTableActive', pageSize: 5 })}<span data-spui-table-info="#customersTableActive">Showing 1–5 of 6 results</span></div>
           </div>
           <div data-spui-panel="vip" hidden>
-            <div class="spui-toolbar spui-mt-6">${searchInput('Search VIP customers...')}</div>
+            <div class="spui-toolbar spui-mt-6">${searchInput('Search VIP customers...', 'data-spui-table-filter="#customersTableVip"')}</div>
             ${customerTable([CUSTOMERS[0], CUSTOMERS[2], CUSTOMERS[5], CUSTOMERS[8]], 'customersTableVip')}
-            <div class="spui-table-footer">${pagination({ pages: 3, current: 1 })}<span>24 Results · Showing 1–4</span></div>
+            <div class="spui-table-footer">${pagination({ pages: 1, current: 1, tableId: 'customersTableVip', pageSize: 4 })}<span data-spui-table-info="#customersTableVip">Showing 1–4 of 4 results</span></div>
           </div>
           <div data-spui-panel="inactive" hidden>
-            <div class="spui-toolbar spui-mt-6">${searchInput('Search inactive customers...')}</div>
+            <div class="spui-toolbar spui-mt-6">${searchInput('Search inactive customers...', 'data-spui-table-filter="#customersTableInactive"')}</div>
             ${customerTable([CUSTOMERS[3], CUSTOMERS[7], CUSTOMERS[9]], 'customersTableInactive')}
-            <div class="spui-table-footer">${pagination({ pages: 2, current: 1 })}<span>12 Results · Showing 1–3</span></div>
+            <div class="spui-table-footer">${pagination({ pages: 1, current: 1, tableId: 'customersTableInactive', pageSize: 3 })}<span data-spui-table-info="#customersTableInactive">Showing 1–3 of 3 results</span></div>
           </div>
         </div>
       </section>`;
@@ -417,8 +434,8 @@ export function customersPage() {
 export function addCustomerPage() {
   const content = `${pageHeader('Add Customer', {
     back: { label: 'Back', href: 'customers.html' },
-    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button">Cancel</button>
-          <button class="spui-btn spui-btn--md" type="button">Save</button>`
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Changes discarded" data-spui-toast-type="neutral">Cancel</button>
+          <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Changes saved">Save</button>`
   })}
       <form class="spui-card" onsubmit="return false">
         <div class="spui-form-section">
@@ -442,7 +459,7 @@ export function addCustomerPage() {
         </div>
         <div class="spui-actionbar">
           <a class="spui-btn spui-btn--white spui-btn--md" href="customers.html">Cancel</a>
-          <button class="spui-btn spui-btn--md" type="submit">Save Customer</button>
+          <button class="spui-btn spui-btn--md" type="submit" data-spui-toast="Customer saved">Save Customer</button>
         </div>
       </form>`;
   return appPage({ title: 'Add Customer', active: 'customers', content });
@@ -452,8 +469,8 @@ export function customerInfoPage() {
   const orders = ORDERS.slice(0, 5);
   const content = `${pageHeader('Customer Information', {
     back: { label: 'Back', href: 'customers.html' },
-    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button">Cancel</button>
-          <button class="spui-btn spui-btn--md" type="button">Save</button>`
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Changes discarded" data-spui-toast-type="neutral">Cancel</button>
+          <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Changes saved">Save</button>`
   })}
       <div class="spui-row">
         <div class="spui-col-8">
@@ -512,7 +529,7 @@ ${orders.map((o) => `                    <tr><td class="spui-fw-500">${o.id}</td
         <div class="spui-col-12">
           <div class="spui-actionbar">
             <a class="spui-btn spui-btn--white spui-btn--md" href="customers.html">Cancel</a>
-            <button class="spui-btn spui-btn--md" type="button">Save Customer</button>
+            <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Customer updated">Save Customer</button>
           </div>
         </div>
       </div>
@@ -562,11 +579,15 @@ export function couponsPage() {
   const active = COUPONS.filter((c) => c.status === 'Active');
   const scheduled = COUPONS.filter((c) => c.status === 'Scheduled');
   const expired = COUPONS.filter((c) => c.status === 'Expired');
-  const panel = (id, rows, pages, total, toolbar) => `<div data-spui-panel="${id}"${id === 'all' ? '' : ' hidden'}>
+  const panel = (id, rows, pages, total, pageSize, toolbar) => {
+    const tableId = 'couponsTable' + id;
+    return `<div data-spui-panel="${id}"${id === 'all' ? '' : ' hidden'}>
             <div class="spui-toolbar spui-mt-6">${toolbar}<span class="spui-toolbar__spacer"></span><span class="spui-body-sm spui-text-muted">${total} coupons</span></div>
-            ${couponTable(rows, 'couponsTable' + id)}
-            <div class="spui-table-footer">${pagination({ pages, current: 1 })}<span>${total} Results</span></div>
+            ${couponTable(rows, tableId)}
+            <div class="spui-table-footer">${pagination({ pages, current: 1, tableId, pageSize })}<span data-spui-table-info="#${tableId}">Showing 1–${Math.min(pageSize, rows.length)} of ${rows.length} results</span></div>
           </div>`;
+  };
+  const typeFilter = () => dropdown('All Types', ['All Types', 'Percentage', 'Free Shipping', 'Price Discount']);
   const content = `${pageHeader('Coupons', {
     actions: `<a class="spui-btn spui-btn--md spui-btn--icon" href="create-coupon.html">${icon('plus', { size: 20 })}<span>Create Coupon</span></a>`
   })}
@@ -578,10 +599,10 @@ export function couponsPage() {
           <button class="spui-tab" type="button" role="tab" aria-selected="false" data-spui-tab data-spui-target="expired">Expired</button>
         </div>
         <div id="couponPanels">
-          ${panel('all', COUPONS, 6, 120, dropdown('All Types', ['All Types', 'Percentage', 'Free Shipping', 'Price Discount']) + searchInput('Search coupons...', 'data-spui-table-filter="#couponsTableall"'))}
-          ${panel('active', active, 3, 48, dropdown('All Types', ['All Types', 'Percentage', 'Free Shipping', 'Price Discount']) + searchInput('Search coupons...'))}
-          ${panel('scheduled', scheduled, 2, 14, dropdown('All Types', ['All Types', 'Percentage', 'Free Shipping', 'Price Discount']) + searchInput('Search coupons...'))}
-          ${panel('expired', expired, 4, 58, dropdown('All Types', ['All Types', 'Percentage', 'Free Shipping', 'Price Discount']) + searchInput('Search coupons...'))}
+          ${panel('all', COUPONS, 2, 120, 5, typeFilter() + searchInput('Search coupons...', 'data-spui-table-filter="#couponsTableall"'))}
+          ${panel('active', active, 1, 48, 4, typeFilter() + searchInput('Search coupons...', 'data-spui-table-filter="#couponsTableactive"'))}
+          ${panel('scheduled', scheduled, 1, 14, 4, typeFilter() + searchInput('Search coupons...', 'data-spui-table-filter="#couponsTablescheduled"'))}
+          ${panel('expired', expired, 1, 58, 4, typeFilter() + searchInput('Search coupons...', 'data-spui-table-filter="#couponsTableexpired"'))}
         </div>
       </section>`;
   return appPage({ title: 'Coupons', active: 'coupons', content });
@@ -596,8 +617,8 @@ export function createCouponPage() {
   ];
   const content = `${pageHeader('Create Coupon', {
     back: { label: 'Back', href: 'coupons.html' },
-    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button">Cancel</button>
-          <button class="spui-btn spui-btn--md" type="button">Save</button>`
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Changes discarded" data-spui-toast-type="neutral">Cancel</button>
+          <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Changes saved">Save</button>`
   })}
       <form class="spui-card" onsubmit="return false">
         <div class="spui-form-section">
@@ -638,7 +659,7 @@ ${options.map(([val, ic, title, desc], i) => `            <label class="spui-opt
         </div>
         <div class="spui-actionbar">
           <a class="spui-btn spui-btn--white spui-btn--md" href="coupons.html">Cancel</a>
-          <button class="spui-btn spui-btn--md" type="submit">Save Coupon</button>
+          <button class="spui-btn spui-btn--md" type="submit" data-spui-toast="Coupon saved">Save Coupon</button>
         </div>
       </form>`;
   return appPage({ title: 'Create Coupon', active: 'coupons', content });

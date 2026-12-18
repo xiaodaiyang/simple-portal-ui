@@ -1,13 +1,34 @@
 // simple-portal-ui — Reports page
 import { appPage, pageHeader, icon, badge, avatar, productThumb } from '../lib.mjs';
 import { PRODUCTS, CUSTOMERS } from '../data.mjs';
-import { chartAttr } from './dashboards.mjs';
+import { chartAttr, chartSetsAttr, periodSelect } from './dashboards.mjs';
 
 export function reportsPage() {
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const growth = [420, 470, 455, 390, 365, 440, 410, 480, 420, 445, 360, 330];
   const aov = [32, 46, 38, 52, 44, 58, 49];
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const growthChart = (labels, values) => ({ type: 'bar', width: 1030, height: 300, values, labels, color: '#1e5eff', barWidth: 24, yMax: 500, grid: true, yTicks: 5, padding: { top: 16, right: 12, bottom: 32, left: 48 } });
+  const growthSets = {
+    'Last 12 Months': { chart: growthChart(months, growth) },
+    'Last 6 Months': { chart: growthChart(months.slice(6), growth.slice(6)) },
+    'Last Quarter': { chart: growthChart(months.slice(9), growth.slice(9)) }
+  };
+  const aovChart = (values, activeIndex, activeLabel) => ({ type: 'bar', width: 484, height: 220, values, labels: days, color: '#89abff', activeColor: '#1e5eff', activeIndex, activeLabel, barWidth: 28, yMax: 64, grid: true, yTicks: 4, padding: { top: 30, right: 8, bottom: 30, left: 40 } });
+  const aovSets = {
+    'This Week': { chart: aovChart(aov, 5, '$58.20') },
+    'Last Week': { chart: aovChart([28, 40, 35, 44, 38, 50, 42], 5, '$50.10') }
+  };
+  const funnelChart = (a) => ({ type: 'funnel', width: 760, height: 270, stages: [
+    { label: 'Visited Site', value: 500, valueLabel: a[0] + ' visitors' },
+    { label: 'Added to Cart', value: 390, valueLabel: a[1] + ' added' },
+    { label: 'Proceed to Checkout', value: 300, valueLabel: a[2] + ' started' },
+    { label: 'Made a Purchase', value: 225, valueLabel: a[3] + ' purchased' }
+  ] });
+  const funnelSets = {
+    'Last 7 Days': { chart: funnelChart(['2,480', '1,810', '1,180', '694']) },
+    'Last 30 Days': { chart: funnelChart(['9,640', '7,120', '4,860', '2,910']) }
+  };
 
   const content = `${pageHeader('Reports', {
     actions: `<button class="spui-btn spui-btn--md spui-btn--icon" type="button" data-spui-toast="Report exported as CSV">${icon('download', { size: 20 })}<span>Export Report</span></button>`
@@ -19,9 +40,9 @@ export function reportsPage() {
               <h2 class="spui-chart-card__title">Customer Growth</h2>
               <p class="spui-body-sm spui-text-muted spui-mt-2">New customers acquired per month</p>
             </div>
-            <button type="button" class="spui-chart-dropdown">Last 12 Months ${icon('chevron-down', { size: 20 })}</button>
+            ${periodSelect('growthChart', ['Last 12 Months', 'Last 6 Months', 'Last Quarter'])}
           </div>
-          <div class="spui-chart" ${chartAttr({ type: 'bar', width: 1030, height: 300, values: growth, labels: months, color: '#1e5eff', barWidth: 24, yMax: 500, grid: true, yTicks: 5, padding: { top: 16, right: 12, bottom: 32, left: 48 }, title: 'Customer growth' })}></div>
+          <div class="spui-chart" id="growthChart" ${chartAttr(growthSets['Last 12 Months'].chart)} ${chartSetsAttr(growthSets)}></div>
         </section>
 
         <section class="spui-card spui-stat-strip" aria-label="Key metrics">
@@ -56,9 +77,9 @@ export function reportsPage() {
                 <h2 class="spui-chart-card__title">Average Order Value</h2>
                 <p class="spui-body-sm spui-text-muted spui-mt-2">Previous Month <strong class="spui-text-heading">$48.90</strong></p>
               </div>
-              <button type="button" class="spui-chart-dropdown">This Week ${icon('chevron-down', { size: 20 })}</button>
+              ${periodSelect('aovChart', ['This Week', 'Last Week'])}
             </div>
-            <div class="spui-chart" ${chartAttr({ type: 'bar', width: 484, height: 220, values: aov, labels: days, color: '#89abff', activeColor: '#1e5eff', activeIndex: 5, activeLabel: '$58.20', barWidth: 28, yMax: 64, grid: true, yTicks: 4, padding: { top: 30, right: 8, bottom: 30, left: 40 }, title: 'Average order value' })}></div>
+            <div class="spui-chart" id="aovChart" ${chartAttr(aovSets['This Week'].chart)} ${chartSetsAttr(aovSets)}></div>
           </section>
         </div>
 
@@ -133,9 +154,9 @@ ${PRODUCTS.slice(0, 5).map((p) => `                <tr><td><span class="spui-tab
                 </div>
                 <p class="spui-body-sm spui-text-muted spui-mt-2">Visitors who moved through each stage of the purchase journey</p>
               </div>
-              <button type="button" class="spui-chart-dropdown">Last 7 Days ${icon('chevron-down', { size: 20 })}</button>
+              ${periodSelect('storeFunnelChart', ['Last 7 Days', 'Last 30 Days'])}
             </div>
-            <div class="spui-chart" ${chartAttr({ type: 'funnel', width: 760, height: 270, stages: [{ label: 'Visited Site', value: 500, valueLabel: '2,480 visitors' }, { label: 'Added to Cart', value: 390, valueLabel: '1,810 added' }, { label: 'Proceed to Checkout', value: 300, valueLabel: '1,180 started' }, { label: 'Made a Purchase', value: 225, valueLabel: '694 purchased' }], title: 'Store funnel' })}></div>
+            <div class="spui-chart" id="storeFunnelChart" ${chartAttr(funnelSets['Last 7 Days'].chart)} ${chartSetsAttr(funnelSets)}></div>
           </section>
 
           <section class="spui-card spui-col-3" style="padding:28px">

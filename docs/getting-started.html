@@ -19,6 +19,7 @@
     </a>
     <nav class="docs-topbar__links" aria-label="Documentation">
       <a href="components.html">Components</a>
+      <a href="frameworks.html">Frameworks</a>
       <a href="colors.html">Colors</a>
       <a href="typography.html">Typography</a>
       <a href="icons.html">Icons</a>
@@ -46,6 +47,7 @@
     <div class="docs-sidebar__group">
       <div class="docs-sidebar__title">Library</div>
       <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="frameworks.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span>Frameworks</span></a>
       <a href="variations.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
       <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
     </div>
@@ -160,6 +162,10 @@ SPUI.icon('bell', { size: 20 });</code></pre>
               <tr><td><code>data-spui-accordion-trigger</code></td><td>accordion header button</td><td>Expands / collapses a panel. Add <code>data-spui-single</code> to the accordion for one-at-a-time.</td></tr>
               <tr><td><code>data-spui-check-all="#table"</code> / <code>data-spui-check-item</code></td><td>checkboxes</td><td>Select-all with indeterminate state; wrap in <code>data-spui-check-scope="#table"</code>.</td></tr>
               <tr><td><code>data-spui-table-filter="#table"</code></td><td>search input</td><td>Live filters table rows by text.</td></tr>
+              <tr><td><code>data-spui-table-pager="#table"</code> + <code>data-page-size="5"</code></td><td><code>.spui-pagination</code></td><td>Pages table rows on the client; renders page buttons dynamically and updates the <code>[data-spui-table-info]</code> counter.</td></tr>
+              <tr><td><code>data-spui-chart-sets='{…}'</code> + <code>data-spui-chart-select="#chart"</code></td><td>chart container / period dropdown</td><td>Swaps chart configuration, metrics and legend when a period is selected.</td></tr>
+              <tr><td><code>data-spui-composer</code> / <code>data-spui-inbox-search</code></td><td>Inbox elements</td><td>Appends a sent message to the thread, updates the preview and filters conversations.</td></tr>
+              <tr><td><code>data-spui-clear-badge</code> / <code>data-spui-indeterminate</code></td><td>buttons / checkboxes</td><td>Clears notification counters; renders the indeterminate checkbox state.</td></tr>
               <tr><td><code>data-spui-toast="Message"</code></td><td>any clickable element</td><td>Shows a success toast when clicked.</td></tr>
               <tr><td><code>data-spui-tooltip="Text"</code> + <code>data-spui-placement</code></td><td>any element</td><td>Pure-CSS tooltip on hover / focus.</td></tr>
               <tr><td><code>data-spui-chart='{…}'</code></td><td>any container</td><td>Renders an SVG chart from a JSON config (see <code>spui-charts.js</code>).</td></tr>

@@ -7,7 +7,7 @@ import { appPage, pageHeader, icon, badge, avatar } from '../lib.mjs';
 export function settingsPage() {
   const field = (label, type, placeholder) => `<label class="spui-field spui-field--lg"><span class="spui-field__label">${label}</span><input class="spui-input" type="${type}" placeholder="${placeholder}"></label>`;
   const content = `${pageHeader('Settings', {
-    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button">Cancel</button>
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Changes discarded" data-spui-toast-type="neutral">Cancel</button>
           <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Profile saved">Save</button>`
   })}
       <form class="spui-card" onsubmit="return false">
@@ -28,7 +28,7 @@ export function settingsPage() {
                   <strong>Upload a new photo</strong>
                   <span>PNG, JPG or GIF — max 2 MB, at least 256 × 256 px</span>
                 </div>
-                <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button">${icon('upload', { size: 18 })}<span>Upload Photo</span></button>
+                <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-toast="Profile photo updated">${icon('upload', { size: 18 })}<span>Upload Photo</span></button>
               </div>
             </div>
             <div class="spui-form-section">
@@ -119,7 +119,7 @@ export function settingsNotificationsPage() {
               ${items.map(([t, d, on]) => `<div class="spui-setting-row"><div><div class="spui-setting-row__title">${t}</div><div class="spui-setting-row__desc">${d}</div></div><label class="spui-switch spui-switch--lg"><input type="checkbox" ${on ? 'checked' : ''}><span class="spui-switch__track"></span></label></div>`).join('\n              ')}
             </div>`;
   const content = `${pageHeader('Settings', {
-    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button">Cancel</button>
+    actions: `<button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Changes discarded" data-spui-toast-type="neutral">Cancel</button>
           <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Notification settings saved">Save</button>`
   })}
       <section class="spui-card">
@@ -141,7 +141,7 @@ export function settingsNotificationsPage() {
           ], 'marketing')}
         </div>
         <div class="spui-actionbar">
-          <button class="spui-btn spui-btn--white spui-btn--md" type="button">Cancel</button>
+          <button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-toast="Changes discarded" data-spui-toast-type="neutral">Cancel</button>
           <button class="spui-btn spui-btn--md" type="button" data-spui-toast="Notification settings saved">Save Changes</button>
         </div>
       </section>`;

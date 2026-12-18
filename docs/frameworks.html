@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Framework Bindings · Simple Portal UI</title>
+  <meta name="description" content="Vue 3, React and Svelte bindings for Simple Portal UI — shared tokens, typed components and interactive examples.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  <link rel="stylesheet" href="../dist/css/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-topbar__brand" href="index.html">
+      <span>Simple Portal UI</span>
+    </a>
+    <nav class="docs-topbar__links" aria-label="Documentation">
+      <a href="components.html">Components</a>
+      <a href="frameworks.html" class="is-active">Frameworks</a>
+      <a href="colors.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="icons.html">Icons</a>
+      <a href="variations.html">Variations</a>
+    </nav>
+    <span class="docs-topbar__spacer"></span>
+    <span class="docs-topbar__badge">v1.0.0 · MIT</span>
+    <button class="spui-topbar__icon-btn" type="button" data-spui-theme-toggle aria-label="Toggle dark theme" title="Toggle dark theme"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="spui-btn spui-btn--md spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Live Preview</span></a>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Overview</div>
+      <a href="index.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Introduction</span></a>
+      <a href="getting-started.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg><span>Getting Started</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Foundations</div>
+      <a href="colors.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>Colors</span></a>
+      <a href="typography.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Typography</span></a>
+      <a href="icons.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg><span>Icons & Illustrations</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Library</div>
+      <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="frameworks.html" class="is-active"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span>Frameworks</span></a>
+      <a href="variations.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
+      <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
+    </div>
+    </aside>
+    <main class="docs-main">
+
+        <div class="docs-hero">
+          <span class="docs-hero__eyebrow"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg> Library · Multi-framework</span>
+          <h1>Framework bindings</h1>
+          <p>One design system, four runtimes. The vanilla HTML/CSS/JS kit is the reference implementation; Vue 3, React and Svelte ship as typed component packages that render the same <code>spui-*</code> markup over the shared <code>@simple-portal-ui/core</code> tokens. Any other framework can consume the core stylesheet and data attributes directly.</p>
+          <div class="docs-hero__actions">
+            <a class="spui-btn spui-btn--icon" href="../examples/react/dist/index.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>React demo</span></a>
+            <a class="spui-btn spui-btn--white spui-btn--icon" href="../examples/vue/dist/index.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Vue demo</span></a>
+            <a class="spui-btn spui-btn--secondary spui-btn--icon" href="../examples/svelte/dist/index.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Svelte demo</span></a>
+          </div>
+        </div>
+
+        <section class="docs-section" id="runtimes">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Overview</div>
+            <h2>Supported runtimes<a class="docs-anchor" href="#runtimes" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Three official framework bindings are maintained alongside the vanilla kit. Each package is ESM, side-effect free apart from its single stylesheet, and ships full TypeScript declarations.</p>
+          </div>
+<div class="docs-demo" style="padding:0;overflow:hidden"><div class="spui-table-wrap"><table class="spui-table spui-table--hover">
+            <thead><tr><th>Runtime</th><th>Package</th><th>Status</th><th>Live demo</th></tr></thead>
+            <tbody>
+              <tr><td><strong class="spui-text-heading">Vanilla HTML / CSS / JS</strong><br><span class="spui-body-sm spui-text-muted">34 static pages, 11 component groups and the data-spui-* runtime. No build step, no dependencies.</span></td><td><code>dist/ (repository root)</code></td><td><span class="spui-badge">Reference implementation</span></td><td><a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open dashboard</span></a></td></tr>
+              <tr><td><strong class="spui-text-heading">React 18 / 19</strong><br><span class="spui-body-sm spui-text-muted">20 typed components, ToastProvider + useToast(), portal-rendered modals, strict TypeScript.</span></td><td><code>@simple-portal-ui/react</code></td><td><span class="spui-badge spui-badge--success">Official binding</span></td><td><a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../examples/react/dist/index.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open React demo</span></a></td></tr>
+              <tr><td><strong class="spui-text-heading">Vue 3.4+</strong><br><span class="spui-body-sm spui-text-muted">SFCs with &lt;script setup&gt;, defineModel for v-model, SpuiPlugin for global registration, useToast().</span></td><td><code>@simple-portal-ui/vue</code></td><td><span class="spui-badge spui-badge--success">Official binding</span></td><td><a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../examples/vue/dist/index.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open Vue demo</span></a></td></tr>
+              <tr><td><strong class="spui-text-heading">Svelte 5</strong><br><span class="spui-body-sm spui-text-muted">Runes ($props, $state, $bindable), snippets, toast() store and SpToastHost.</span></td><td><code>@simple-portal-ui/svelte</code></td><td><span class="spui-badge spui-badge--success">Official binding</span></td><td><a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../examples/svelte/dist/index.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open Svelte demo</span></a></td></tr>
+            </tbody>
+          </table></div></div>
+        </section>
+
+        <section class="docs-section" id="architecture">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Architecture</div>
+            <h2>How the packages fit together<a class="docs-anchor" href="#architecture" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">A single source of truth for visual language, thin framework adapters on top.</p>
+          </div>
+<div class="docs-grid docs-grid--2">
+            <div>
+              <h3 style="margin-top:0">Shared foundation — <code>@simple-portal-ui/core</code></h3>
+              <p class="spui-body-sm spui-text-body">Every runtime consumes the same compiled stylesheet, the same design tokens and the same icon map. A change to <code>src/css/01-tokens.css</code> or <code>tools/icons.mjs</code> is reflected in all bindings after one build.</p>
+              <pre class="docs-code"><code>packages/core/dist/
+  simple-portal-ui.css   design tokens + component styles
+  icons.mjs              ESM icon &amp; illustration maps
+  spui-icons.js          browser runtime (SPUI.icon)
+  spui-charts.js         declarative SVG charts</code></pre>
+            </div>
+            <div>
+              <h3 style="margin-top:0">Framework bindings — <code>packages/*</code></h3>
+              <p class="spui-body-sm spui-text-body">Bindings are thin: each component renders the same <code>spui-*</code> markup and adds only the interaction logic idiomatic to its framework (signals, refs, runes). There is no duplicated CSS.</p>
+              <pre class="docs-code"><code>packages/
+  core/     @simple-portal-ui/core
+  react/    @simple-portal-ui/react   → dist/index.js + style.css + index.d.ts
+  vue/      @simple-portal-ui/vue
+  svelte/   @simple-portal-ui/svelte
+examples/
+  react/    interactive Orders workspace (Vite)
+  vue/      interactive Orders workspace (Vite)
+  svelte/   interactive Orders workspace (Vite)</code></pre>
+            </div>
+          </div>
+          <p class="spui-body-sm spui-text-muted spui-mt-6">Build commands:</p>
+          <pre class="docs-code"><code># npm workspaces — every package lives in this repository
+npm run build          # tokens, CSS, icons, docs, pages and packages/core
+npm run build:frameworks   # @simple-portal-ui/{react,vue,svelte}
+npm run build:examples     # examples/{react,vue,svelte} → dist/ (committed)
+
+# inside an application that vendors this repository
+&quot;dependencies&quot;: {
+  &quot;@simple-portal-ui/react&quot;: &quot;file:../simple-portal-ui/packages/react&quot;,
+  &quot;@simple-portal-ui/core&quot;:  &quot;file:../simple-portal-ui/packages/core&quot;
+}</code></pre>
+        </section>
+
+        <section class="docs-section" id="components">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">API</div>
+            <h2>Component parity<a class="docs-anchor" href="#components" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">All three bindings export the same component names and prop conventions. Naming follows each framework's idioms: <code>className</code> in React, <code>v-model</code> in Vue, <code>bind:</code> and snippets in Svelte.</p>
+          </div>
+<code class="spui-tag" style="margin:3px 4px 3px 0">SpIcon</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpButton</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpInput</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpSelect</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpCheckbox</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpRadio</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpSwitch</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpSegmented</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpTabs</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpAccordion</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpModal</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpPagination</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpRating</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpProgress</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpRing</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpBadge</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpTag</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpAvatar</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpCard</code><code class="spui-tag" style="margin:3px 4px 3px 0">SpAlert</code><div class="docs-demo" style="padding:0;overflow:hidden"><table class="spui-table">
+            <thead><tr><th>Component</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>SpIcon</code></td><td>Inline SVG from the 181-icon set; brand glyphs automatically use the solid style.</td></tr>
+              <tr><td><code>SpButton</code></td><td>Five variants, three sizes, icon / icon-only / block / loading states.</td></tr>
+              <tr><td><code>SpInput</code></td><td>Label, hint, error and success states; leading icon; full v-model / controlled support.</td></tr>
+              <tr><td><code>SpSelect</code></td><td>Custom dropdown with outside-click and Escape handling, keyboard support and listbox semantics.</td></tr>
+              <tr><td><code>SpCheckbox · SpRadio · SpSwitch</code></td><td>Native inputs styled by the shared CSS, including indeterminate checkboxes.</td></tr>
+              <tr><td><code>SpSegmented</code></td><td>Segmented control (advanced toggle) with three sizes.</td></tr>
+              <tr><td><code>SpTabs · SpAccordion</code></td><td>Controlled tabs and single/multi-open accordions with ARIA state.</td></tr>
+              <tr><td><code>SpModal</code></td><td>Portal / Teleport dialog with overlay click, Escape, focus-friendly header and body scroll lock.</td></tr>
+              <tr><td><code>SpPagination</code></td><td>Page buttons with ellipsis for long ranges and disabled bounds.</td></tr>
+              <tr><td><code>SpRating · SpProgress · SpRing</code></td><td>Interactive stars (half-star display) and linear / circular progress driven by tokens.</td></tr>
+              <tr><td><code>SpBadge · SpTag · SpAvatar · SpCard · SpAlert</code></td><td>Data-display primitives with the same tones and sizes as the vanilla kit.</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="docs-section" id="react">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">React 18 / 19</div>
+            <h2>Usage — React<a class="docs-anchor" href="#react" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Controlled inputs follow the native pattern (<code>value</code> + <code>onChange(event)</code>); modals and toasts render through portals.</p>
+          </div>
+<div class="docs-grid docs-grid--2"><div><pre class="docs-code"><code>import &#39;@simple-portal-ui/react/style.css&#39;;
+import { SpButton, SpInput, SpModal, ToastProvider, useToast } from &#39;@simple-portal-ui/react&#39;;
+import { useState } from &#39;react&#39;;
+
+function OrderForm() {
+  const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [customer, setCustomer] = useState(&#39;&#39;);
+
+  return (
+    &lt;&gt;
+      &lt;SpButton icon=&quot;plus&quot; onClick={() =&gt; setOpen(true)}&gt;New order&lt;/SpButton&gt;
+      &lt;SpModal open={open} title=&quot;New order&quot; onClose={() =&gt; setOpen(false)}
+        footer={&lt;SpButton onClick={() =&gt; { setOpen(false); toast(&#39;Order created&#39;); }}&gt;Save&lt;/SpButton&gt;}&gt;
+        &lt;SpInput label=&quot;Customer&quot; value={customer} onChange={(e) =&gt; setCustomer(e.target.value)}
+          error={customer.trim() ? false : &#39;Customer is required.&#39;} /&gt;
+      &lt;/SpModal&gt;
+    &lt;/&gt;
+  );
+}
+
+export default function App() {
+  return &lt;ToastProvider&gt;&lt;OrderForm /&gt;&lt;/ToastProvider&gt;;
+}</code></pre></div><div>
+            <div class="docs-demo">
+              <div class="docs-label">Exports</div>
+              <p class="spui-body-sm spui-text-body"><code>SpButton</code>, <code>SpInput</code>, <code>SpSelect</code>, <code>SpCheckbox</code>, <code>SpRadio</code>, <code>SpSwitch</code>, <code>SpSegmented</code>, <code>SpTabs</code>, <code>SpAccordion</code>, <code>SpModal</code>, <code>SpPagination</code>, <code>SpRating</code>, <code>SpProgress</code>, <code>SpRing</code>, <code>SpBadge</code>, <code>SpTag</code>, <code>SpAvatar</code>, <code>SpCard</code>, <code>SpAlert</code>, <code>ToastProvider</code>, <code>useToast</code></p>
+              <div class="docs-label spui-mt-6">Live example</div>
+              <p class="spui-body-sm spui-text-body">Orders workspace with live filtering, sorting, pagination, create / edit / delete modals, toasts and a component gallery.</p>
+              <a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../examples/react/dist/index.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open React demo</span></a>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="docs-section" id="vue">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Vue 3.4+</div>
+            <h2>Usage — Vue 3<a class="docs-anchor" href="#vue" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Components are <code>&lt;script setup lang="ts"&gt;</code> SFCs. Register them globally with <code>app.use(SpuiPlugin)</code> or import individually. Wrap the app in <code>SpToastProvider</code> (or rely on the plugin's fallback host).</p>
+          </div>
+<div class="docs-grid docs-grid--2"><div><pre class="docs-code"><code>&lt;script setup lang=&quot;ts&quot;&gt;
+import &#39;@simple-portal-ui/vue/style.css&#39;;
+import { SpButton, SpInput, SpModal, useToast } from &#39;@simple-portal-ui/vue&#39;;
+import { ref } from &#39;vue&#39;;
+
+const { toast } = useToast();
+const open = ref(false);
+const customer = ref(&#39;&#39;);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;SpButton icon=&quot;plus&quot; @click=&quot;open = true&quot;&gt;New order&lt;/SpButton&gt;
+  &lt;SpModal v-model:open=&quot;open&quot; title=&quot;New order&quot;&gt;
+    &lt;SpInput v-model=&quot;customer&quot; label=&quot;Customer&quot; :error=&quot;customer.trim() ? false : &#39;Customer is required.&#39;&quot; /&gt;
+    &lt;template #footer&gt;
+      &lt;SpButton @click=&quot;open = false; toast(&#39;Order created&#39;)&quot;&gt;Save&lt;/SpButton&gt;
+    &lt;/template&gt;
+  &lt;/SpModal&gt;
+&lt;/template&gt;</code></pre></div><div>
+            <div class="docs-demo">
+              <div class="docs-label">Exports</div>
+              <p class="spui-body-sm spui-text-body">All <code>Sp*</code> components, <code>SpToastProvider</code>, <code>useToast</code>, <code>SpuiPlugin</code> (default export), plus component prop types.</p>
+              <pre class="docs-code"><code>// main.ts
+import { createApp } from &#39;vue&#39;;
+import Spui, { SpToastProvider } from &#39;@simple-portal-ui/vue&#39;;
+import &#39;./style.css&#39;; // or &#39;@simple-portal-ui/vue/style.css&#39;
+import App from &#39;./App.vue&#39;;
+
+createApp(App).use(Spui).mount(&#39;#app&#39;);</code></pre>
+              <div class="docs-label spui-mt-6">Live example</div>
+              <a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../examples/vue/dist/index.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open Vue demo</span></a>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="docs-section" id="svelte">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Svelte 5</div>
+            <h2>Usage — Svelte 5<a class="docs-anchor" href="#svelte" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Built on runes and snippets. Two-way props use <code>$bindable</code>, so <code>bind:value</code> and <code>bind:open</code> work as expected. Mount <code>&lt;SpToastHost /&gt;</code> once and call <code>toast()</code> from anywhere.</p>
+          </div>
+<div class="docs-grid docs-grid--2"><div><pre class="docs-code"><code>&lt;script lang=&quot;ts&quot;&gt;
+  import &#39;@simple-portal-ui/svelte/style.css&#39;;
+  import { SpButton, SpInput, SpModal, SpToastHost, toast } from &#39;@simple-portal-ui/svelte&#39;;
+
+  let open = $state(false);
+  let customer = $state(&#39;&#39;);
+&lt;/script&gt;
+
+&lt;SpButton icon=&quot;plus&quot; onclick={() =&gt; (open = true)}&gt;New order&lt;/SpButton&gt;
+&lt;SpModal bind:open title=&quot;New order&quot;&gt;
+  &lt;SpInput label=&quot;Customer&quot; bind:value={customer}
+    error={customer.trim() ? false : &#39;Customer is required.&#39;} /&gt;
+  {#snippet footer()}
+    &lt;SpButton onclick={() =&gt; { open = false; toast(&#39;Order created&#39;, { type: &#39;success&#39; }); }}&gt;Save&lt;/SpButton&gt;
+  {/snippet}
+&lt;/SpModal&gt;
+&lt;SpToastHost /&gt;</code></pre></div><div>
+            <div class="docs-demo">
+              <div class="docs-label">Exports</div>
+              <p class="spui-body-sm spui-text-body">All <code>Sp*</code> components, <code>SpToastHost</code>, <code>toast</code>, <code>toastStore</code> and generated TypeScript types.</p>
+              <pre class="docs-code"><code>toast(&#39;Order created&#39;, { type: &#39;success&#39; });          // auto-dismiss 3200 ms
+toast(&#39;Connection lost&#39;, { type: &#39;danger&#39;, duration: 5000 });
+toast(&#39;Draft kept&#39;, { type: &#39;neutral&#39;, duration: 0 }); // sticky</code></pre>
+              <div class="docs-label spui-mt-6">Live example</div>
+              <a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../examples/svelte/dist/index.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open Svelte demo</span></a>
+            </div>
+          </div></div>
+        </section>
+
+        <section class="docs-section" id="other">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Any framework</div>
+            <h2>Using the core directly<a class="docs-anchor" href="#other" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Frameworks without a dedicated binding can consume <code>@simple-portal-ui/core</code>: the stylesheet provides every visual state, and the vanilla runtime wires behaviour through <code>data-spui-*</code> attributes on plain DOM — which also works inside Web Components or server-rendered templates.</p>
+          </div>
+<pre class="docs-code"><code>import &#39;@simple-portal-ui/core/css&#39;;
+import { icons } from &#39;@simple-portal-ui/core/icons&#39;;
+
+const svg = &#39;&lt;svg class=&quot;spui-icon&quot; width=&quot;24&quot; height=&quot;24&quot; viewBox=&quot;0 0 24 24&quot;&gt;&#39; + icons.bell + &#39;&lt;/svg&gt;&#39;;
+
+// behaviour (dropdowns, modals, tabs, toasts) is opt-in via attributes:
+// &lt;button class=&quot;spui-btn spui-btn--md&quot; data-spui-modal-open=&quot;#dialog&quot;&gt;Open&lt;/button&gt;</code></pre>
+        </section>
+
+    </main>
+  </div>
+
+  <footer class="docs-footer">
+    <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
+    <span>Design reference: Modernize style admin UI · Rewritten as an open learning resource</span>
+  </footer>
+
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  <script src="../tools/docs/docs.js" defer></script>
+  
+</body>
+</html>

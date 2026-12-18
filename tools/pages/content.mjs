@@ -6,31 +6,86 @@ import { appPage, pageHeader, icon, badge, avatar, illustration } from '../lib.m
    ============================================================================ */
 export function inboxPage() {
   const conversations = [
-    { name: 'Jessica Smith', text: 'Hi! Could you check my order #ORD-7841?', time: '9:42 AM', tone: 'blue', unread: true },
-    { name: 'Andrew Brown', text: 'Thanks, the refund came through today.', time: '8:15 AM', tone: 'green' },
-    { name: 'Kevin Miller', text: 'Do you restock the grey hoodie in size L?', time: 'Yesterday', tone: 'purple', unread: true },
-    { name: 'Sophia Davis', text: 'Loved the packaging! Left a 5-star review.', time: 'Yesterday', tone: 'cyan' },
-    { name: 'Olivia Martinez', text: 'I need to update my shipping address.', time: 'Mon', tone: 'yellow', unread: true },
-    { name: 'Liam Anderson', text: 'When will my order be shipped?', time: 'Sun', tone: 'red' }
+    {
+      name: 'Jessica Smith', initials: 'JS', tone: 'blue', time: '9:42 AM', online: true, unread: true,
+      preview: 'Hi! Could you check my order #ORD-7841?',
+      messages: [
+        ['them', 'Hi! I placed an order two days ago and wanted to check its status.', '9:36 AM'],
+        ['me', 'Hi Jessica! Happy to help. Could you share your order number?', '9:38 AM'],
+        ['them', 'Sure, it is #ORD-7841 — Men Grey Hoodie, size M.', '9:40 AM'],
+        ['me', 'Thanks! Your parcel was handed to the courier this morning and should arrive tomorrow between 10 AM and 2 PM.', '9:41 AM'],
+        ['them', 'Perfect, thank you so much for the quick reply!', '9:42 AM']
+      ]
+    },
+    {
+      name: 'Andrew Brown', initials: 'AB', tone: 'green', time: '8:15 AM',
+      preview: 'Thanks, the refund came through today.',
+      messages: [
+        ['them', 'Hi, my order arrived with a damaged box.', '8:02 AM'],
+        ['me', 'Sorry about that. We have issued a full replacement at no extra cost.', '8:09 AM'],
+        ['them', 'Thanks, the refund came through today.', '8:15 AM']
+      ]
+    },
+    {
+      name: 'Kevin Miller', initials: 'KM', tone: 'purple', time: 'Yesterday', unread: true, online: true,
+      preview: 'Do you restock the grey hoodie in size L?',
+      messages: [
+        ['them', 'Do you restock the grey hoodie in size L?', '4:10 PM'],
+        ['me', 'Yes — new stock arrives next Monday. I can reserve one for you.', '4:16 PM'],
+        ['them', 'That would be great, please do.', '4:18 PM']
+      ]
+    },
+    {
+      name: 'Sophia Davis', initials: 'SD', tone: 'cyan', time: 'Yesterday', online: true,
+      preview: 'Loved the packaging! Left a 5-star review.',
+      messages: [
+        ['them', 'Loved the packaging! Left a 5-star review.', '2:40 PM'],
+        ['me', 'Thank you so much — we will pass this on to the packing team.', '2:45 PM']
+      ]
+    },
+    {
+      name: 'Olivia Martinez', initials: 'OM', tone: 'yellow', time: 'Mon', unread: true,
+      preview: 'I need to update my shipping address.',
+      messages: [
+        ['them', 'I need to update my shipping address.', '11:05 AM'],
+        ['me', 'Sure — please share the full new address and I will update the order.', '11:09 AM'],
+        ['them', '42 King Street, Apt 5, Toronto, ON M5C 1A1.', '11:12 AM']
+      ]
+    },
+    {
+      name: 'Liam Anderson', initials: 'LA', tone: 'red', time: 'Sun',
+      preview: 'When will my order be shipped?',
+      messages: [
+        ['them', 'When will my order be shipped?', '6:22 PM'],
+        ['me', 'It ships today — you will receive the tracking link by email this evening.', '6:30 PM']
+      ]
+    }
   ];
+
+  const threadTemplate = (conv, i) => `<template id="thread-${i + 1}">
+${conv.messages.map(([from, text, time]) => from === 'them'
+    ? `            <div class="spui-msg">${avatar(conv.initials, { size: 32, tone: conv.tone })}<div><div class="spui-msg__bubble">${text}</div><div class="spui-msg__time">${time}</div></div></div>`
+    : `            <div class="spui-msg spui-msg--out"><div><div class="spui-msg__bubble">${text}</div><div class="spui-msg__time">${time}</div></div></div>`).join('\n')}
+          </template>`;
+
   const content = `${pageHeader('Inbox', {
-    actions: `<button class="spui-btn spui-btn--md spui-btn--icon" type="button" data-spui-toast="Message composed">${icon('edit', { size: 20 })}<span>Compose</span></button>`
+    actions: `<button class="spui-btn spui-btn--md spui-btn--icon" type="button" data-spui-toast="New message draft opened">${icon('edit', { size: 20 })}<span>Compose</span></button>`
   })}
       <section class="spui-card spui-inbox">
         <aside class="spui-inbox__side">
           <div class="spui-inbox__side-head">
             <div class="spui-inbox__side-title">
-              <h2>Messages <span class="spui-badge spui-ml-2" style="margin-left:8px">3 new</span></h2>
-              <button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="More options">${icon('more-horizontal', { size: 18 })}</button>
+              <h2>Messages <span class="spui-badge" style="margin-left:8px">3 new</span></h2>
+              <button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="More options" data-spui-toast="Message settings are up to date" data-spui-toast-type="neutral">${icon('more-horizontal', { size: 18 })}</button>
             </div>
-            <label class="spui-search spui-w-100">${icon('search', { size: 20 })}<span class="spui-sr-only">Search messages</span><input type="search" placeholder="Search messages..."></label>
+            <label class="spui-search spui-w-100">${icon('search', { size: 20 })}<span class="spui-sr-only">Search messages</span><input type="search" placeholder="Search messages..." data-spui-inbox-search></label>
           </div>
           <div class="spui-inbox__list" role="listbox" aria-label="Conversations">
-${conversations.map((c, i) => `            <button class="spui-mail-item${i === 0 ? ' is-active' : ''}" type="button" role="option" aria-selected="${i === 0}">
-              ${avatar(c.name.split(' ').map((w) => w[0]).join(''), { size: 36, tone: c.tone })}
+${conversations.map((c, i) => `            <button class="spui-mail-item${i === 0 ? ' is-active' : ''}" type="button" role="option" aria-selected="${i === 0}" data-thread="thread-${i + 1}" data-name="${c.name}" data-initials="${c.initials}" data-tone="${c.tone}"${c.online ? ' data-online' : ''}>
+              ${avatar(c.initials, { size: 36, tone: c.tone })}
               <span class="spui-mail-item__body">
                 <span class="spui-mail-item__top"><span class="spui-mail-item__name">${c.name}</span><span class="spui-mail-item__time">${c.time}</span></span>
-                <span class="spui-mail-item__preview">${c.text}</span>
+                <span class="spui-mail-item__preview">${c.preview}</span>
               </span>
               ${c.unread ? '<span class="spui-mail-item__dot" aria-label="Unread"></span>' : ''}
             </button>`).join('\n')}
@@ -39,45 +94,31 @@ ${conversations.map((c, i) => `            <button class="spui-mail-item${i === 
 
         <div class="spui-inbox__chat">
           <header class="spui-inbox__chat-head">
-            ${avatar('JS', { size: 40, tone: 'blue' })}
+            ${avatar('JS', { size: 40, tone: 'blue', cls: 'spui-inbox__avatar' })}
             <div>
               <div class="spui-inbox__chat-name">Jessica Smith</div>
               <div class="spui-inbox__status">Online</div>
             </div>
             <div class="spui-inbox__chat-actions">
-              <button type="button" aria-label="Voice call">${icon('phone', { size: 20 })}</button>
-              <button type="button" aria-label="Video call">${icon('video', { size: 20 })}</button>
-              <button type="button" aria-label="More actions">${icon('more-vertical', { size: 20 })}</button>
+              <button type="button" aria-label="Voice call" data-spui-toast="Calling Jessica Smith...">${icon('phone', { size: 20 })}</button>
+              <button type="button" aria-label="Video call" data-spui-toast="Starting video call...">${icon('video', { size: 20 })}</button>
+              <button type="button" aria-label="More actions" data-spui-toast="Conversation archived" data-spui-toast-type="neutral">${icon('more-vertical', { size: 20 })}</button>
             </div>
           </header>
-          <div class="spui-inbox__messages">
-            <div class="spui-msg">
-              ${avatar('JS', { size: 32, tone: 'blue' })}
-              <div><div class="spui-msg__bubble">Hi! I placed an order two days ago and wanted to check its status.</div><div class="spui-msg__time">9:36 AM</div></div>
-            </div>
-            <div class="spui-msg spui-msg--out">
-              <div><div class="spui-msg__bubble">Hi Jessica! Happy to help. Could you share your order number?</div><div class="spui-msg__time">9:38 AM</div></div>
-            </div>
-            <div class="spui-msg">
-              ${avatar('JS', { size: 32, tone: 'blue' })}
-              <div><div class="spui-msg__bubble">Sure, it is #ORD-7841 — Men Grey Hoodie, size M.</div><div class="spui-msg__time">9:40 AM</div></div>
-            </div>
-            <div class="spui-msg spui-msg--out">
-              <div><div class="spui-msg__bubble">Thanks! Your parcel was handed to the courier this morning and should arrive tomorrow between 10 AM and 2 PM.</div><div class="spui-msg__time">9:41 AM</div></div>
-            </div>
-            <div class="spui-msg">
-              ${avatar('JS', { size: 32, tone: 'blue' })}
-              <div><div class="spui-msg__bubble">Perfect, thank you so much for the quick reply!</div><div class="spui-msg__time">9:42 AM</div></div>
-            </div>
+          <div class="spui-inbox__messages" id="inboxMessages">
+${conversations[0].messages.map(([from, text, time]) => from === 'them'
+    ? `            <div class="spui-msg">${avatar('JS', { size: 32, tone: 'blue' })}<div><div class="spui-msg__bubble">${text}</div><div class="spui-msg__time">${time}</div></div></div>`
+    : `            <div class="spui-msg spui-msg--out"><div><div class="spui-msg__bubble">${text}</div><div class="spui-msg__time">${time}</div></div></div>`).join('\n')}
           </div>
-          <form class="spui-inbox__composer" onsubmit="event.preventDefault(); SPUI.toast('Message sent', { type: 'success' }); this.reset();">
-            <button class="spui-btn spui-btn--ghost spui-btn--md spui-btn--icon-only" type="button" aria-label="Attach file">${icon('paperclip', { size: 20 })}</button>
+          <form class="spui-inbox__composer" data-spui-composer>
+            <button class="spui-btn spui-btn--ghost spui-btn--md spui-btn--icon-only" type="button" aria-label="Attach file" data-spui-toast="Attachment picker opened" data-spui-toast-type="neutral">${icon('paperclip', { size: 20 })}</button>
             <label class="spui-sr-only" for="inboxComposer">Write a message</label>
-            <input class="spui-input" id="inboxComposer" type="text" placeholder="Write a message...">
+            <input class="spui-input" id="inboxComposer" type="text" placeholder="Write a message..." autocomplete="off">
             <button class="spui-btn spui-btn--md spui-btn--icon" type="submit">${icon('send', { size: 18 })}<span>Send</span></button>
           </form>
         </div>
-      </section>`;
+      </section>
+      ${conversations.map(threadTemplate).join('\n      ')}`;
   return appPage({ title: 'Inbox', active: 'inbox', content });
 }
 

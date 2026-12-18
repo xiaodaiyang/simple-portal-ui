@@ -137,16 +137,43 @@ export function topbar({ prefix = '', searchPlaceholder = 'Search...', brandHref
       <input type="search" placeholder="${esc(searchPlaceholder)}">
     </label>
     <div class="spui-topbar__actions">
-      <button class="spui-topbar__icon-btn" type="button" aria-label="Messages">${icon('message', { size: 22 })}</button>
-      <button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">
-        ${icon('bell', { size: 22 })}
-        <span class="spui-counter spui-count-dot" style="min-width:18px;height:18px;font-size:10px;padding:0 4px">5</span>
-      </button>
-      <button class="spui-topbar__user" type="button" aria-label="Account menu">
-        ${avatar('XP', { size: 36, tone: 'purple' })}
-        <span class="spui-topbar__user-name">X'eriya Ponald</span>
-        ${icon('chevron-down', { size: 18 })}
-      </button>
+      <div class="spui-dropdown spui-topbar__dd">
+        <button class="spui-topbar__icon-btn" type="button" aria-label="Messages" aria-haspopup="true" aria-expanded="false" data-spui-dropdown-toggle>${icon('message', { size: 22 })}</button>
+        <div class="spui-dropdown__menu spui-topbar__menu" role="menu">
+          <div class="spui-topbar__menu-head"><span>Messages</span><span class="spui-body-sm spui-text-muted spui-fw-400">3 new</span></div>
+          <a class="spui-dropdown__item" href="${prefix}inbox.html" role="menuitem">${avatar('JS', { size: 28, tone: 'blue' })}<span><strong class="spui-text-heading spui-fw-500">Jessica Smith</strong><br><span class="spui-mail-item__preview">Could you check my order #ORD-7841?</span></span></a>
+          <a class="spui-dropdown__item" href="${prefix}inbox.html" role="menuitem">${avatar('KM', { size: 28, tone: 'purple' })}<span><strong class="spui-text-heading spui-fw-500">Kevin Miller</strong><br><span class="spui-mail-item__preview">Do you restock the grey hoodie in size L?</span></span></a>
+          <a class="spui-dropdown__item" href="${prefix}inbox.html" role="menuitem">${avatar('OM', { size: 28, tone: 'yellow' })}<span><strong class="spui-text-heading spui-fw-500">Olivia Martinez</strong><br><span class="spui-mail-item__preview">I need to update my shipping address.</span></span></a>
+          <a class="spui-topbar__menu-foot" href="${prefix}inbox.html">Open Inbox</a>
+        </div>
+      </div>
+      <div class="spui-dropdown spui-topbar__dd">
+        <button class="spui-topbar__icon-btn" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" data-spui-dropdown-toggle>
+          ${icon('bell', { size: 22 })}
+          <span class="spui-counter spui-count-dot" style="min-width:18px;height:18px;font-size:10px;padding:0 4px">5</span>
+        </button>
+        <div class="spui-dropdown__menu spui-topbar__menu" role="menu">
+          <div class="spui-topbar__menu-head"><span>Notifications</span><button class="spui-btn spui-btn--link spui-body-sm" type="button" data-spui-clear-badge>Mark all as read</button></div>
+          <a class="spui-dropdown__item" href="${prefix}orders.html" role="menuitem">${icon('shopping-cart', { size: 20 })}<span><strong class="spui-text-heading spui-fw-500">New order #ORD-7841</strong><br><span class="spui-mail-item__preview">Jessica Smith ordered Men Grey Hoodie · 2 min ago</span></span></a>
+          <a class="spui-dropdown__item" href="${prefix}customers.html" role="menuitem">${icon('user-plus', { size: 20 })}<span><strong class="spui-text-heading spui-fw-500">New customer registered</strong><br><span class="spui-mail-item__preview">Noah Garcia created an account · 18 min ago</span></span></a>
+          <a class="spui-dropdown__item" href="${prefix}products.html" role="menuitem">${icon('alert-triangle', { size: 20 })}<span><strong class="spui-text-heading spui-fw-500">Low stock alert</strong><br><span class="spui-mail-item__preview">Violet Graphic Tee has 15 units left · 1 h ago</span></span></a>
+          <a class="spui-dropdown__item" href="${prefix}coupons.html" role="menuitem">${icon('ticket', { size: 20 })}<span><strong class="spui-text-heading spui-fw-500">Coupon almost expired</strong><br><span class="spui-mail-item__preview">FLAT15 expires in 3 days · 2 h ago</span></span></a>
+        </div>
+      </div>
+      <div class="spui-dropdown spui-topbar__dd">
+        <button class="spui-topbar__user" type="button" aria-label="Account menu" aria-haspopup="true" aria-expanded="false" data-spui-dropdown-toggle>
+          ${avatar('XP', { size: 36, tone: 'purple' })}
+          <span class="spui-topbar__user-name">X'eriya Ponald</span>
+          ${icon('chevron-down', { size: 18 })}
+        </button>
+        <div class="spui-dropdown__menu spui-topbar__menu" style="width:230px" role="menu">
+          <a class="spui-dropdown__item" href="${prefix}settings.html" role="menuitem">${icon('user', { size: 20 })}<span>Personal Settings</span></a>
+          <a class="spui-dropdown__item" href="${prefix}settings-notifications.html" role="menuitem">${icon('settings-sliders', { size: 20 })}<span>Global Settings</span></a>
+          <a class="spui-dropdown__item" href="mailto:support@example.com" role="menuitem">${icon('help-circle', { size: 20 })}<span>Help &amp; Support</span></a>
+          <div class="spui-dropdown__divider"></div>
+          <a class="spui-dropdown__item" href="${prefix}auth/login.html" role="menuitem" style="color:var(--spui-red-100)">${icon('log-out', { size: 20 })}<span>Sign Out</span></a>
+        </div>
+      </div>
     </div>
   </header>`;
 }
@@ -245,13 +272,20 @@ export function badge(text, tone = '', extra = '') {
   return `<span class="spui-badge${tone ? ' spui-badge--' + tone : ''}${extra ? ' ' + extra : ''}">${esc(text)}</span>`;
 }
 
-export function pagination({ pages = 8, current = 1, total = null } = {}) {
-  let html = `<nav class="spui-pagination" aria-label="Pagination">`;
-  html += `<button class="spui-page-btn" type="button" aria-label="Previous page"${current === 1 ? ' disabled' : ''}>${icon('chevron-left', { size: 18 })}</button>`;
+export function pagination({ pages = 8, current = 1, tableId = '', pageSize = 0 } = {}) {
+  let html = `<nav class="spui-pagination" aria-label="Pagination"${tableId ? ` data-spui-table-pager="#${tableId}" data-page-size="${pageSize || 5}"` : ''}>`;
+  html += `<button class="spui-page-btn" type="button" data-spui-page="prev" aria-label="Previous page"${current === 1 ? ' disabled' : ''}>${icon('chevron-left', { size: 18 })}</button>`;
+  html += `<span data-spui-pager-pages style="display:contents">`;
   for (let i = 1; i <= pages; i++) {
-    html += `<button class="spui-page-btn${i === current ? ' is-active' : ''}" type="button"${i === current ? ' aria-current="page"' : ''}>${i}</button>`;
+    if (tableId) {
+      // Table-backed pagers render their own buttons in JS; the server markup mirrors the first page.
+      html += `<button class="spui-page-btn${i === current ? ' is-active' : ''}" type="button" data-spui-page-go="${i}"${i === current ? ' aria-current="page"' : ''}>${i}</button>`;
+    } else {
+      html += `<button class="spui-page-btn${i === current ? ' is-active' : ''}" type="button" data-spui-page-go="${i}"${i === current ? ' aria-current="page"' : ''}>${i}</button>`;
+    }
   }
-  html += `<button class="spui-page-btn" type="button" aria-label="Next page"${current === pages ? ' disabled' : ''}>${icon('chevron-right', { size: 18 })}</button>`;
+  html += `</span>`;
+  html += `<button class="spui-page-btn" type="button" data-spui-page="next" aria-label="Next page"${current >= pages ? ' disabled' : ''}>${icon('chevron-right', { size: 18 })}</button>`;
   html += `</nav>`;
   return html;
 }

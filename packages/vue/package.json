@@ -1,0 +1,43 @@
+{
+  "name": "@simple-portal-ui/vue",
+  "version": "1.0.0",
+  "description": "Vue 3 component bindings for Simple Portal UI — script setup, v-model and types powered by the shared design tokens.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "vue": ">=3.4.0"
+  },
+  "dependencies": {
+    "@simple-portal-ui/core": "1.0.0"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "ui-kit",
+    "admin-dashboard",
+    "design-system",
+    "simple-portal-ui"
+  ]
+}

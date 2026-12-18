@@ -73,7 +73,7 @@ export function homeDoc() {
           <div class="docs-hero__actions">
             <a class="spui-btn spui-btn--icon" href="components.html">${icon('grid', { size: 20 })}<span>Browse components</span></a>
             <a class="spui-btn spui-btn--white spui-btn--icon" href="../pages/dashboard.html">${icon('monitor', { size: 20 })}<span>Open live dashboard</span></a>
-            <a class="spui-btn spui-btn--secondary spui-btn--icon" href="getting-started.html">${icon('book', { size: 20 })}<span>Getting started</span></a>
+            <a class="spui-btn spui-btn--secondary spui-btn--icon" href="frameworks.html">${icon('code', { size: 20 })}<span>Vue 3 · React · Svelte bindings</span></a>
           </div>
         </div>
         <div class="docs-stat-row">
@@ -166,6 +166,10 @@ SPUI.icon('bell', { size: 20 });</code></pre>
               <tr><td><code>data-spui-accordion-trigger</code></td><td>accordion header button</td><td>Expands / collapses a panel. Add <code>data-spui-single</code> to the accordion for one-at-a-time.</td></tr>
               <tr><td><code>data-spui-check-all="#table"</code> / <code>data-spui-check-item</code></td><td>checkboxes</td><td>Select-all with indeterminate state; wrap in <code>data-spui-check-scope="#table"</code>.</td></tr>
               <tr><td><code>data-spui-table-filter="#table"</code></td><td>search input</td><td>Live filters table rows by text.</td></tr>
+              <tr><td><code>data-spui-table-pager="#table"</code> + <code>data-page-size="5"</code></td><td><code>.spui-pagination</code></td><td>Pages table rows on the client; renders page buttons dynamically and updates the <code>[data-spui-table-info]</code> counter.</td></tr>
+              <tr><td><code>data-spui-chart-sets='{…}'</code> + <code>data-spui-chart-select="#chart"</code></td><td>chart container / period dropdown</td><td>Swaps chart configuration, metrics and legend when a period is selected.</td></tr>
+              <tr><td><code>data-spui-composer</code> / <code>data-spui-inbox-search</code></td><td>Inbox elements</td><td>Appends a sent message to the thread, updates the preview and filters conversations.</td></tr>
+              <tr><td><code>data-spui-clear-badge</code> / <code>data-spui-indeterminate</code></td><td>buttons / checkboxes</td><td>Clears notification counters; renders the indeterminate checkbox state.</td></tr>
               <tr><td><code>data-spui-toast="Message"</code></td><td>any clickable element</td><td>Shows a success toast when clicked.</td></tr>
               <tr><td><code>data-spui-tooltip="Text"</code> + <code>data-spui-placement</code></td><td>any element</td><td>Pure-CSS tooltip on hover / focus.</td></tr>
               <tr><td><code>data-spui-chart='{…}'</code></td><td>any container</td><td>Renders an SVG chart from a JSON config (see <code>spui-charts.js</code>).</td></tr>

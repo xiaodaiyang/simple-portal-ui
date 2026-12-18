@@ -36,8 +36,14 @@ git status         # dist/ docs/ pages/ 的生成物需要一起提交
 | 页面模板 | `tools/pages/*.mjs` |
 | 文档模板 | `tools/docs/*.mjs` |
 | 共享布局、导航、头像、缩略图等模板工具 | `tools/lib.mjs` |
+| 多框架架构说明与组件 API 约定 | `tools/frameworks/SPEC.md` |
+| React 绑定 / 示例 | `packages/react/`、`examples/react/` |
+| Vue 3 绑定 / 示例 | `packages/vue/`、`examples/vue/` |
+| Svelte 5 绑定 / 示例 | `packages/svelte/`、`examples/svelte/` |
 
-> 注意：`dist/`、`docs/`、`pages/`、`index.html` 都是构建产物。**不要直接手改**，请修改 `src/` 或 `tools/` 后执行 `npm run build`。
+> 注意：`dist/`、`docs/`、`pages/`、`index.html` 与 `packages/core/dist/` 都是构建产物。**不要直接手改**，请修改 `src/` 或 `tools/` 后执行 `npm run build`。
+
+框架绑定与示例使用 npm workspaces 管理：首次构建前在仓库根目录执行一次 `npm install`，随后可用 `npm run build:frameworks`、`npm run build:examples` 或 `npm run build:all` 重新生成产物。新增或调整框架组件时请同步更新 `tools/frameworks/SPEC.md` 与 `docs/frameworks.html`。
 
 ## 代码约定 · Conventions
 

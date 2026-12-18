@@ -1,0 +1,31 @@
+{
+  "name": "@simple-portal-ui/core",
+  "version": "1.0.0",
+  "description": "Framework-agnostic design tokens, stylesheet, icon set and chart runtime shared by every Simple Portal UI binding.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "./dist/spui-icons.js",
+    "./dist/spui-charts.js"
+  ],
+  "style": "./dist/simple-portal-ui.css",
+  "exports": {
+    ".": "./dist/simple-portal-ui.css",
+    "./css": "./dist/simple-portal-ui.css",
+    "./icons": "./dist/icons.mjs",
+    "./icon-runtime": "./dist/spui-icons.js",
+    "./charts": "./dist/spui-charts.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "design-tokens",
+    "css",
+    "icons",
+    "charts",
+    "simple-portal-ui"
+  ]
+}

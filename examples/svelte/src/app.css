@@ -1,0 +1,164 @@
+/* Example-level layout helpers layered on top of the shared Simple Portal UI stylesheet. */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.spui-card.spui-stat {
+  height: 100%;
+}
+
+.orders-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.order-tabs {
+  margin-bottom: 20px;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.empty-icon {
+  margin-bottom: 16px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.gallery-grid .g-span-2 {
+  grid-column: 1 / -1;
+}
+
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-label {
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--spui-text-muted);
+}
+
+.demo-readout {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--spui-text-body);
+}
+
+.demo-readout strong {
+  color: var(--spui-text-heading);
+  font-weight: 600;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 12px;
+}
+
+.icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border: 1px solid var(--spui-border);
+  border-radius: var(--spui-radius-md);
+  color: var(--spui-text-body);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.icon-tile .spui-icon {
+  color: var(--spui-primary-100);
+}
+
+.gallery-range .spui-input-wrap,
+.gallery-range .spui-input {
+  width: 100%;
+}
+
+.avatar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+}
+
+.progress-list {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 200px;
+}
+
+.ring-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.modal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--spui-text-body);
+}
+
+@media (max-width: 1180px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}

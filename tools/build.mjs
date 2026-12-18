@@ -2,10 +2,10 @@
 //   node tools/build.mjs
 // Concatenates CSS, emits JS bundles and renders every docs/pages HTML file.
 
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc } from './lib.mjs';
-import { icons } from './icons.mjs';
+import { icons, iconCategories } from './icons.mjs';
 import { illustrations } from './illustrations.mjs';
 import { pages } from './pages/index.mjs';
 import { docs } from './docs/index.mjs';
@@ -69,6 +69,22 @@ function buildAssets() {
   write('assets/img/favicon.svg', logo);
 }
 
+/* ---- 3b. Sync the shared core package ------------------------------------------- */
+function syncCorePackage() {
+  const coreDist = p('packages', 'core', 'dist');
+  ensureDir(coreDist);
+  copyFileSync(p('dist/css/simple-portal-ui.css'), path.join(coreDist, 'simple-portal-ui.css'));
+  copyFileSync(p('dist/js/spui-icons.js'), path.join(coreDist, 'spui-icons.js'));
+  copyFileSync(p('dist/js/spui-charts.js'), path.join(coreDist, 'spui-charts.js'));
+  // ESM icon data for framework bindings (tree-shakeable named exports)
+  const esm = `/*! simple-portal-ui — icon & illustration data (ESM, auto-generated from tools/icons.mjs) */\n` +
+    `export const icons = ${JSON.stringify(icons, null, 2)};\n\n` +
+    `export const illustrations = ${JSON.stringify(illustrations, null, 2)};\n\n` +
+    `export const iconCategories = ${JSON.stringify(iconCategories, null, 2)};\n\n` +
+    `export default icons;\n`;
+  writeFileSync(path.join(coreDist, 'icons.mjs'), esm, 'utf8');
+}
+
 /* ---- 4. HTML pages ----------------------------------------------------------------- */
 function buildHtml() {
   let count = 0;
@@ -104,6 +120,7 @@ if (args.has('--clean')) {
 const [libCss, docsCss] = buildCss();
 buildJs();
 buildAssets();
+syncCorePackage();
 const htmlCount = buildHtml();
 
 const kb = (n) => (n / 1024).toFixed(1) + ' KB';

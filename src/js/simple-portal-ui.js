@@ -126,6 +126,30 @@
       return;
     }
 
+    /* Standalone pagination (not managed by a table pager) */
+    if (closest(target, '.spui-page-btn') && closest(target, '.spui-pagination:not([data-spui-table-pager])')) {
+      var pageBtn = closest(target, '.spui-page-btn');
+      var nav = closest(pageBtn, '.spui-pagination');
+      if (!pageBtn.disabled && !pageBtn.classList.contains('spui-page-btn--ellipsis')) {
+        var numeric = pageBtn.hasAttribute('data-spui-page-go') || /^\d+$/.test(pageBtn.textContent.trim());
+        if (numeric) {
+          $$('.spui-page-btn', nav).forEach(function (b) { b.classList.remove('is-active'); b.removeAttribute('aria-current'); });
+          pageBtn.classList.add('is-active');
+          pageBtn.setAttribute('aria-current', 'page');
+        }
+        fire(nav, 'spui:page', { page: Number(pageBtn.textContent.trim()) || null });
+      }
+      return;
+    }
+
+    /* Mark notifications as read */
+    if (closest(target, '[data-spui-clear-badge]')) {
+      $$('.spui-topbar .spui-count-dot').forEach(function (dot) { dot.remove(); });
+      closeAllDropdowns();
+      SPUI.toast('All notifications marked as read', { type: 'success' });
+      return;
+    }
+
     /* Password visibility */
     var pw = closest(target, '[data-spui-password-toggle]');
     if (pw) {
@@ -354,6 +378,178 @@
     });
   }
 
+  /* ---- Chart period switching ------------------------------------------------- */
+  document.addEventListener('spui:select', function (event) {
+    var dd = event.target;
+    if (!dd || !dd.hasAttribute || !dd.hasAttribute('data-spui-chart-select')) return;
+    applyChartSet(dd, event.detail && event.detail.value);
+  });
+
+  function applyChartSet(dd, value) {
+    var chart = $(dd.getAttribute('data-spui-chart-select'));
+    if (!chart) return;
+    var sets;
+    try { sets = JSON.parse(chart.getAttribute('data-spui-chart-sets') || '{}'); } catch (err) { return; }
+    var set = sets[value];
+    if (!set) return;
+    chart.setAttribute('data-spui-chart', JSON.stringify(set.chart));
+    if (SPUI.charts && SPUI.charts.render) SPUI.charts.render(chart);
+    var scope = closest(chart, 'section') || document;
+    if (set.metrics) {
+      $$('[data-spui-metric]', scope).forEach(function (el, i) {
+        if (set.metrics[i] != null) el.textContent = set.metrics[i];
+      });
+    }
+    if (set.metricLabels) {
+      $$('[data-spui-metric-label]', scope).forEach(function (el, i) {
+        if (set.metricLabels[i] != null) el.textContent = set.metricLabels[i];
+      });
+    }
+    if (set.legend) {
+      $$('[data-spui-legend]', scope).forEach(function (el, i) {
+        if (set.legend[i] != null) el.textContent = set.legend[i];
+      });
+    }
+    fire(chart, 'spui:chart-period', { period: value });
+  }
+
+  /* ---- Table pagination + filtering ------------------------------------------- */
+  function setupTablePager(pager) {
+    var selector = pager.getAttribute('data-spui-table-pager');
+    var table = $(selector);
+    if (!table) return;
+    var size = Number(pager.getAttribute('data-page-size') || 5);
+    var page = 1;
+
+    function allRows() { return $$('tbody tr', table); }
+
+    function currentQuery() {
+      var q = '';
+      $$('[data-spui-table-filter]').forEach(function (input) {
+        if (input.getAttribute('data-spui-table-filter') === selector) q = input.value.trim().toLowerCase();
+      });
+      return q;
+    }
+
+    function render() {
+      var query = currentQuery();
+      var rows = allRows();
+      var visible = rows.filter(function (row) { return !query || row.textContent.toLowerCase().indexOf(query) !== -1; });
+      var pages = Math.max(1, Math.ceil(visible.length / size));
+      if (page > pages) page = pages;
+      var start = (page - 1) * size;
+      rows.forEach(function (row) { row.hidden = true; });
+      visible.slice(start, start + size).forEach(function (row) { row.hidden = false; });
+
+      var slots = $('[data-spui-pager-pages]', pager);
+      if (slots) {
+        var html = '';
+        for (var i = 1; i <= pages; i++) {
+          html += '<button class="spui-page-btn' + (i === page ? ' is-active' : '') + '" type="button" data-spui-page-go="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+        }
+        slots.innerHTML = html;
+      }
+      var prev = $('[data-spui-page="prev"]', pager);
+      var next = $('[data-spui-page="next"]', pager);
+      if (prev) prev.disabled = page === 1;
+      if (next) next.disabled = page === pages;
+
+      var info = $('[data-spui-table-info="' + selector + '"]');
+      if (info) {
+        info.textContent = visible.length
+          ? 'Showing ' + (start + 1) + '–' + Math.min(start + size, visible.length) + ' of ' + visible.length + ' results'
+          : 'No matching results';
+      }
+      var master = $('input[data-spui-check-all]', table);
+      if (master) { master.checked = false; master.indeterminate = false; }
+    }
+
+    pager.addEventListener('click', function (event) {
+      var btn = closest(event.target, '.spui-page-btn');
+      if (!btn || btn.disabled) return;
+      if (btn.hasAttribute('data-spui-page-go')) page = Number(btn.getAttribute('data-spui-page-go'));
+      else if (btn.getAttribute('data-spui-page') === 'prev') page = Math.max(1, page - 1);
+      else if (btn.getAttribute('data-spui-page') === 'next') page = page + 1;
+      else if (/^\d+$/.test(btn.textContent.trim())) page = Number(btn.textContent.trim());
+      render();
+      fire(pager, 'spui:page', { page: page });
+    });
+
+    table._spuiReset = function () { page = 1; render(); };
+    table._spuiRender = render;
+    render();
+  }
+
+  /* ---- Inbox conversation switching ---------------------------------------------- */
+  var AVATAR_TONES = {
+    blue: ['#ecf2ff', '#1e5eff'], grey: ['#e6e9f4', '#5a607f'], green: ['#daf9ec', '#06a561'],
+    red: ['#fde7ea', '#f0142f'], yellow: ['#fff9e1', '#f99600'], purple: ['#f0e9ff', '#7b4dff'], cyan: ['#e0f8ff', '#0aa5d8']
+  };
+
+  function initInbox(inbox) {
+    var items = $$('.spui-mail-item[data-thread]', inbox);
+    var chat = $('.spui-inbox__chat', inbox);
+    if (!items.length || !chat) return;
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        items.forEach(function (i) {
+          i.classList.toggle('is-active', i === item);
+          i.setAttribute('aria-selected', String(i === item));
+        });
+        var dot = $('.spui-mail-item__dot', item);
+        if (dot) dot.remove();
+        var tpl = $('#' + item.getAttribute('data-thread'));
+        if (!tpl) return;
+        var nameEl = $('.spui-inbox__chat-name', chat);
+        if (nameEl) nameEl.textContent = item.getAttribute('data-name') || '';
+        var av = $('.spui-inbox__avatar', chat);
+        if (av) {
+          var tone = AVATAR_TONES[item.getAttribute('data-tone') || 'blue'] || AVATAR_TONES.blue;
+          av.style.setProperty('--spui-avatar-bg', tone[0]);
+          av.style.setProperty('--spui-avatar-fg', tone[1]);
+          av.textContent = item.getAttribute('data-initials') || '';
+        }
+        var statusEl = $('.spui-inbox__status', chat);
+        if (statusEl) statusEl.textContent = item.hasAttribute('data-online') ? 'Online' : 'Away';
+        var msgs = $('.spui-inbox__messages', chat);
+        if (msgs) { msgs.innerHTML = tpl.innerHTML; msgs.scrollTop = msgs.scrollHeight; }
+      });
+    });
+
+    var search = $('[data-spui-inbox-search]', inbox);
+    if (search) {
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        items.forEach(function (i) { i.hidden = !!q && i.textContent.toLowerCase().indexOf(q) === -1; });
+      });
+    }
+
+    var composer = $('[data-spui-composer]', chat);
+    if (composer) {
+      composer.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var input = $('input[type="text"], input:not([type])', composer);
+        var text = input ? input.value.trim() : '';
+        if (!text) { if (input) input.focus(); return; }
+        var msgs = $('.spui-inbox__messages', chat);
+        var time = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        var wrap = document.createElement('div');
+        wrap.className = 'spui-msg spui-msg--out';
+        var bubble = document.createElement('div');
+        var b = document.createElement('div'); b.className = 'spui-msg__bubble'; b.textContent = text;
+        var t = document.createElement('div'); t.className = 'spui-msg__time'; t.textContent = time;
+        bubble.appendChild(b); bubble.appendChild(t); wrap.appendChild(bubble);
+        msgs.appendChild(wrap);
+        msgs.scrollTop = msgs.scrollHeight;
+        input.value = '';
+        input.focus();
+        var preview = $('.spui-mail-item.is-active .spui-mail-item__preview', inbox);
+        if (preview) preview.textContent = text;
+        SPUI.toast('Message sent', { type: 'success' });
+      });
+    }
+  }
+
   /* ---- Init ----------------------------------------------------------------------- */
   function init() {
     var savedTheme = null;
@@ -369,6 +565,8 @@
       });
     });
     $$('[data-spui-autocomplete]').forEach(setupAutocomplete);
+    $$('[data-spui-table-pager]').forEach(setupTablePager);
+    $$('.spui-inbox').forEach(initInbox);
     $$('.spui-modal').forEach(function (modal) {
       if (!modal.hasAttribute('aria-hidden')) modal.setAttribute('aria-hidden', 'true');
     });
@@ -382,6 +580,7 @@
       var table = $(input.getAttribute('data-spui-table-filter'));
       if (!table) return;
       input.addEventListener('input', function () {
+        if (table._spuiReset) { table._spuiReset(); return; }
         var q = input.value.trim().toLowerCase();
         $$('tbody tr', table).forEach(function (row) {
           row.hidden = !!q && row.textContent.toLowerCase().indexOf(q) === -1;

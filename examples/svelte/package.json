@@ -1,0 +1,15 @@
+{
+  "name": "@simple-portal-ui/example-svelte",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@simple-portal-ui/svelte": "1.0.0",
+    "svelte": "^5.61.1"
+  }
+}

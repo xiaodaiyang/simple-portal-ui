@@ -13,6 +13,7 @@ const NAV = [
   ] },
   { group: 'Library', items: [
     { slug: 'components', label: 'Components', icon: 'grid', href: 'components.html' },
+    { slug: 'frameworks', label: 'Frameworks', icon: 'code', href: 'frameworks.html' },
     { slug: 'variations', label: 'Design Variations', icon: 'layers', href: 'variations.html' },
     { slug: 'pages', label: 'Designed Pages', icon: 'monitor', href: 'index.html#designed-pages' }
   ] }
@@ -20,6 +21,7 @@ const NAV = [
 
 const TOP = [
   ['components', 'Components', 'components.html'],
+  ['frameworks', 'Frameworks', 'frameworks.html'],
   ['colors', 'Colors', 'colors.html'],
   ['typography', 'Typography', 'typography.html'],
   ['icons', 'Icons', 'icons.html'],

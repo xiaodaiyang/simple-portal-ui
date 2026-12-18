@@ -95,6 +95,14 @@
 
 .spui-topbar__toggle { display: none; }
 
+.spui-topbar .spui-topbar__dd { position: relative; width: auto; flex: none; }
+.spui-topbar__menu { left: auto; right: 0; width: 300px; padding: 8px; }
+.spui-topbar__menu-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 8px; font-size: 14px; font-weight: 600; color: var(--spui-text-heading); }
+.spui-topbar__menu .spui-dropdown__item { align-items: flex-start; }
+.spui-topbar__menu .spui-dropdown__item .spui-mail-item__preview { white-space: normal; }
+.spui-topbar__menu .spui-avatar { margin-top: 1px; }
+.spui-topbar__menu-foot { display: block; width: 100%; padding: 8px 10px 6px; border-top: 1px solid var(--spui-border); margin-top: 6px; font-size: 13px; font-weight: 500; text-align: center; color: var(--spui-color-primary); }
+
 /* ---- Shell ---------------------------------------------------------------- */
 .spui-shell {
   display: flex;
@@ -112,7 +120,7 @@
   flex-direction: column;
   justify-content: space-between;
   width: var(--spui-sidebar-width);
-  padding: 12px 16px 16px;
+  padding: 10px 16px 12px;
   overflow-y: auto;
   background: var(--spui-bg-body);
   scrollbar-width: thin;
@@ -122,7 +130,7 @@
 .spui-sidebar__nav { display: flex; flex-direction: column; gap: 2px; flex: none; }
 
 .spui-sidebar__label {
-  margin: 18px 0 6px;
+  margin: 16px 0 6px;
   padding: 0 16px;
   font-size: 13px;
   line-height: 16px;
