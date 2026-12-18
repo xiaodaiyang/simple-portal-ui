@@ -106,6 +106,8 @@
 │   ├── illustrations.mjs illustration source
 │   ├── pages/            templates for /pages
 │   └── docs/             templates for /docs
+├── packages/             framework bindings: @simple-portal-ui/{core,react,vue,svelte}
+├── examples/             interactive demos: react · vue · svelte · g2-gsap
 ├── docs/                 documentation site (generated)
 ├── pages/                designed pages (generated)
 └── assets/img/           logo, favicon</code></pre>
@@ -114,12 +116,18 @@
           <div class="docs-section__head">
             <div class="docs-section__kicker">Step 03</div>
             <h2>Build &amp; preview<a class="docs-anchor" href="#build" aria-label="Link to section">#</a></h2>
-            <p class="docs-section__lead">The tooling uses only Node.js built-ins — there is nothing to install.</p>
+            <p class="docs-section__lead">The tooling uses only Node.js built-ins — there is nothing to install for the base kit. Framework bindings and the G2 + GSAP showcase use npm workspaces.</p>
           </div>
-<pre class="docs-code"><code>npm run dev      # build once and serve on http://localhost:5173
-npm run build    # regenerate dist/ + docs/ + pages/
-npm start        # serve the existing files
-npm run clean    # remove generated output and rebuild</code></pre>
+<pre class="docs-code"><code>npm run dev        # build once and serve on http://localhost:5173
+npm run build      # regenerate dist/ + docs/ + pages/ and sync packages/core
+npm start          # serve the existing files
+npm run clean      # remove generated output and rebuild
+
+npm install              # workspace dependencies (bindings + examples)
+npm run build:frameworks # @simple-portal-ui/{react,vue,svelte}
+npm run build:examples   # examples/{react,vue,svelte}
+npm run build:motion     # examples/g2-gsap (AntV G2 + GSAP showcase)
+npm run build:all        # everything above</code></pre>
           <p class="spui-body-sm spui-text-muted spui-mt-4">Pages are generated from small template modules in <code>tools/pages/</code>; shared shell markup lives in <code>tools/lib.mjs</code>. Edit a template and run <code>npm run build</code> to see the change.</p>
         </section>
         <section class="docs-section" id="js-api">

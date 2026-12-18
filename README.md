@@ -35,6 +35,10 @@ A dependency-free admin portal UI kit — design tokens, 11 component groups, an
 | --- | --- | --- |
 | ![React example](assets/screenshots/react-example.png) | ![Vue example](assets/screenshots/vue-example.png) | ![Svelte example](assets/screenshots/svelte-example.png) |
 
+高级图表与动效示例（AntV G2 5 图表 + GSAP 3 动效，示例应用 `examples/g2-gsap`）：
+
+![AntV G2 + GSAP showcase](assets/screenshots/g2-gsap.png)
+
 ---
 
 ## 概述
@@ -165,13 +169,15 @@ npm run clean    # 清理生成物并重新构建
 
 # 多框架绑定与示例应用（首次执行前需 npm install 安装工作区依赖）
 npm run build:frameworks   # 构建 @simple-portal-ui/{react,vue,svelte}
-npm run build:examples     # 构建 examples/{react,vue,svelte} → dist/（构建产物已提交）
+npm run build:examples     # 构建 examples/{react,vue,svelte,g2-gsap} → dist/（构建产物已提交）
+npm run build:motion       # 仅构建 AntV G2 + GSAP 高级示例
 npm run build:all          # 依次执行以上全部
 ```
 
 - 文档站：`http://localhost:5173/docs/index.html`
 - 页面示例：`http://localhost:5173/pages/dashboard.html`
 - 框架示例：`http://localhost:5173/examples/react/dist/index.html`（Vue / Svelte 同理）
+- 高级动效示例：`http://localhost:5173/examples/g2-gsap/dist/index.html`
 
 ---
 
@@ -206,10 +212,11 @@ simple-portal-ui/
 │   ├── react/                 @simple-portal-ui/react  React 18/19 组件库 + 类型声明
 │   ├── vue/                   @simple-portal-ui/vue    Vue 3 SFC 组件库 + 类型声明
 │   └── svelte/                @simple-portal-ui/svelte Svelte 5 组件库 + 类型声明
-├── examples/                  各框架可交互示例应用（构建产物已提交，可直接在线访问）
+├── examples/                  可交互示例应用（构建产物已提交，可直接在线访问）
 │   ├── react/                 Vite + React 订单工作台
 │   ├── vue/                   Vite + Vue 3 订单工作台
-│   └── svelte/                Vite + Svelte 5 订单工作台
+│   ├── svelte/                Vite + Svelte 5 订单工作台
+│   └── g2-gsap/               AntV G2 5 图表 + GSAP 3 动效高级示例
 ├── assets/
 │   ├── img/                   logo 与 favicon
 │   └── screenshots/           README 预览截图
@@ -366,6 +373,24 @@ Checkbox（支持半选状态）、Radio、Switch（三档尺寸）、Selector�
 | `funnel` | 漏斗图 | `stages`（`label`、`value`、`valueLabel`） |
 | `map` | 点阵世界地图，支持高亮点与标记 | `highlight`、`markers`、`color`、`activeColor` |
 | `sparkline` | 迷你趋势线 | `values`、`color`、`fill` |
+
+### 可选高级方案：AntV G2 + GSAP
+
+核心图表保持零依赖；当项目需要更丰富的图表交互或独立的动效引擎时，`examples/g2-gsap` 演示如何在**不改变设计 Token 与外壳组件**的前提下叠加 [AntV G2 5](https://g2.antv.antgroup.com/) 与 [GSAP 3](https://gsap.com/)：
+
+| 维度 | 内置 SVG 图表（默认） | AntV G2 5 + GSAP 3 示例 |
+| --- | --- | --- |
+| 依赖 | 无 | `@antv/g2`、`gsap`（示例应用内） |
+| 构建体积（JS，gzip） | 约 8 KB | 约 448 KB |
+| 渲染方式 | SVG | Canvas（G2 自适配容器） |
+| 能力 | 折线 / 面积 / 柱状 / 环形 / 漏斗 / 点阵地图 / Sparkline，常驻提示、周期切换 | G2：Tooltip、图例筛选、刷选高亮、数据变更过渡（morphing / pathIn / scale）；GSAP：入场时间线、数字滚动、ScrollTrigger、模态框与 Toast 过渡 |
+| 无障碍降级 | 纯 CSS `prefers-reduced-motion` | 完整 `prefers-reduced-motion` 分支：直接写入终值、不执行补间 |
+
+示例页面包含：G2 折线图（双系列 + 刷选高亮 + 图例筛选 + 三段周期切换）、柱状图、面积 + 折线组合图、环形图、横向漏斗条、设备占比柱状图；GSAP 负责统计卡片与图表的错峰入场、数字滚动、`ScrollTrigger` 滚动显现、订单详情弹窗时间线以及 Toast 进出场。
+
+- 源码：`examples/g2-gsap/`（`src/charts.ts` 为 G2 图表工厂，`src/main.ts` 为 GSAP 动效与页面交互）
+- 在线示例：https://xiaodaiyang.github.io/simple-portal-ui/examples/g2-gsap/dist/index.html
+- 文档说明：[docs/frameworks.html#g2-gsap](docs/frameworks.html)
 
 ---
 

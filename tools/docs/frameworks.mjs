@@ -207,6 +207,46 @@ const svg = '<svg class="spui-icon" width="24" height="24" viewBox="0 0 24 24">'
 
 // behaviour (dropdowns, modals, tabs, toasts) is opt-in via attributes:
 // <button class="spui-btn spui-btn--md" data-spui-modal-open="#dialog">Open</button>`))}
+
+${docsSection('g2-gsap', 'Showcase', 'Optional: AntV G2 + GSAP', 'The core charts stay dependency-free. When a project needs richer chart interactions or a dedicated animation engine, the <code>examples/g2-gsap</code> showcase demonstrates how to layer <strong>AntV G2 5</strong> and <strong>GSAP 3</strong> on top of the same design tokens and shell components — without changing how the rest of the library is consumed.', `
+          <div class="docs-demo" style="padding:0;overflow:hidden"><img src="../assets/screenshots/g2-gsap.png" alt="AntV G2 charts animated with GSAP inside the Simple Portal UI shell" style="display:block;width:100%;height:auto"></div>
+          <div class="docs-grid docs-grid--2 spui-mt-6">
+            <div class="docs-demo">
+              <div class="docs-label">AntV G2 5.4 — chart layer</div>
+              <ul class="spui-body-sm spui-text-body" style="margin:0;padding-left:18px;line-height:1.9">
+                <li>Declarative canvas charts: line with brush highlight and legend filtering, composed area + line, donut, horizontal funnel bars, columns</li>
+                <li>Built-in tooltips, shared hover state and data-change transitions (<code>morphing</code>, <code>pathIn</code>, <code>scaleInX/Y</code>)</li>
+                <li>Canvas rendering with <code>autoFit</code>, so charts resize with the card grid</li>
+              </ul>
+            </div>
+            <div class="docs-demo">
+              <div class="docs-label">GSAP 3.15 — motion layer</div>
+              <ul class="spui-body-sm spui-text-body" style="margin:0;padding-left:18px;line-height:1.9">
+                <li>Intro timeline: staggered stat cards and chart cards, with <code>clearProps</code> so layout stays clean</li>
+                <li>Animated number counters that re-run when the period changes</li>
+                <li><code>ScrollTrigger</code> reveals for below-the-fold sections, modal open / close timeline, toast transitions</li>
+                <li>Full <code>prefers-reduced-motion</code> fallback: values are written immediately and no tweens run</li>
+              </ul>
+            </div>
+          </div>
+          ${code(`import { Chart } from '@antv/g2';
+import gsap from 'gsap';
+
+const chart = new Chart({ container, autoFit: true, height: 300 });
+chart.line().data(points).encode('x', 'hour').encode('y', 'orders').encode('color', 'series')
+  .animate('enter', { type: 'pathIn', duration: 900 })
+  .interaction('tooltip', { shared: true });
+chart.render();
+
+gsap.fromTo('.spui-stat', { autoAlpha: 0, y: 24 },
+  { autoAlpha: 1, y: 0, stagger: 0.08, clearProps: 'transform,opacity,visibility' });`)}
+          <div class="docs-row spui-mt-6">
+            <a class="spui-btn spui-btn--md spui-btn--icon" href="../examples/g2-gsap/dist/index.html">${icon('external-link', { size: 18 })}<span>Open the G2 + GSAP showcase</span></a>
+            <span class="spui-tag">G2 5.4.9 · MIT</span>
+            <span class="spui-tag">GSAP 3.15.1 · Standard no-charge license</span>
+            <span class="spui-tag spui-tag--warning">+448 kB gzip vs zero-dependency chart runtime</span>
+          </div>
+          <p class="spui-body-sm spui-text-muted spui-mt-4">Bundle sizes from the production build of the showcase: JavaScript 447.5 kB gzip (G2 + GSAP) and CSS 16.4 kB gzip. The default kit keeps charts at roughly 8 kB gzip with no third-party code — choose per project.</p>`)}
 `;
   return docsPage({ title: 'Framework Bindings', slug: 'frameworks', description: 'Vue 3, React and Svelte bindings for Simple Portal UI — shared tokens, typed components and interactive examples.', content });
 }

@@ -86,7 +86,7 @@ export function homeDoc() {
         <div class="docs-feature-grid">
           <div class="docs-feature"><span class="docs-feature__icon">${icon('palette', { size: 22 })}</span><h3>Design tokens</h3><p>Six color palettes, a complete type scale, spacing, radii, shadows and a dark theme — defined once as CSS custom properties.</p><a href="colors.html">Color system →</a></div>
           <div class="docs-feature"><span class="docs-feature__icon">${icon('grid', { size: 22 })}</span><h3>Component library</h3><p>Buttons, inputs, dropdowns, selection controls, navigation, feedback, tables, modals, pickers and data display.</p><a href="components.html">Components →</a></div>
-          <div class="docs-feature"><span class="docs-feature__icon">${icon('bar-chart', { size: 22 })}</span><h3>SVG charts, no chart library</h3><p>Line, area, bar, donut, funnel, sparkline and dot-map charts rendered as SVG by a small, dependency-free script.</p><a href="../pages/reports.html">Reports page →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon">${icon('bar-chart', { size: 22 })}</span><h3>SVG charts, no chart library</h3><p>Line, area, bar, donut, funnel, sparkline and dot-map charts rendered as SVG by a small, dependency-free script. For richer interactions, an optional AntV G2 + GSAP showcase is included.</p><a href="../pages/reports.html">Reports page →</a> · <a href="frameworks.html#g2-gsap">G2 + GSAP showcase →</a></div>
           <div class="docs-feature"><span class="docs-feature__icon">${icon('layers', { size: 22 })}</span><h3>Layout variations</h3><p>Light, dark and white navigation treatments with the sidebar promo banner — shown side by side.</p><a href="variations.html">Variations →</a></div>
           <div class="docs-feature"><span class="docs-feature__icon">${icon('monitor', { size: 22 })}</span><h3>Page templates</h3><p>Dashboards, commerce, content, settings, pricing, reports, authentication, empty states and component showcases.</p><a href="#designed-pages">All pages →</a></div>
           <div class="docs-feature"><span class="docs-feature__icon">${icon('code', { size: 22 })}</span><h3>No build step to consume</h3><p>Link one stylesheet and two scripts, then write HTML. The optional Node script only regenerates the static site.</p><a href="getting-started.html">Getting started →</a></div>
@@ -134,6 +134,8 @@ export function gettingStartedDoc() {
 │   ├── illustrations.mjs illustration source
 │   ├── pages/            templates for /pages
 │   └── docs/             templates for /docs
+├── packages/             framework bindings: @simple-portal-ui/{core,react,vue,svelte}
+├── examples/             interactive demos: react · vue · svelte · g2-gsap
 ├── docs/                 documentation site (generated)
 ├── pages/                designed pages (generated)
 └── assets/img/           logo, favicon</code></pre>`;
@@ -201,7 +203,7 @@ SPUI.icon('bell', { size: 20 });</code></pre>
 
 ${docsSection('quick-start', 'Step 01', 'Quick start', 'Include the stylesheet, the icon runtime and the core script. That is all you need for every component except charts.', quick)}
 ${docsSection('structure', 'Step 02', 'Project structure', 'Source files are small and single-purpose. The build concatenates the CSS modules in numeric order, embeds the icon set into a runtime script and writes the HTML pages.', structure)}
-${docsSection('build', 'Step 03', 'Build &amp; preview', 'The tooling uses only Node.js built-ins — there is nothing to install.', `<pre class="docs-code"><code>npm run dev      # build once and serve on http://localhost:5173\nnpm run build    # regenerate dist/ + docs/ + pages/\nnpm start        # serve the existing files\nnpm run clean    # remove generated output and rebuild</code></pre>
+${docsSection('build', 'Step 03', 'Build &amp; preview', 'The tooling uses only Node.js built-ins — there is nothing to install for the base kit. Framework bindings and the G2 + GSAP showcase use npm workspaces.', `<pre class="docs-code"><code>npm run dev        # build once and serve on http://localhost:5173\nnpm run build      # regenerate dist/ + docs/ + pages/ and sync packages/core\nnpm start          # serve the existing files\nnpm run clean      # remove generated output and rebuild\n\nnpm install              # workspace dependencies (bindings + examples)\nnpm run build:frameworks # @simple-portal-ui/{react,vue,svelte}\nnpm run build:examples   # examples/{react,vue,svelte}\nnpm run build:motion     # examples/g2-gsap (AntV G2 + GSAP showcase)\nnpm run build:all        # everything above</code></pre>
           <p class="spui-body-sm spui-text-muted spui-mt-4">Pages are generated from small template modules in <code>tools/pages/</code>; shared shell markup lives in <code>tools/lib.mjs</code>. Edit a template and run <code>npm run build</code> to see the change.</p>`)}
 ${docsSection('js-api', 'Reference', 'JavaScript API', 'All behaviour is wired through data attributes, but a few helpers are exposed on <code>window.SPUI</code>.', jsApi)}
 ${docsSection('data-attributes', 'Reference', 'Data attribute reference', 'Add these attributes to your own markup to get the interactive behaviour without writing JavaScript.', dataAttrs)}

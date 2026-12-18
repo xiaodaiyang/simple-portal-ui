@@ -1,0 +1,119 @@
+/* Layout helpers for the G2 + GSAP showcase — all colours and primitives come from simple-portal-ui. */
+
+html { scroll-behavior: smooth; }
+
+body { margin: 0; }
+
+.spui-topbar__badge { margin-left: 6px; }
+
+.page-subtitle {
+  margin: 6px 0 0;
+  color: var(--spui-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.chart-host {
+  width: 100%;
+  min-height: 232px;
+}
+
+.chart-host--tall { min-height: 300px; }
+
+.chart-metrics {
+  display: flex;
+  gap: 36px;
+  margin: 12px 0 4px;
+}
+
+.chart-metric__value {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--spui-text-heading);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-metric__label {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--spui-text-body);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.card-head .spui-card__title { margin: 0; }
+
+.segmented-wrap { flex: none; }
+
+.legend-inline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  align-self: flex-end;
+  font-size: 14px;
+  color: var(--spui-text-body);
+}
+
+.legend-inline span { display: inline-flex; align-items: center; gap: 6px; }
+
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.donut-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.donut-summary__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--spui-text-body);
+}
+
+.donut-summary__row strong { margin-left: auto; color: var(--spui-text-heading); font-weight: 600; }
+
+.motion-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--spui-text-muted);
+}
+
+.activity-row {
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.activity-row:focus-visible { outline: 2px solid var(--spui-primary-100); outline-offset: -2px; }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.detail-grid dt { font-size: 13px; color: var(--spui-text-muted); margin-bottom: 2px; }
+.detail-grid dd { margin: 0; font-size: 15px; color: var(--spui-text-heading); font-weight: 500; }
+
+.tech-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+@media (max-width: 900px) {
+  .chart-metrics { gap: 24px; }
+  .card-head { flex-wrap: wrap; }
+  .legend-inline { margin-left: 0; }
+}

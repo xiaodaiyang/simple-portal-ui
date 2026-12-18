@@ -24,8 +24,9 @@
     "start": "node tools/serve.mjs",
     "clean": "node tools/build.mjs --clean",
     "build:frameworks": "npm run build -w @simple-portal-ui/react && npm run build -w @simple-portal-ui/vue && npm run build -w @simple-portal-ui/svelte",
-    "build:examples": "npm run build -w @simple-portal-ui/example-react && npm run build -w @simple-portal-ui/example-vue && npm run build -w @simple-portal-ui/example-svelte",
-    "build:all": "npm run build && npm run build:frameworks && npm run build:examples"
+    "build:examples": "npm run build -w @simple-portal-ui/example-react && npm run build -w @simple-portal-ui/example-vue && npm run build -w @simple-portal-ui/example-svelte && npm run build -w @simple-portal-ui/example-g2-gsap",
+    "build:all": "npm run build && npm run build:frameworks && npm run build:examples",
+    "build:motion": "npm run build -w @simple-portal-ui/example-g2-gsap"
   },
   "keywords": [
     "ui-kit",
@@ -39,7 +40,9 @@
     "svelte",
     "charts",
     "figma",
-    "reference"
+    "reference",
+    "antv-g2",
+    "gsap"
   ],
   "engines": {
     "node": ">=18"
