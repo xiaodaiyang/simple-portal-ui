@@ -14,6 +14,7 @@ const NAV = [
   { group: 'Library', items: [
     { slug: 'components', label: 'Components', icon: 'grid', href: 'components.html' },
     { slug: 'frameworks', label: 'Frameworks', icon: 'code', href: 'frameworks.html' },
+    { slug: 'effects', label: 'Effects Lab', icon: 'zap', href: 'effects.html' },
     { slug: 'variations', label: 'Design Variations', icon: 'layers', href: 'variations.html' },
     { slug: 'pages', label: 'Designed Pages', icon: 'monitor', href: 'index.html#designed-pages' }
   ] }
@@ -22,6 +23,7 @@ const NAV = [
 const TOP = [
   ['components', 'Components', 'components.html'],
   ['frameworks', 'Frameworks', 'frameworks.html'],
+  ['effects', 'Effects', 'effects.html'],
   ['colors', 'Colors', 'colors.html'],
   ['typography', 'Typography', 'typography.html'],
   ['icons', 'Icons', 'icons.html'],
@@ -73,7 +75,7 @@ ${content}
 
   <footer class="docs-footer">
     <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
-    <span>Design reference: Modernize style admin UI · Rewritten as an open learning resource</span>
+    <span>Design reference: Modernize style admin UI · Vendored effects: Lucian UX/UI Prompt (MIT, © 2026 Seokwoooo)</span>
   </footer>
 
   <script src="${prefix}dist/js/spui-icons.js" defer></script>

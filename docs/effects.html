@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effects Lab · Simple Portal UI</title>
+  <meta name="description" content="480 interactive UI effects from Lucian UX/UI Prompt, bridged onto Simple Portal UI design tokens.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  <link rel="stylesheet" href="../dist/css/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-topbar__brand" href="index.html">
+      <span>Simple Portal UI</span>
+    </a>
+    <nav class="docs-topbar__links" aria-label="Documentation">
+      <a href="components.html">Components</a>
+      <a href="frameworks.html">Frameworks</a>
+      <a href="effects.html" class="is-active">Effects</a>
+      <a href="colors.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="icons.html">Icons</a>
+      <a href="variations.html">Variations</a>
+    </nav>
+    <span class="docs-topbar__spacer"></span>
+    <span class="docs-topbar__badge">v1.0.0 · MIT</span>
+    <button class="spui-topbar__icon-btn" type="button" data-spui-theme-toggle aria-label="Toggle dark theme" title="Toggle dark theme"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="spui-btn spui-btn--md spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Live Preview</span></a>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Overview</div>
+      <a href="index.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Introduction</span></a>
+      <a href="getting-started.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg><span>Getting Started</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Foundations</div>
+      <a href="colors.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>Colors</span></a>
+      <a href="typography.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Typography</span></a>
+      <a href="icons.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg><span>Icons & Illustrations</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Library</div>
+      <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="frameworks.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span>Frameworks</span></a>
+      <a href="effects.html" class="is-active"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h8l-1 8 11-13h-8Z"/></svg><span>Effects Lab</span></a>
+      <a href="variations.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
+      <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
+    </div>
+    </aside>
+    <main class="docs-main">
+
+        <div class="docs-hero">
+          <span class="docs-hero__eyebrow"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h8l-1 8 11-13h-8Z"/></svg> Library · Effects</span>
+          <h1>Effects Lab</h1>
+          <p>480 interactive UI effects from <a href="https://github.com/Seokwoooo/lucian-uxui-prompt" target="_blank" rel="noopener">Lucian UX/UI Prompt</a> (MIT, © 2026 Seokwoooo), vendored into the repository and bridged onto Simple Portal UI tokens — so every effect inherits our palette, typography and light / dark themes.</p>
+          <div class="docs-hero__actions">
+            <a class="spui-btn spui-btn--icon" href="../examples/effects-lab/dist/index.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open the Effects Lab</span></a>
+            <a class="spui-btn spui-btn--white spui-btn--icon" href="https://lucianlabs.dev/uxui-prompt/" target="_blank" rel="noopener"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Upstream gallery</span></a>
+            <a class="spui-btn spui-btn--secondary spui-btn--icon" href="https://github.com/Seokwoooo/lucian-uxui-prompt" target="_blank" rel="noopener"><svg class="spui-icon spui-icon--solid" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.6m12 5v-3.3c0-1 .2-1.6-.5-2.2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.2-3.2 4.4 4.4 0 0 0-.1-3.2s-1-.3-3.3 1.2a11.3 11.3 0 0 0-6 0C7.1 3.2 6.1 3.5 6.1 3.5a4.4 4.4 0 0 0-.1 3.2A4.7 4.7 0 0 0 4.8 10c0 4.6 2.7 5.7 5.5 6-.5.4-.7 1-.7 1.9V21"/></svg><span>Upstream repository</span></a>
+          </div>
+        </div>
+        <div class="docs-stat-row">
+          <div class="docs-stat"><strong>480</strong><span>interactive effects</span></div>
+          <div class="docs-stat"><strong>27</strong><span>categories</span></div>
+          <div class="docs-stat"><strong>3</strong><span>collections</span></div>
+          <div class="docs-stat"><strong>MIT</strong><span>upstream license</span></div>
+        </div>
+
+        <section class="docs-section" id="featured">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Live</div>
+            <h2>Featured effects<a class="docs-anchor" href="#featured" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Each preview below is the unmodified English element running in an isolated iframe, styled only through the token bridge. Hover, click and use the keyboard — they are fully interactive.</p>
+          </div>
+<div class="docs-grid docs-grid--4">
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #8B6CFF 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="Liquid glass button — live preview" src="../effects/previews/001-liquid-glass-button.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">001</span><strong style="font-size:14px;color:var(--spui-text-heading)">Liquid glass button</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Buttons</div>
+              </figcaption>
+            </figure>
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #FF6B8B 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="Ink ripple subscribe button — live preview" src="../effects/previews/006-ink-ripple-button.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">006</span><strong style="font-size:14px;color:var(--spui-text-heading)">Ink ripple subscribe button</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Buttons</div>
+              </figcaption>
+            </figure>
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #FFB547 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="Star rating — live preview" src="../effects/previews/016-star-rating.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">016</span><strong style="font-size:14px;color:var(--spui-text-heading)">Star rating</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Toggles &amp; Pickers</div>
+              </figcaption>
+            </figure>
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #F59E0B 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="Sliding pill tabs — live preview" src="../effects/previews/039-sliding-tabs-pill.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">039</span><strong style="font-size:14px;color:var(--spui-text-heading)">Sliding pill tabs</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Menus &amp; Tabs</div>
+              </figcaption>
+            </figure>
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #FB923C 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="Stacking toasts — live preview" src="../effects/previews/070-toast-stack.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">070</span><strong style="font-size:14px;color:var(--spui-text-heading)">Stacking toasts</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Alerts &amp; Feedback</div>
+              </figcaption>
+            </figure>
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #EAB308 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="Donut that re-splits — live preview" src="../effects/previews/097-donut-hover-expand.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">097</span><strong style="font-size:14px;color:var(--spui-text-heading)">Donut that re-splits</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Widgets &amp; Charts</div>
+              </figcaption>
+            </figure>
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #7B61FF 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="AI prompt box — live preview" src="../effects/previews/452-ai-prompt-box.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">452</span><strong style="font-size:14px;color:var(--spui-text-heading)">AI prompt box</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Inputs &amp; Search</div>
+              </figcaption>
+            </figure>
+            <figure class="docs-demo" style="margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column">
+              <div style="position:relative;height:280px;background:radial-gradient(120% 110% at 18% 0%, color-mix(in srgb, #4FA8F7 15%, transparent), transparent 62%), var(--spui-bg-subtle)">
+                <iframe title="Day–night dark mode toggle — live preview" src="../effects/previews/447-theme-mode-toggle.html" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </div>
+              <figcaption style="padding:12px 14px 14px;border-top:1px solid var(--spui-border)">
+                <div style="display:flex;align-items:center;gap:8px"><span class="fx-id" style="font-family:var(--spui-font-mono);font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;background:var(--spui-primary-30);color:var(--spui-primary-100)">447</span><strong style="font-size:14px;color:var(--spui-text-heading)">Day–night dark mode toggle</strong></div>
+                <div class="spui-body-sm spui-text-muted" style="margin-top:4px">Toggles &amp; Pickers</div>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="spui-body-sm spui-text-muted spui-mt-4">Eight of the 480 effects, rendered live inside this page with Simple Portal UI tokens. Use the moon button in the top bar to see them switch to the dark palette.</p>
+        </section>
+
+        <section class="docs-section" id="collections">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Catalogue</div>
+            <h2>Collections & categories<a class="docs-anchor" href="#collections" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">The vendored set covers three collections. Browse them all in the Effects Lab, filter by collection or category, search by title, tag or description, copy any effect with its MIT credit header, or expand it full screen.</p>
+          </div>
+<div class="docs-demo" style="padding:0;overflow:hidden"><div class="spui-table-wrap"><table class="spui-table spui-table--hover">
+            <thead><tr><th>Collection</th><th>Range</th><th>Count</th><th>What is inside</th></tr></thead>
+            <tbody>
+          <tr><td><strong class="spui-text-heading">Essentials</strong></td><td><code>401–480</code></td><td>80</td><td class="spui-body-sm spui-text-body">Production-ready components: sign-in, cookie consent, pricing, FAQ, AI patterns, checkouts</td></tr>
+          <tr><td><strong class="spui-text-heading">Sections &amp; Motion</strong></td><td><code>201–400</code></td><td>200</td><td class="spui-body-sm spui-text-body">Website sections, scroll motion, hover effects and data motion</td></tr>
+          <tr><td><strong class="spui-text-heading">Interface Parts</strong></td><td><code>001–200</code></td><td>200</td><td class="spui-body-sm spui-text-body">Buttons, inputs, menus, feedback, charts, editors and work screens</td></tr>
+            </tbody>
+          </table></div></div>
+          <div class="docs-label spui-mt-6">Categories (27)</div>
+          <div class="docs-row" style="gap:8px">
+            <span class="spui-tag">Navigation <strong style="margin-left:4px;color:var(--spui-text-heading)">23</strong></span>
+            <span class="spui-tag">Hero &amp; Backgrounds <strong style="margin-left:4px;color:var(--spui-text-heading)">20</strong></span>
+            <span class="spui-tag">Buttons <strong style="margin-left:4px;color:var(--spui-text-heading)">18</strong></span>
+            <span class="spui-tag">Forms &amp; Input <strong style="margin-left:4px;color:var(--spui-text-heading)">23</strong></span>
+            <span class="spui-tag">Inputs &amp; Search <strong style="margin-left:4px;color:var(--spui-text-heading)">20</strong></span>
+            <span class="spui-tag">Commerce &amp; Pricing <strong style="margin-left:4px;color:var(--spui-text-heading)">24</strong></span>
+            <span class="spui-tag">Social Proof <strong style="margin-left:4px;color:var(--spui-text-heading)">10</strong></span>
+            <span class="spui-tag">Menus &amp; Tabs <strong style="margin-left:4px;color:var(--spui-text-heading)">16</strong></span>
+            <span class="spui-tag">Alerts &amp; Feedback <strong style="margin-left:4px;color:var(--spui-text-heading)">14</strong></span>
+            <span class="spui-tag">Sign-in &amp; Sign-up <strong style="margin-left:4px;color:var(--spui-text-heading)">17</strong></span>
+            <span class="spui-tag">Cards &amp; Content <strong style="margin-left:4px;color:var(--spui-text-heading)">17</strong></span>
+            <span class="spui-tag">Sections &amp; Content <strong style="margin-left:4px;color:var(--spui-text-heading)">24</strong></span>
+            <span class="spui-tag">Toggles &amp; Pickers <strong style="margin-left:4px;color:var(--spui-text-heading)">19</strong></span>
+            <span class="spui-tag">App Screens <strong style="margin-left:4px;color:var(--spui-text-heading)">20</strong></span>
+            <span class="spui-tag">Loading &amp; Progress <strong style="margin-left:4px;color:var(--spui-text-heading)">14</strong></span>
+            <span class="spui-tag">Empty &amp; Error States <strong style="margin-left:4px;color:var(--spui-text-heading)">7</strong></span>
+            <span class="spui-tag">Promos &amp; Rewards <strong style="margin-left:4px;color:var(--spui-text-heading)">9</strong></span>
+            <span class="spui-tag">Text Motion <strong style="margin-left:4px;color:var(--spui-text-heading)">18</strong></span>
+            <span class="spui-tag">Scroll Motion <strong style="margin-left:4px;color:var(--spui-text-heading)">17</strong></span>
+            <span class="spui-tag">Cursor &amp; Hover <strong style="margin-left:4px;color:var(--spui-text-heading)">8</strong></span>
+            <span class="spui-tag">Widgets &amp; Charts <strong style="margin-left:4px;color:var(--spui-text-heading)">8</strong></span>
+            <span class="spui-tag">Data Motion <strong style="margin-left:4px;color:var(--spui-text-heading)">18</strong></span>
+            <span class="spui-tag">Site Builder Tools <strong style="margin-left:4px;color:var(--spui-text-heading)">16</strong></span>
+            <span class="spui-tag">Analytics &amp; Data <strong style="margin-left:4px;color:var(--spui-text-heading)">25</strong></span>
+            <span class="spui-tag">Workflow &amp; Systems <strong style="margin-left:4px;color:var(--spui-text-heading)">25</strong></span>
+            <span class="spui-tag">Document &amp; Data Editing <strong style="margin-left:4px;color:var(--spui-text-heading)">25</strong></span>
+            <span class="spui-tag">Layout, Schedule &amp; Design <strong style="margin-left:4px;color:var(--spui-text-heading)">25</strong></span>
+          </div>
+        </section>
+
+        <section class="docs-section" id="integration">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Architecture</div>
+            <h2>How it is integrated<a class="docs-anchor" href="#integration" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">The effects remain self-contained (scoped <code>.uNNN</code> CSS, an IIFE script and a credit header). We add three thin integration layers around them.</p>
+          </div>
+<div class="docs-grid docs-grid--2">
+            <div class="docs-demo">
+              <div class="docs-label">1 · Token bridge</div>
+              <p class="spui-body-sm spui-text-body"><code>effects/spui-bridge.css</code> re-maps the upstream <code>--ux-*</code> variables onto our tokens, with literal fallbacks so it also works standalone. The core theme toggle now writes both <code>data-spui-theme</code> and <code>data-theme</code>, keeping the bridge and the element-internal dark palettes in sync.</p>
+              <div class="spui-body-sm spui-text-muted"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Dark mode follows the site toggle and persists in <code>localStorage</code> under the shared <code>spui-theme</code> key.</div>
+            </div>
+            <div class="docs-demo">
+              <div class="docs-label">2 · Isolation</div>
+              <p class="spui-body-sm spui-text-body">The Effects Lab mounts each card in a same-origin <code>&lt;iframe srcdoc&gt;</code> with the bridge inlined, lazily on scroll. Fixed-position layers, document listeners and <code>@property</code> registrations stay inside their own frame, and the content auto-scales to the tile.</p>
+              <div class="spui-body-sm spui-text-muted"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> 480 element files (312 KB manifest) are code-split per element, loaded only when a card approaches the viewport.</div>
+            </div>
+          </div>
+          <div class="docs-grid docs-grid--2 spui-mt-6">
+            <div class="docs-demo">
+              <div class="docs-label">3 · Sync script</div>
+              <p class="spui-body-sm spui-text-body">Vendored files live in <code>effects/elements/</code> with a generated <code>manifest.json</code>. Re-run the sync script to pull the latest upstream release, detect fluid elements and preserve ordering ranks.</p>
+              <pre class="docs-code"><code>npm run effects:sync                          # shallow-clones upstream
+node tools/effects/sync-upstream.mjs --from &lt;clone&gt;  # or reuse a local clone</code></pre>
+            </div>
+            <div class="docs-demo">
+              <div class="docs-label">Using an effect in your own page</div>
+              <pre class="docs-code"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;dist/css/simple-portal-ui.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;effects/spui-bridge.css&quot;&gt;
+
+&lt;div class=&quot;ux u001&quot;&gt;…effect markup…&lt;/div&gt;
+&lt;script&gt;…effect script…&lt;/script&gt;</code></pre>
+              <p class="spui-body-sm spui-text-muted">Copy any card in the Effects Lab — the clipboard includes the upstream credit header. Keep that line: it is the attribution required by the MIT license.</p>
+            </div>
+          </div><div class="docs-label spui-mt-6">Token mapping</div><div class="docs-demo" style="padding:0;overflow:hidden"><div class="spui-table-wrap"><table class="spui-table spui-table--hover">
+            <thead><tr><th>Upstream token</th><th>Simple Portal UI token</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><code>--ux-page</code></td><td><code>--spui-bg-body</code></td><td>Page background</td></tr>
+              <tr><td><code>--ux-surface / -2 / -3</code></td><td><code>--spui-bg-surface / -subtle / -muted</code></td><td>Card and panel surfaces</td></tr>
+              <tr><td><code>--ux-ink / -2 / -3</code></td><td><code>--spui-text-heading / -body / -muted</code></td><td>Text hierarchy</td></tr>
+              <tr><td><code>--ux-line / -2</code></td><td><code>--spui-border / --spui-border-strong</code></td><td>Dividers and outlines</td></tr>
+              <tr><td><code>--ux-accent / --ux-accent-soft</code></td><td><code>--spui-primary-100 / --spui-primary-30</code></td><td>Brand accent and soft tint</td></tr>
+              <tr><td><code>--ux-mint / --ux-warn / --ux-danger</code></td><td><code>--spui-green-100 / --spui-yellow-100 / --spui-red-100</code></td><td>Semantic states</td></tr>
+              <tr><td><code>--ux-grad</code></td><td><code>Primary blue gradient</code></td><td>Highlight gradient</td></tr>
+              <tr><td><code>--ux-ease / --ux-spring</code></td><td><code>Unchanged cubic-bezier curves</code></td><td>Motion timing</td></tr>
+            </tbody>
+          </table></div></div>
+        </section>
+
+        <section class="docs-section" id="license">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">License</div>
+            <h2>License & credit<a class="docs-anchor" href="#license" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">The elements in <code>effects/elements/</code> are copied from Lucian UX/UI Prompt under the MIT License, © 2026 Seokwoooo. Each file keeps its original credit header; see <code>effects/LICENSE</code> and <code>effects/README.md</code> for the full notice. The token bridge, manifest, gallery and documentation page are part of Simple Portal UI (MIT).</p>
+          </div>
+<div class="docs-demo"><div class="docs-row"><a class="spui-btn spui-btn--md spui-btn--icon" href="../examples/effects-lab/dist/index.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open the Effects Lab</span></a><a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="frameworks.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span>Framework bindings</span></a></div></div>
+        </section>
+    </main>
+  </div>
+
+  <footer class="docs-footer">
+    <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
+    <span>Design reference: Modernize style admin UI · Vendored effects: Lucian UX/UI Prompt (MIT, © 2026 Seokwoooo)</span>
+  </footer>
+
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  <script src="../tools/docs/docs.js" defer></script>
+  
+</body>
+</html>

@@ -40,10 +40,14 @@ git status         # dist/ docs/ pages/ 的生成物需要一起提交
 | React 绑定 / 示例 | `packages/react/`、`examples/react/` |
 | Vue 3 绑定 / 示例 | `packages/vue/`、`examples/vue/` |
 | Svelte 5 绑定 / 示例 | `packages/svelte/`、`examples/svelte/` |
+| 效果库上游同步脚本 / 精选清单 | `tools/effects/sync-upstream.mjs`、`tools/effects/featured.mjs` |
+| 效果库画廊（Effects Lab） | `examples/effects-lab/` |
+| 效果文件 / Token 桥接 / 预览生成 | `effects/elements/`、`effects/spui-bridge.css`、`tools/effects/build-previews.mjs` |
+| 效果库文档页 | `tools/docs/effects.mjs` |
 
-> 注意：`dist/`、`docs/`、`pages/`、`index.html` 与 `packages/core/dist/` 都是构建产物。**不要直接手改**，请修改 `src/` 或 `tools/` 后执行 `npm run build`。
+> 注意：`dist/`、`docs/`、`pages/`、`index.html`、`packages/core/dist/` 与 `effects/previews/` 都是构建产物。**不要直接手改**，请修改 `src/` 或 `tools/` 后执行 `npm run build`。
 
-框架绑定与示例使用 npm workspaces 管理：首次构建前在仓库根目录执行一次 `npm install`，随后可用 `npm run build:frameworks`、`npm run build:examples` 或 `npm run build:all` 重新生成产物。新增或调整框架组件时请同步更新 `tools/frameworks/SPEC.md` 与 `docs/frameworks.html`。
+效果目录 `effects/elements/` 由 `npm run effects:sync` 从上游生成，不要手动编辑；如需升级效果库请运行同步脚本并提交更新后的文件与 `manifest.json`。修改 `effects/spui-bridge.css` 或在 `tools/effects/featured.mjs` 中调整精选效果后，重新执行 `npm run build` 生成预览页。框架绑定与示例使用 npm workspaces 管理：首次构建前在仓库根目录执行一次 `npm install`，随后可用 `npm run build:frameworks`、`npm run build:examples`、`npm run build:motion`、`npm run build:effects` 或 `npm run build:all` 重新生成产物。新增或调整框架组件时请同步更新 `tools/frameworks/SPEC.md` 与 `docs/frameworks.html`。
 
 ## 代码约定 · Conventions
 

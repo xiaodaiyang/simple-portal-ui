@@ -9,6 +9,7 @@ import { icons, iconCategories } from './icons.mjs';
 import { illustrations } from './illustrations.mjs';
 import { pages } from './pages/index.mjs';
 import { docs } from './docs/index.mjs';
+import { buildEffectPreviews } from './effects/build-previews.mjs';
 
 const args = new Set(process.argv.slice(2));
 const DIST = path.join(ROOT, 'dist');
@@ -121,6 +122,7 @@ const [libCss, docsCss] = buildCss();
 buildJs();
 buildAssets();
 syncCorePackage();
+const previewCount = buildEffectPreviews();
 const htmlCount = buildHtml();
 
 const kb = (n) => (n / 1024).toFixed(1) + ' KB';
@@ -129,3 +131,4 @@ console.log(`  CSS  dist/css/simple-portal-ui.css (${libCss} modules, ${kb(readF
 console.log(`  CSS  dist/css/docs.css (${docsCss} modules, ${kb(readFileSync(p('dist/css/docs.css')).length)})`);
 console.log(`  JS   dist/js/simple-portal-ui.js, spui-charts.js, spui-icons.js`);
 console.log(`  HTML ${htmlCount} pages written (docs/ + pages/)`);
+console.log(`  FX   ${previewCount} standalone effect previews (effects/previews/)`);

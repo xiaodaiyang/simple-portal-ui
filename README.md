@@ -7,6 +7,7 @@ A dependency-free admin portal UI kit — design tokens, 11 component groups, an
 [![License: MIT](https://img.shields.io/badge/license-MIT-1e5eff)](LICENSE)
 [![Dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-06a561)](#设计原则)
 [![Frameworks](https://img.shields.io/badge/bindings-Vue%203%20%C2%B7%20React%20%C2%B7%20Svelte%205-7b4dff)](#多框架支持--framework-bindings)
+[![Effects](https://img.shields.io/badge/effects-480%20interactive-19c2ff)](effects/README.md)
 [![Version](https://img.shields.io/badge/version-1.0.0-333752)](package.json)
 
 - 在线文档：https://xiaodaiyang.github.io/simple-portal-ui/docs/index.html
@@ -38,6 +39,10 @@ A dependency-free admin portal UI kit — design tokens, 11 component groups, an
 高级图表与动效示例（AntV G2 5 图表 + GSAP 3 动效，示例应用 `examples/g2-gsap`）：
 
 ![AntV G2 + GSAP showcase](assets/screenshots/g2-gsap.png)
+
+效果库 Effects Lab（480 个可交互 UI 效果，来自 Lucian UX/UI Prompt，已桥接到本套设计 Token 与明暗主题）：
+
+![Effects Lab](assets/screenshots/effects-lab.png)
 
 ---
 
@@ -131,6 +136,47 @@ const { toast } = useToast();
 
 完整 API 对照、组件清单与各框架运行说明见文档站 [Frameworks](docs/frameworks.html)。三个示例应用均为零额外依赖的 Vite 单页应用，源码位于 `examples/{react,vue,svelte}`。
 
+## 效果库 · Effects Lab
+
+仓库同时收录了 [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt)（MIT，© 2026 Seokwoooo）的 **480 个交互式 UI 效果**，并完成与 Simple Portal UI 设计系统的对接：同一套色板、字体与明暗主题，可直接检索、预览、复制代码或二次同步。
+
+| 集合 | 编号 | 数量 | 内容 |
+| --- | --- | --- | --- |
+| Essentials | 401–480 | 80 | 生产可用的成品组件：Google / 社交登录、Cookie 同意、定价、FAQ、结账、AI 提示框、提及选择、Agent 步骤、工具审批、签名板、PIN 键盘等 |
+| Sections & Motion | 201–400 | 200 | 网站区块与动效：文字动效、Hero 背景、导航、滚动动效、电商定价、数据动效、光标悬停等 |
+| Interface Parts | 001–200 | 200 | 界面部件与工作流：按钮、开关选择器、输入搜索、菜单标签、卡片、登录注册、反馈、加载进度、图表、编辑器、分析看板等 |
+
+共 27 个分类，每个效果均为自包含的独立文件（作用域化 `.uNNN` 样式 + IIFE 脚本 + `--ux-*` 变量）。
+
+**三层集成方式**
+
+| 层 | 位置 | 说明 |
+| --- | --- | --- |
+| Token 桥接 | `effects/spui-bridge.css` | 将上游 `--ux-*` 映射到 `--spui-*` Token（页面、表面、文字、边框、主色、语义色、渐变与缓动曲线），并内置字面量回退值，脱离主样式表也可单独使用 |
+| 主题同步 | `src/js/simple-portal-ui.js` | 核心主题切换同时写入 `data-spui-theme` 与 `data-theme`，桥接色板与元素内部暗色样式一致切换 |
+| 隔离画廊 | `examples/effects-lab/` | Vite 应用：集合 / 分类 / 关键词筛选、分页、滚动懒加载的 `<iframe srcdoc>` 隔离预览、自适应缩放、放大预览弹窗、一键复制（含 MIT 署名头）、暗色模式 |
+
+**使用单个效果**
+
+```html
+<link rel="stylesheet" href="dist/css/simple-portal-ui.css">
+<link rel="stylesheet" href="effects/spui-bridge.css">
+
+<div class="ux u001">…效果标记…</div>
+<script>…效果脚本…</script>
+```
+
+**同步上游**
+
+```bash
+npm run effects:sync                              # 浅克隆上游并重新生成 effects/elements 与 manifest
+node tools/effects/sync-upstream.mjs --from <dir> # 或指定本地克隆目录
+```
+
+- Effects Lab 在线地址：https://xiaodaiyang.github.io/simple-portal-ui/examples/effects-lab/dist/index.html
+- 文档说明：[docs/effects.html](docs/effects.html)（含 8 个内嵌实时预览）
+- 目录与许可说明：[effects/README.md](effects/README.md)
+
 ## 快速开始
 
 ### 在项目中使用
@@ -169,8 +215,10 @@ npm run clean    # 清理生成物并重新构建
 
 # 多框架绑定与示例应用（首次执行前需 npm install 安装工作区依赖）
 npm run build:frameworks   # 构建 @simple-portal-ui/{react,vue,svelte}
-npm run build:examples     # 构建 examples/{react,vue,svelte,g2-gsap} → dist/（构建产物已提交）
+npm run build:examples     # 构建 examples/{react,vue,svelte,g2-gsap,effects-lab} → dist/（构建产物已提交）
 npm run build:motion       # 仅构建 AntV G2 + GSAP 高级示例
+npm run build:effects      # 仅构建 Effects Lab 效果库画廊
+npm run effects:sync       # 重新同步 Lucian UX/UI Prompt 上游效果
 npm run build:all          # 依次执行以上全部
 ```
 
@@ -178,6 +226,7 @@ npm run build:all          # 依次执行以上全部
 - 页面示例：`http://localhost:5173/pages/dashboard.html`
 - 框架示例：`http://localhost:5173/examples/react/dist/index.html`（Vue / Svelte 同理）
 - 高级动效示例：`http://localhost:5173/examples/g2-gsap/dist/index.html`
+- 效果库画廊：`http://localhost:5173/examples/effects-lab/dist/index.html`
 
 ---
 
@@ -216,7 +265,15 @@ simple-portal-ui/
 │   ├── react/                 Vite + React 订单工作台
 │   ├── vue/                   Vite + Vue 3 订单工作台
 │   ├── svelte/                Vite + Svelte 5 订单工作台
-│   └── g2-gsap/               AntV G2 5 图表 + GSAP 3 动效高级示例
+│   ├── g2-gsap/               AntV G2 5 图表 + GSAP 3 动效高级示例
+│   └── effects-lab/           Effects Lab：480 个效果的可视化画廊
+├── effects/                   Lucian UX/UI Prompt 效果库（MIT，© 2026 Seokwoooo）
+│   ├── elements/              480 个英文版自包含效果文件（保留上游署名头）
+│   ├── previews/              文档站内嵌用的独立预览页（构建生成）
+│   ├── manifest.json          元数据索引（id / 标题 / 摘要 / 分类 / 标签 / 集合 / 排序）
+│   ├── spui-bridge.css        --ux-* → --spui-* Token 桥接样式
+│   ├── LICENSE                上游 MIT 许可证
+│   └── README.md              来源、集成方式与同步说明
 ├── assets/
 │   ├── img/                   logo 与 favicon
 │   └── screenshots/           README 预览截图
@@ -449,6 +506,7 @@ SPUI.charts.refresh();
 | Settings | `settings.html`、`settings-notifications.html`、`pricing.html` |
 | Authentication | `auth/login.html`、`auth/register.html`、`auth/password-reset.html`、`auth/email-confirmation.html`、`auth/registration-complete.html` |
 | States | `orders-empty.html`、`products-empty.html`、`categories-empty.html`、`customers-empty.html`、`modals.html`、`ui-cards.html` |
+| Effects | `examples/effects-lab/`（Effects Lab 画廊）、`docs/effects.html`（文档与实时预览） |
 
 其中 `products.html` 演示删除确认与操作成功两种弹窗流程；`customers.html` 与 `coupons.html` 演示多标签页筛选；`pricing.html` 演示月付 / 年付切换与手风琴常见问题。
 
@@ -484,3 +542,8 @@ SPUI.charts.refresh();
 - `src/`、`tools/`、`dist/` 中的代码，以及图标与插画均为本项目原创，可用于个人与商业项目
 - 视觉风格参照 Modernize 系列后台设计稿重写，仅用于学习与交流；仓库不包含该设计稿的商标或原始素材文件
 - 社交登录示例中的 Google、Facebook、Apple、PayPal 名称与标识归各自权利人所有
+
+**第三方内容 / Third-party notices**
+
+- `effects/elements/` 目录下的 480 个效果文件来自 [Lucian UX/UI Prompt](https://github.com/Seokwoooo/lucian-uxui-prompt)，以 [MIT License](effects/LICENSE) 授权，© 2026 Seokwoooo。每个文件保留上游署名注释，复用效果时请一并保留；完整说明见 [effects/README.md](effects/README.md)。
+- `examples/g2-gsap/` 使用 [AntV G2](https://github.com/antvis/G2)（MIT）与 [GSAP](https://gsap.com/)（Standard "no charge" license），仅作为示例应用的开发依赖。

@@ -218,6 +218,8 @@
       var html = document.documentElement;
       var nextTheme = html.getAttribute('data-spui-theme') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-spui-theme', nextTheme);
+      /* Keep the vendored Lucian effects (effects/) in sync — they key on data-theme */
+      html.setAttribute('data-theme', nextTheme);
       try { localStorage.setItem('spui-theme', nextTheme); } catch (e) { /* ignore */ }
       return;
     }
@@ -554,7 +556,10 @@
   function init() {
     var savedTheme = null;
     try { savedTheme = localStorage.getItem('spui-theme'); } catch (e) { /* ignore */ }
-    if (savedTheme) document.documentElement.setAttribute('data-spui-theme', savedTheme);
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-spui-theme', savedTheme);
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
 
     $$('input[data-indeterminate]').forEach(function (cb) { cb.indeterminate = true; });
     $$('[data-spui-rating][data-value]').forEach(paintRating);

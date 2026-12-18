@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Simple Portal UI — token bridge for the Lucian UX/UI Prompt effects
+   Maps upstream --ux-* variables onto Simple Portal UI tokens so the vendored
+   effects follow our palette, typography and light / dark themes.
+
+   Usage (inside a Simple Portal UI page):
+     <link rel="stylesheet" href="effects/spui-bridge.css">
+     <div class="ux u001">…</div>
+   Also works standalone: every token carries a literal fallback value.
+   Dark theme is activated by either data-spui-theme="dark" (this kit) or
+   data-theme="dark" (upstream convention); set both on <html> to keep the
+   element-internal dark palettes in sync (the core theme toggle does this).
+   ========================================================================== */
+
+:root {
+  --ux-page: var(--spui-bg-body, #f5f6fa);
+  --ux-surface: var(--spui-bg-surface, #ffffff);
+  --ux-surface-2: var(--spui-bg-subtle, #f5f6fa);
+  --ux-surface-3: var(--spui-bg-muted, #e6e9f4);
+  --ux-ink: var(--spui-text-heading, #131523);
+  --ux-ink-2: var(--spui-text-body, #5a607f);
+  --ux-ink-3: var(--spui-text-muted, #7e84a3);
+  --ux-line: var(--spui-border, #e6e9f4);
+  --ux-line-2: var(--spui-border-strong, #d7dbec);
+  --ux-accent: var(--spui-primary-100, #1e5eff);
+  --ux-accent-2: #19c2ff;
+  --ux-accent-soft: var(--spui-primary-30, #ecf2ff);
+  --ux-accent-ink: #ffffff;
+  --ux-mint: var(--spui-green-100, #06a561);
+  --ux-warn: var(--spui-yellow-100, #f99600);
+  --ux-danger: var(--spui-red-100, #f0142f);
+  --ux-glass: rgba(255, 255, 255, 0.58);
+  --ux-glass-line: rgba(255, 255, 255, 0.85);
+  --ux-shadow: rgba(19, 21, 35, 0.14);
+  --ux-shadow-strong: rgba(19, 21, 35, 0.3);
+  --ux-grad: linear-gradient(120deg, #4f81ff, #1e5eff 55%, #19c2ff);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+:root[data-theme="dark"],
+:root[data-spui-theme="dark"] {
+  --ux-page: var(--spui-bg-body, #0d1020);
+  --ux-surface: var(--spui-bg-surface, #161a2e);
+  --ux-surface-2: var(--spui-bg-subtle, #1c2140);
+  --ux-surface-3: var(--spui-bg-muted, #232948);
+  --ux-ink: var(--spui-text-heading, #f2f4fb);
+  --ux-ink-2: var(--spui-text-body, #b3bad4);
+  --ux-ink-3: var(--spui-text-muted, #8c93b3);
+  --ux-line: var(--spui-border, #262c4a);
+  --ux-line-2: var(--spui-border-strong, #333a5e);
+  --ux-accent: var(--spui-primary-60, #89abff);
+  --ux-accent-2: #19c2ff;
+  --ux-accent-soft: rgba(137, 171, 255, 0.16);
+  --ux-accent-ink: #0d1020;
+  --ux-mint: var(--spui-green-90, #1fd286);
+  --ux-warn: var(--spui-yellow-90, #ffc700);
+  --ux-danger: var(--spui-red-80, #f34359);
+  --ux-glass: rgba(255, 255, 255, 0.07);
+  --ux-glass-line: rgba(255, 255, 255, 0.18);
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+  --ux-grad: linear-gradient(120deg, #89abff, #4f81ff 55%, #19c2ff);
+}
+
+/* ---- Base rules for .ux containers (adapted from upstream tokens.css) ------ */
+.ux, .ux *, .ux *::before, .ux *::after { box-sizing: border-box; }
+
+.ux {
+  font-family: var(--spui-font-family, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+  color: var(--ux-ink);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:where(.ux) :is(button, input, textarea, select) { font: inherit; color: inherit; }
+:where(.ux) button { cursor: pointer; }
+.ux :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+.ux [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ux, .ux *, .ux *::before, .ux *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

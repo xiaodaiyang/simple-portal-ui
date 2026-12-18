@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-spui-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donut that re-splits — Lucian UX/UI Prompt #097</title>
+<style>/* ==========================================================================
+   Simple Portal UI — token bridge for the Lucian UX/UI Prompt effects
+   Maps upstream --ux-* variables onto Simple Portal UI tokens so the vendored
+   effects follow our palette, typography and light / dark themes.
+
+   Usage (inside a Simple Portal UI page):
+     <link rel="stylesheet" href="effects/spui-bridge.css">
+     <div class="ux u001">…</div>
+   Also works standalone: every token carries a literal fallback value.
+   Dark theme is activated by either data-spui-theme="dark" (this kit) or
+   data-theme="dark" (upstream convention); set both on <html> to keep the
+   element-internal dark palettes in sync (the core theme toggle does this).
+   ========================================================================== */
+
+:root {
+  --ux-page: var(--spui-bg-body, #f5f6fa);
+  --ux-surface: var(--spui-bg-surface, #ffffff);
+  --ux-surface-2: var(--spui-bg-subtle, #f5f6fa);
+  --ux-surface-3: var(--spui-bg-muted, #e6e9f4);
+  --ux-ink: var(--spui-text-heading, #131523);
+  --ux-ink-2: var(--spui-text-body, #5a607f);
+  --ux-ink-3: var(--spui-text-muted, #7e84a3);
+  --ux-line: var(--spui-border, #e6e9f4);
+  --ux-line-2: var(--spui-border-strong, #d7dbec);
+  --ux-accent: var(--spui-primary-100, #1e5eff);
+  --ux-accent-2: #19c2ff;
+  --ux-accent-soft: var(--spui-primary-30, #ecf2ff);
+  --ux-accent-ink: #ffffff;
+  --ux-mint: var(--spui-green-100, #06a561);
+  --ux-warn: var(--spui-yellow-100, #f99600);
+  --ux-danger: var(--spui-red-100, #f0142f);
+  --ux-glass: rgba(255, 255, 255, 0.58);
+  --ux-glass-line: rgba(255, 255, 255, 0.85);
+  --ux-shadow: rgba(19, 21, 35, 0.14);
+  --ux-shadow-strong: rgba(19, 21, 35, 0.3);
+  --ux-grad: linear-gradient(120deg, #4f81ff, #1e5eff 55%, #19c2ff);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+:root[data-theme="dark"],
+:root[data-spui-theme="dark"] {
+  --ux-page: var(--spui-bg-body, #0d1020);
+  --ux-surface: var(--spui-bg-surface, #161a2e);
+  --ux-surface-2: var(--spui-bg-subtle, #1c2140);
+  --ux-surface-3: var(--spui-bg-muted, #232948);
+  --ux-ink: var(--spui-text-heading, #f2f4fb);
+  --ux-ink-2: var(--spui-text-body, #b3bad4);
+  --ux-ink-3: var(--spui-text-muted, #8c93b3);
+  --ux-line: var(--spui-border, #262c4a);
+  --ux-line-2: var(--spui-border-strong, #333a5e);
+  --ux-accent: var(--spui-primary-60, #89abff);
+  --ux-accent-2: #19c2ff;
+  --ux-accent-soft: rgba(137, 171, 255, 0.16);
+  --ux-accent-ink: #0d1020;
+  --ux-mint: var(--spui-green-90, #1fd286);
+  --ux-warn: var(--spui-yellow-90, #ffc700);
+  --ux-danger: var(--spui-red-80, #f34359);
+  --ux-glass: rgba(255, 255, 255, 0.07);
+  --ux-glass-line: rgba(255, 255, 255, 0.18);
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+  --ux-grad: linear-gradient(120deg, #89abff, #4f81ff 55%, #19c2ff);
+}
+
+/* ---- Base rules for .ux containers (adapted from upstream tokens.css) ------ */
+.ux, .ux *, .ux *::before, .ux *::after { box-sizing: border-box; }
+
+.ux {
+  font-family: var(--spui-font-family, "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif);
+  color: var(--ux-ink);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:where(.ux) :is(button, input, textarea, select) { font: inherit; color: inherit; }
+:where(.ux) button { cursor: pointer; }
+.ux :focus-visible { outline: 2px solid var(--ux-accent); outline-offset: 3px; }
+.ux [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ux, .ux *, .ux *::before, .ux *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+<style>html,body{margin:0;width:100%;height:100%;background:transparent}body{display:grid;place-items:center;overflow:hidden;padding:12px;font-size:16px}</style>
+</head>
+<body><!-- Lucian UX/UI Prompt #097 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#097 -->
+<!--
+Element: Donut that re-splits
+ID: 097 · Category: Widgets & Charts · Tags: chart, donut, legend, filter, hover
+What it does: Hover a donut slice and it slides outward and thickens while the center switches to that category’s amount and share. Click a slice or legend item and it drops out as the remaining slices share its angle and close the circle again, with the total rolling along.
+How to use it: Hover a donut slice or a legend item below. Click to remove that category or bring it back
+Footprint: fixed size, square
+Needs: tokens.css (the --ux-* theme tokens and the .ux base). Map the tokens to the project's theme variables.
+Live demo: https://lucianlabs.dev/uxui-prompt/#097
+-->
+<style>
+.u097{position:relative;width:340px;height:430px;display:flex;flex-direction:column;padding:20px 18px 16px;border-radius:30px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
+.u097-h small{display:block;font-size:12.5px;font-weight:700;color:var(--ux-ink-3)}
+.u097-h b{display:block;margin-top:2px;font-size:19px;font-weight:850;letter-spacing:-.04em}
+.u097-dn{position:relative;width:216px;height:216px;margin:8px auto 0}
+.u097-dn svg{width:216px;height:216px;overflow:visible;transform:rotate(-90deg)}
+.u097-trk{fill:none;stroke:var(--ux-surface-2);stroke-width:26}
+.u097-sg{fill:none;stroke-width:26;pointer-events:stroke;cursor:pointer;transition:transform .45s var(--ux-spring),stroke-width .45s var(--ux-spring),opacity .25s}
+.u097.has .u097-sg:not(.on){opacity:.38}
+.u097-sg.on{stroke-width:34}
+.u097-c{position:absolute;inset:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.u097-c small{font-size:12px;font-weight:750;color:var(--ux-ink-3)}
+.u097-c b{margin-top:2px;font-size:21px;font-weight:850;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.u097-c span{margin-top:2px;font-size:12px;font-weight:800;color:var(--ux-ink-2);font-variant-numeric:tabular-nums}
+.u097-c.sw>*{animation:u097-sw .32s var(--ux-ease)}
+@keyframes u097-sw{from{opacity:0;transform:translateY(5px)}}
+.u097-lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+.u097-it{display:flex;align-items:center;gap:8px;height:40px;padding:0 10px;border:0;border-radius:13px;background:var(--ux-surface-2);font-size:12.5px;font-weight:750;color:var(--ux-ink);text-align:left;transition:background-color .2s,opacity .25s,transform .3s var(--ux-spring)}
+.u097-it:hover,.u097-it.on{background:var(--ux-surface-3)}
+.u097-it:active{transform:scale(.96)}
+.u097-it i{width:12px;height:12px;flex:none;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 2px var(--c);transition:background-color .25s}
+.u097-it span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u097-it small{font-size:11.5px;font-weight:750;color:var(--ux-ink-3);font-variant-numeric:tabular-nums}
+.u097-it[aria-pressed="false"]{opacity:.5}
+.u097-it[aria-pressed="false"] i{background:transparent}
+.u097-it[aria-pressed="false"] span{text-decoration:line-through}
+.u097-it:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+</style>
+<div class="ux u097">
+  <div class="u097-h"><small>October spending</small><b>Where did most of it go?</b></div>
+  <div class="u097-dn">
+    <svg viewBox="0 0 216 216" aria-hidden="true"><circle class="u097-trk" cx="108" cy="108" r="80"/></svg>
+    <div class="u097-c" aria-live="polite"><small></small><b></b><span></span></div>
+  </div>
+  <div class="u097-lg" role="group" aria-label="Spending categories"></div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var svg = root.querySelector('svg'), center = root.querySelector('.u097-c'), cs = center.querySelector('small'), cb = center.querySelector('b'), cp = center.querySelector('span'), lg = root.querySelector('.u097-lg');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var D = [['Food', 482000, '#FF8A3D'], ['Shopping', 316000, '#FF6B8B'], ['Transit', 128000, '#3D8BFF'], ['Subscriptions', 89000, '#7B61FF'], ['Other', 65000, '#22C3A6']];
+  var R = 80, C = 2 * Math.PI * R, GAP = 3;
+  var on = D.map(function () { return true; }), fr = D.map(function () { return 0; }), act = -1, tw = 0, shownTotal = 0, cnt = 0;
+  var segs = D.map(function (d, i) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('class', 'u097-sg'); c.setAttribute('cx', 108); c.setAttribute('cy', 108); c.setAttribute('r', R);
+    c.style.stroke = d[2];
+    c.addEventListener('pointerenter', function () { focus(i); });
+    c.addEventListener('click', function () { toggle(i); });
+    svg.appendChild(c);
+    return c;
+  });
+  var items = D.map(function (d, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'u097-it'; b.style.setProperty('--c', d[2]); b.setAttribute('aria-pressed', 'true');
+    b.innerHTML = '<i aria-hidden="true"></i><span></span><small></small>';
+    b.querySelector('span').textContent = d[0];
+    b.querySelector('small').textContent = '₩' + Math.round(d[1] / 1000) + 'K';
+    b.setAttribute('aria-label', d[0] + ' ₩' + d[1].toLocaleString('ko-KR') + ', included');
+    b.addEventListener('pointerenter', function () { focus(i); });
+    b.addEventListener('focus', function () { focus(i); });
+    b.addEventListener('click', function () { toggle(i); });
+    lg.appendChild(b);
+    return b;
+  });
+  svg.addEventListener('pointerleave', function () { focus(-1); });
+  lg.addEventListener('pointerleave', function () { if (!lg.contains(document.activeElement)) focus(-1); });
+  lg.addEventListener('focusout', function (e) { if (!lg.contains(e.relatedTarget)) focus(-1); });
+  function total() { return D.reduce(function (s, d, i) { return s + (on[i] ? d[1] : 0); }, 0); }
+  function won(v) { return '₩' + Math.round(v).toLocaleString('ko-KR'); }
+  function paint() {
+    var acc = 0;
+    segs.forEach(function (c, i) {
+      var len = fr[i] * C, vis = Math.max(0, len - GAP);
+      c.setAttribute('stroke-dasharray', vis.toFixed(2) + ' ' + C.toFixed(2));
+      c.setAttribute('stroke-dashoffset', (-acc - GAP / 2).toFixed(2));
+      var mid = (acc + len / 2) / C * Math.PI * 2;
+      c.style.transform = i === act && on[i] ? 'translate(' + (Math.cos(mid) * 7).toFixed(2) + 'px,' + (Math.sin(mid) * 7).toFixed(2) + 'px)' : '';
+      acc += len;
+    });
+  }
+  function morph(stagger) {
+    cancelAnimationFrame(tw);
+    var t = total(), to = D.map(function (d, i) { return on[i] ? d[1] / t : 0; }), from = fr.slice(), t0 = performance.now(), dur = rm ? 1 : stagger ? 1100 : 600;
+    (function f(n) {
+      if (!root.isConnected) return;
+      var k = Math.min(1, (n - t0) / dur);
+      fr = from.map(function (v, i) {
+        var kk = stagger ? Math.max(0, Math.min(1, (k - i * 0.1) / 0.6)) : k;
+        var e = kk < .5 ? 4 * kk * kk * kk : 1 - Math.pow(-2 * kk + 2, 3) / 2;
+        return v + (to[i] - v) * e;
+      });
+      paint();
+      if (k < 1) tw = requestAnimationFrame(f);
+    })(t0);
+  }
+  function rollTotal(to) {
+    var from = shownTotal, t0 = performance.now(), dur = rm ? 1 : 600, my = ++cnt;
+    (function f(n) {
+      if (!root.isConnected || my !== cnt || act >= 0) return;
+      var k = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      shownTotal = from + (to - from) * e; cb.textContent = won(shownTotal);
+      if (k < 1) requestAnimationFrame(f);
+    })(t0);
+  }
+  function label() {
+    center.classList.remove('sw'); void center.offsetWidth; center.classList.add('sw');
+    if (act >= 0 && on[act]) {
+      cs.textContent = D[act][0]; cb.textContent = won(D[act][1]);
+      cp.textContent = Math.round(D[act][1] / total() * 100) + '% of total';
+    } else {
+      var n = on.filter(Boolean).length;
+      cs.textContent = n === D.length ? 'Total spent' : n + ' selected';
+      cb.textContent = won(shownTotal); cp.textContent = n === D.length ? '−8% vs last month' : 'of ' + won(D.reduce(function (s, d) { return s + d[1]; }, 0)) + ' total';
+      rollTotal(total());
+    }
+  }
+  function focus(i) {
+    if (i === act) return;
+    act = i;
+    root.classList.toggle('has', i >= 0 && on[i]);
+    segs.forEach(function (c, k) { c.classList.toggle('on', k === i && on[k]); });
+    items.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    paint(); label();
+  }
+  function toggle(i) {
+    if (on[i] && on.filter(Boolean).length === 1) { items[i].animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(4px)' }, { transform: 'none' }], { duration: 300 }); return; }
+    on[i] = !on[i];
+    items[i].setAttribute('aria-pressed', String(on[i]));
+    items[i].setAttribute('aria-label', D[i][0] + ' ₩' + D[i][1].toLocaleString('ko-KR') + ', ' + (on[i] ? 'included' : 'excluded'));
+    morph(false);
+    act = -2; focus(on[i] ? i : -1);
+  }
+  shownTotal = 0; label();
+  morph(!rm);
+})();
+</script>
+<script>
+(function () {
+  var root = document.querySelector('body > .ux');
+  function fit() {
+    if (!root) return;
+    root.style.zoom = '1';
+    var r = root.getBoundingClientRect();
+    var aw = window.innerWidth - 24, ah = window.innerHeight - 24;
+    var s = Math.min(1, aw / Math.max(1, r.width), ah / Math.max(1, r.height));
+    if (s < 0.995) root.style.zoom = String(Math.max(0.2, s));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  setTimeout(fit, 140);
+  setTimeout(fit, 600);
+  try {
+    var parentHtml = window.parent && window.parent !== window ? window.parent.document.documentElement : null;
+    if (parentHtml) {
+      var apply = function () {
+        var t = parentHtml.getAttribute('data-spui-theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-spui-theme', t);
+      };
+      apply();
+      new MutationObserver(apply).observe(parentHtml, { attributes: true, attributeFilter: ['data-spui-theme', 'data-theme'] });
+    }
+  } catch (e) { /* cross-origin embed — keep the default light theme */ }
+})();</script></body>
+</html>
