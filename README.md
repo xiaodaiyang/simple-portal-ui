@@ -774,8 +774,3 @@ npm run build:all        # 依次执行以上全部
 - `src/`、`tools/`、`dist/` 中的代码，以及图标与插画均为本项目原创，可用于个人与商业项目
 - 视觉风格参照 Modernize 系列后台设计稿重写，仅用于学习与交流；仓库不包含该设计稿的商标或原始素材文件
 - 社交登录示例中的 Google、Facebook、Apple、PayPal 名称与标识归各自权利人所有
-
-**第三方内容 / Third-party notices**
-
-- `effects/elements/` 目录下的 480 个效果文件来自 [Lucian UX/UI Prompt](https://github.com/Seokwoooo/lucian-uxui-prompt)，以 [MIT License](effects/LICENSE) 授权，© 2026 Seokwoooo。每个文件保留上游署名注释，复用效果时请一并保留；完整说明见 [effects/README.md](effects/README.md)。
-- `examples/g2-gsap/` 使用 [AntV G2](https://github.com/antvis/G2)（MIT）与 [GSAP](https://gsap.com/)（Standard "no charge" license），仅作为示例应用的开发依赖。
