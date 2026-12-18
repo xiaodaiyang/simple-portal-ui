@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction · Simple Portal UI</title>
+  <meta name="description" content="Simple Portal UI — an open, dependency-free admin portal UI kit for learning and reference.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  <link rel="stylesheet" href="../dist/css/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-topbar__brand" href="index.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal UI</span>
+    </a>
+    <nav class="docs-topbar__links" aria-label="Documentation">
+      <a href="components.html">Components</a>
+      <a href="colors.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="icons.html">Icons</a>
+      <a href="variations.html">Variations</a>
+    </nav>
+    <span class="docs-topbar__spacer"></span>
+    <span class="docs-topbar__badge">v1.0.0 · MIT</span>
+    <button class="spui-topbar__icon-btn" type="button" data-spui-theme-toggle aria-label="Toggle dark theme" title="Toggle dark theme"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="spui-btn spui-btn--md spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Live Preview</span></a>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Overview</div>
+      <a href="index.html" class="is-active"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Introduction</span></a>
+      <a href="getting-started.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg><span>Getting Started</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Foundations</div>
+      <a href="colors.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>Colors</span></a>
+      <a href="typography.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Typography</span></a>
+      <a href="icons.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg><span>Icons & Illustrations</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Library</div>
+      <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="variations.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
+      <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
+    </div>
+    </aside>
+    <main class="docs-main">
+
+        <div class="docs-hero">
+          <span class="docs-hero__eyebrow"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg> v1.0.0 · MIT License · Zero dependencies</span>
+          <h1>A complete admin portal UI kit you can read, copy and learn from.</h1>
+          <p>Simple Portal UI is an open reference implementation of a modern admin dashboard design system — design tokens, 11 component groups, an icon &amp; illustration set, charts and 34 ready-made pages, written in plain HTML, CSS and vanilla JavaScript.</p>
+          <div class="docs-hero__actions">
+            <a class="spui-btn spui-btn--icon" href="components.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Browse components</span></a>
+            <a class="spui-btn spui-btn--white spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Open live dashboard</span></a>
+            <a class="spui-btn spui-btn--secondary spui-btn--icon" href="getting-started.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Getting started</span></a>
+          </div>
+        </div>
+        <div class="docs-stat-row">
+          <div class="docs-stat"><strong>11</strong><span>component groups</span></div>
+          <div class="docs-stat"><strong>34</strong><span>designed pages</span></div>
+          <div class="docs-stat"><strong>181</strong><span>outline icons</span></div>
+          <div class="docs-stat"><strong>31</strong><span>flat illustrations</span></div>
+        </div>
+
+        <div class="docs-feature-grid">
+          <div class="docs-feature"><span class="docs-feature__icon"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg></span><h3>Design tokens</h3><p>Six color palettes, a full type scale, spacing, radii, shadows and a dark theme — all as CSS custom properties.</p><a href="colors.html">Colors →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><h3>Components</h3><p>Buttons, inputs, dropdowns, selection controls, navigation, feedback, tables, modals, pickers and data display.</p><a href="components.html">Components →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg></span><h3>Charts without a library</h3><p>Line, area, bar, donut, funnel, sparkline and dot-map charts rendered as SVG by a tiny 300-line script.</p><a href="../pages/reports.html">Reports page →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg></span><h3>Design variations</h3><p>Light, dark and white navigation layouts with the sidebar promo banner — see them side by side.</p><a href="variations.html">Variations →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Designed pages</h3><p>Dashboards, commerce, content, settings, pricing, reports, authentication, empty states and showcases.</p><a href="#designed-pages">All pages →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><h3>No build step required</h3><p>Link one CSS file and two JS files, then write HTML. The optional Node script only regenerates the static site.</p><a href="getting-started.html">Getting started →</a></div>
+        </div>
+
+        <section class="docs-section" id="designed-pages">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Showcase</div>
+            <h2>Designed Pages<a class="docs-anchor" href="#designed-pages" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Every screen from the “05. Designed Pages” sheet, rebuilt as a working page. Open any card to view it live.</p>
+          </div>
+<div class="docs-item" style="margin-top:24px">
+            <h3 style="margin-top:0">Dashboards <span class="spui-body-sm spui-text-muted spui-fw-400">· 6</span></h3>
+            <div class="docs-page-grid">
+              <a class="docs-page-card" href="../pages/dashboard.html">Dashboard · Classic<small>Stats, orders chart, top products</small></a>
+              <a class="docs-page-card" href="../pages/dashboard-2.html">Dashboard · Funnel<small>Sparklines, store funnel, age distribution</small></a>
+              <a class="docs-page-card" href="../pages/dashboard-3.html">Dashboard · Finance<small>Finance report, rings, top salesman</small></a>
+              <a class="docs-page-card" href="../pages/dashboard-4.html">Dashboard · Traffic<small>New vs returning users, countries</small></a>
+              <a class="docs-page-card" href="../pages/dashboard-dark.html">Variation · Dark navigation<small>Design variation 03</small></a>
+              <a class="docs-page-card" href="../pages/dashboard-white.html">Variation · White navigation<small>Design variation 04</small></a>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:24px">
+            <h3 style="margin-top:0">Commerce <span class="spui-body-sm spui-text-muted spui-fw-400">· 10</span></h3>
+            <div class="docs-page-grid">
+              <a class="docs-page-card" href="../pages/orders.html">Orders<small>Filterable order table</small></a>
+              <a class="docs-page-card" href="../pages/products.html">Products<small>Product table with delete + success modals</small></a>
+              <a class="docs-page-card" href="../pages/add-product.html">Add Product<small>Full product editor form</small></a>
+              <a class="docs-page-card" href="../pages/categories.html">Categories<small>Category cards with hover CTA</small></a>
+              <a class="docs-page-card" href="../pages/create-category.html">Create Category<small>Category editor with product picker</small></a>
+              <a class="docs-page-card" href="../pages/customers.html">Customers<small>Tabbed customer table</small></a>
+              <a class="docs-page-card" href="../pages/add-customer.html">Add Customer<small>Customer form</small></a>
+              <a class="docs-page-card" href="../pages/customer-info.html">Customer Information<small>Profile, notes and orders</small></a>
+              <a class="docs-page-card" href="../pages/coupons.html">Coupons<small>Tabbed coupon table</small></a>
+              <a class="docs-page-card" href="../pages/create-coupon.html">Create Coupon<small>Coupon builder with option cards</small></a>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:24px">
+            <h3 style="margin-top:0">Content <span class="spui-body-sm spui-text-muted spui-fw-400">· 4</span></h3>
+            <div class="docs-page-grid">
+              <a class="docs-page-card" href="../pages/inbox.html">Inbox<small>Conversation list + chat thread</small></a>
+              <a class="docs-page-card" href="../pages/knowledge-base.html">Knowledge Base<small>Search + help categories</small></a>
+              <a class="docs-page-card" href="../pages/article.html">Article · Getting Started<small>Docs article with side nav and tabs</small></a>
+              <a class="docs-page-card" href="../pages/reports.html">Reports<small>Charts, rings, map, funnel and tables</small></a>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:24px">
+            <h3 style="margin-top:0">Settings & Plans <span class="spui-body-sm spui-text-muted spui-fw-400">· 3</span></h3>
+            <div class="docs-page-grid">
+              <a class="docs-page-card" href="../pages/settings.html">Settings · Profile<small>Tabbed settings with password panel</small></a>
+              <a class="docs-page-card" href="../pages/settings-notifications.html">Settings · Notifications<small>Toggle rows with tabs</small></a>
+              <a class="docs-page-card" href="../pages/pricing.html">Choose a Plan<small>Pricing table + FAQ accordion</small></a>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:24px">
+            <h3 style="margin-top:0">Authentication <span class="spui-body-sm spui-text-muted spui-fw-400">· 5</span></h3>
+            <div class="docs-page-grid">
+              <a class="docs-page-card" href="../pages/auth/login.html">Sign In<small>Email + social sign in</small></a>
+              <a class="docs-page-card" href="../pages/auth/register.html">Create Account<small>Registration form</small></a>
+              <a class="docs-page-card" href="../pages/auth/password-reset.html">Reset Password<small>Request reset link</small></a>
+              <a class="docs-page-card" href="../pages/auth/email-confirmation.html">Email Confirmation<small>Check your inbox state</small></a>
+              <a class="docs-page-card" href="../pages/auth/registration-complete.html">Registration Complete<small>Almost there state</small></a>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:24px">
+            <h3 style="margin-top:0">States & Showcases <span class="spui-body-sm spui-text-muted spui-fw-400">· 6</span></h3>
+            <div class="docs-page-grid">
+              <a class="docs-page-card" href="../pages/orders-empty.html">Orders · Empty state<small>Empty state</small></a>
+              <a class="docs-page-card" href="../pages/products-empty.html">Products · Empty state<small>Empty state</small></a>
+              <a class="docs-page-card" href="../pages/categories-empty.html">Categories · Empty state<small>Empty state</small></a>
+              <a class="docs-page-card" href="../pages/customers-empty.html">Customers · Empty state<small>Empty state</small></a>
+              <a class="docs-page-card" href="../pages/modals.html">Modals<small>All 7 modal types, live</small></a>
+              <a class="docs-page-card" href="../pages/ui-cards.html">UI Cards<small>Metric, chart, progress and ring cards</small></a>
+            </div>
+          </div>
+        </section>
+    </main>
+  </div>
+
+  <footer class="docs-footer">
+    <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
+    <span>Design reference: Modernize style admin UI · Rewritten as an open learning resource</span>
+  </footer>
+
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  <script src="../tools/docs/docs.js" defer></script>
+  
+</body>
+</html>

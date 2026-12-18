@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coupons · Simple Portal UI</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Simple Portal UI — a clean, dependency-free admin portal UI kit for learning and reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  
+</head>
+<body class="spui-app">
+  <header class="spui-topbar">
+    <button class="spui-topbar__icon-btn spui-topbar__toggle" type="button" data-spui-sidebar-toggle aria-label="Toggle navigation"><svg class="spui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="spui-topbar__brand" href="dashboard.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal</span>
+    </a>
+    <label class="spui-topbar__search">
+      <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="spui-sr-only">Search</span>
+      <input type="search" placeholder="Search...">
+    </label>
+    <div class="spui-topbar__actions">
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button>
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">
+        <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+        <span class="spui-counter spui-count-dot" style="min-width:18px;height:18px;font-size:10px;padding:0 4px">5</span>
+      </button>
+      <button class="spui-topbar__user" type="button" aria-label="Account menu">
+        <span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span>
+        <span class="spui-topbar__user-name">X'eriya Ponald</span>
+        <svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="spui-shell">
+    <aside class="spui-sidebar" aria-label="Sidebar">
+      <nav class="spui-sidebar__nav" aria-label="Main navigation"><a class="spui-nav-item" href="dashboard.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="orders.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span><span class="spui-nav-item__badge">16</span></a><a class="spui-nav-item" href="products.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="categories.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="customers.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="reports.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a><a class="spui-nav-item is-active" href="coupons.html" aria-current="page"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg><span>Coupons</span></a><a class="spui-nav-item" href="inbox.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg><span>Inbox</span></a><div class="spui-sidebar__label">Other Information</div><a class="spui-nav-item" href="knowledge-base.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.1-2.5 3.6M12 17h.01"/></svg><span>Knowledge Base</span></a><a class="spui-nav-item" href="../docs/index.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Product Updates</span></a><div class="spui-sidebar__label">Settings</div><a class="spui-nav-item" href="settings.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Personal Settings</span></a><a class="spui-nav-item" href="settings-notifications.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Global Settings</span></a></nav><div class="spui-sidebar__banner">
+      <div class="spui-sidebar__banner-title">Grow Business</div>
+      <div class="spui-sidebar__banner-text">Explore our marketing solutions</div>
+      <a class="spui-btn spui-btn--white spui-btn--sm" href="pricing.html">Read More</a>
+    </div>
+    </aside>
+    <main class="spui-main">
+      <header class="spui-page-header">
+        <div>
+          
+          <h1 class="spui-page-title">Coupons</h1>
+        </div>
+        <div class="spui-page-actions"><a class="spui-btn spui-btn--md spui-btn--icon" href="create-coupon.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Create Coupon</span></a></div>
+      </header>
+      <section class="spui-card">
+        <div class="spui-tabs" role="tablist" data-spui-tabs="#couponPanels">
+          <button class="spui-tab" type="button" role="tab" aria-selected="true" data-spui-tab data-spui-target="all">All Coupons</button>
+          <button class="spui-tab" type="button" role="tab" aria-selected="false" data-spui-tab data-spui-target="active">Active</button>
+          <button class="spui-tab" type="button" role="tab" aria-selected="false" data-spui-tab data-spui-target="scheduled">Scheduled</button>
+          <button class="spui-tab" type="button" role="tab" aria-selected="false" data-spui-tab data-spui-target="expired">Expired</button>
+        </div>
+        <div id="couponPanels">
+          <div data-spui-panel="all">
+            <div class="spui-toolbar spui-mt-6"><div class="spui-dropdown">
+    <button type="button" class="spui-dropdown__toggle" data-spui-dropdown-toggle aria-haspopup="listbox" aria-expanded="false">
+      <span class="spui-dropdown__value is-placeholder">All Types</span><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="spui-dropdown__menu" role="listbox">
+      <button type="button" class="spui-dropdown__item" role="option" data-value="All Types">All Types</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Percentage">Percentage</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Free Shipping">Free Shipping</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Price Discount">Price Discount</button>
+    </div>
+  </div><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search coupons..." data-spui-table-filter="#couponsTableall"></label><span class="spui-toolbar__spacer"></span><span class="spui-body-sm spui-text-muted">120 coupons</span></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="couponsTableall" data-spui-check-scope="#couponsTableall">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#couponsTableall" aria-label="Select all coupons"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Code</th><th>Description</th><th>Type</th><th>Value</th><th>Used</th><th>Expires</th><th>Status</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select SUMMER25"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">SUMMER25</span></td>
+            <td>Summer sale — 25% off all clothing</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">25%</td>
+            <td>412 / 1000</td>
+            <td>31.08.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for SUMMER25"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select WELCOME10"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">WELCOME10</span></td>
+            <td>First order discount for new customers</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">10%</td>
+            <td>1284 / 2000</td>
+            <td>31.12.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for WELCOME10"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select FREESHIP"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">FREESHIP</span></td>
+            <td>Free standard shipping on any order</td>
+            <td>Free Shipping</td>
+            <td class="spui-fw-500">Free</td>
+            <td>640 / 1500</td>
+            <td>30.09.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for FREESHIP"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select FLAT15"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">FLAT15</span></td>
+            <td>Flat $15 off orders over $100</td>
+            <td>Price Discount</td>
+            <td class="spui-fw-500">$15.00</td>
+            <td>98 / 500</td>
+            <td>15.07.2026</td>
+            <td><span class="spui-badge">Scheduled</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for FLAT15"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select BLACKFRIDAY"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">BLACKFRIDAY</span></td>
+            <td>Black Friday doorbuster — 40% off</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">40%</td>
+            <td>0 / 3000</td>
+            <td>27.11.2026</td>
+            <td><span class="spui-badge">Scheduled</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for BLACKFRIDAY"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select SPRING20"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">SPRING20</span></td>
+            <td>Spring collection promotion</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">20%</td>
+            <td>860 / 1000</td>
+            <td>30.04.2026</td>
+            <td><span class="spui-badge spui-badge--danger">Expired</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for SPRING20"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select VIP50"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">VIP50</span></td>
+            <td>Exclusive reward for VIP members</td>
+            <td>Price Discount</td>
+            <td class="spui-fw-500">$50.00</td>
+            <td>64 / 200</td>
+            <td>31.10.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for VIP50"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select FREESHIP2"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">FREESHIP2</span></td>
+            <td>Weekend shipping promotion</td>
+            <td>Free Shipping</td>
+            <td class="spui-fw-500">Free</td>
+            <td>300 / 300</td>
+            <td>01.06.2026</td>
+            <td><span class="spui-badge spui-badge--danger">Expired</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for FREESHIP2"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select NEWYEAR"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">NEWYEAR</span></td>
+            <td>New year clearance offer</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">15%</td>
+            <td>512 / 800</td>
+            <td>31.01.2026</td>
+            <td><span class="spui-badge spui-badge--danger">Expired</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for NEWYEAR"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select BUNDLE5"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">BUNDLE5</span></td>
+            <td>Buy 3+ items and save $5</td>
+            <td>Price Discount</td>
+            <td class="spui-fw-500">$5.00</td>
+            <td>205 / 600</td>
+            <td>31.12.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for BUNDLE5"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button">3</button><button class="spui-page-btn" type="button">4</button><button class="spui-page-btn" type="button">5</button><button class="spui-page-btn" type="button">6</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>120 Results</span></div>
+          </div>
+          <div data-spui-panel="active" hidden>
+            <div class="spui-toolbar spui-mt-6"><div class="spui-dropdown">
+    <button type="button" class="spui-dropdown__toggle" data-spui-dropdown-toggle aria-haspopup="listbox" aria-expanded="false">
+      <span class="spui-dropdown__value is-placeholder">All Types</span><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="spui-dropdown__menu" role="listbox">
+      <button type="button" class="spui-dropdown__item" role="option" data-value="All Types">All Types</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Percentage">Percentage</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Free Shipping">Free Shipping</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Price Discount">Price Discount</button>
+    </div>
+  </div><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search coupons..." ></label><span class="spui-toolbar__spacer"></span><span class="spui-body-sm spui-text-muted">48 coupons</span></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="couponsTableactive" data-spui-check-scope="#couponsTableactive">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#couponsTableactive" aria-label="Select all coupons"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Code</th><th>Description</th><th>Type</th><th>Value</th><th>Used</th><th>Expires</th><th>Status</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select SUMMER25"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">SUMMER25</span></td>
+            <td>Summer sale — 25% off all clothing</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">25%</td>
+            <td>412 / 1000</td>
+            <td>31.08.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for SUMMER25"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select WELCOME10"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">WELCOME10</span></td>
+            <td>First order discount for new customers</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">10%</td>
+            <td>1284 / 2000</td>
+            <td>31.12.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for WELCOME10"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select FREESHIP"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">FREESHIP</span></td>
+            <td>Free standard shipping on any order</td>
+            <td>Free Shipping</td>
+            <td class="spui-fw-500">Free</td>
+            <td>640 / 1500</td>
+            <td>30.09.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for FREESHIP"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select VIP50"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">VIP50</span></td>
+            <td>Exclusive reward for VIP members</td>
+            <td>Price Discount</td>
+            <td class="spui-fw-500">$50.00</td>
+            <td>64 / 200</td>
+            <td>31.10.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for VIP50"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select BUNDLE5"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">BUNDLE5</span></td>
+            <td>Buy 3+ items and save $5</td>
+            <td>Price Discount</td>
+            <td class="spui-fw-500">$5.00</td>
+            <td>205 / 600</td>
+            <td>31.12.2026</td>
+            <td><span class="spui-badge spui-badge--success">Active</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for BUNDLE5"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button">3</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>48 Results</span></div>
+          </div>
+          <div data-spui-panel="scheduled" hidden>
+            <div class="spui-toolbar spui-mt-6"><div class="spui-dropdown">
+    <button type="button" class="spui-dropdown__toggle" data-spui-dropdown-toggle aria-haspopup="listbox" aria-expanded="false">
+      <span class="spui-dropdown__value is-placeholder">All Types</span><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="spui-dropdown__menu" role="listbox">
+      <button type="button" class="spui-dropdown__item" role="option" data-value="All Types">All Types</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Percentage">Percentage</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Free Shipping">Free Shipping</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Price Discount">Price Discount</button>
+    </div>
+  </div><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search coupons..." ></label><span class="spui-toolbar__spacer"></span><span class="spui-body-sm spui-text-muted">14 coupons</span></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="couponsTablescheduled" data-spui-check-scope="#couponsTablescheduled">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#couponsTablescheduled" aria-label="Select all coupons"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Code</th><th>Description</th><th>Type</th><th>Value</th><th>Used</th><th>Expires</th><th>Status</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select FLAT15"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">FLAT15</span></td>
+            <td>Flat $15 off orders over $100</td>
+            <td>Price Discount</td>
+            <td class="spui-fw-500">$15.00</td>
+            <td>98 / 500</td>
+            <td>15.07.2026</td>
+            <td><span class="spui-badge">Scheduled</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for FLAT15"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select BLACKFRIDAY"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">BLACKFRIDAY</span></td>
+            <td>Black Friday doorbuster — 40% off</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">40%</td>
+            <td>0 / 3000</td>
+            <td>27.11.2026</td>
+            <td><span class="spui-badge">Scheduled</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for BLACKFRIDAY"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>14 Results</span></div>
+          </div>
+          <div data-spui-panel="expired" hidden>
+            <div class="spui-toolbar spui-mt-6"><div class="spui-dropdown">
+    <button type="button" class="spui-dropdown__toggle" data-spui-dropdown-toggle aria-haspopup="listbox" aria-expanded="false">
+      <span class="spui-dropdown__value is-placeholder">All Types</span><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="spui-dropdown__menu" role="listbox">
+      <button type="button" class="spui-dropdown__item" role="option" data-value="All Types">All Types</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Percentage">Percentage</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Free Shipping">Free Shipping</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Price Discount">Price Discount</button>
+    </div>
+  </div><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search coupons..." ></label><span class="spui-toolbar__spacer"></span><span class="spui-body-sm spui-text-muted">58 coupons</span></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="couponsTableexpired" data-spui-check-scope="#couponsTableexpired">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#couponsTableexpired" aria-label="Select all coupons"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Code</th><th>Description</th><th>Type</th><th>Value</th><th>Used</th><th>Expires</th><th>Status</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select SPRING20"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">SPRING20</span></td>
+            <td>Spring collection promotion</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">20%</td>
+            <td>860 / 1000</td>
+            <td>30.04.2026</td>
+            <td><span class="spui-badge spui-badge--danger">Expired</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for SPRING20"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select FREESHIP2"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">FREESHIP2</span></td>
+            <td>Weekend shipping promotion</td>
+            <td>Free Shipping</td>
+            <td class="spui-fw-500">Free</td>
+            <td>300 / 300</td>
+            <td>01.06.2026</td>
+            <td><span class="spui-badge spui-badge--danger">Expired</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for FREESHIP2"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select NEWYEAR"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-fw-600 spui-text-heading" style="font-family:var(--spui-font-mono);letter-spacing:.02em">NEWYEAR</span></td>
+            <td>New year clearance offer</td>
+            <td>Percentage</td>
+            <td class="spui-fw-500">15%</td>
+            <td>512 / 800</td>
+            <td>31.01.2026</td>
+            <td><span class="spui-badge spui-badge--danger">Expired</span></td>
+            <td class="spui-text-right"><button class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" type="button" aria-label="Actions for NEWYEAR"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button">3</button><button class="spui-page-btn" type="button">4</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>58 Results</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  
+  
+</body>
+</html>

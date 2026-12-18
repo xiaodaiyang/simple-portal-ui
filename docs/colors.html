@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colors · Simple Portal UI</title>
+  <meta name="description" content="Color palette and semantic tokens of simple-portal-ui.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  <link rel="stylesheet" href="../dist/css/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-topbar__brand" href="index.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal UI</span>
+    </a>
+    <nav class="docs-topbar__links" aria-label="Documentation">
+      <a href="components.html">Components</a>
+      <a href="colors.html" class="is-active">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="icons.html">Icons</a>
+      <a href="variations.html">Variations</a>
+    </nav>
+    <span class="docs-topbar__spacer"></span>
+    <span class="docs-topbar__badge">v1.0.0 · MIT</span>
+    <button class="spui-topbar__icon-btn" type="button" data-spui-theme-toggle aria-label="Toggle dark theme" title="Toggle dark theme"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="spui-btn spui-btn--md spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Live Preview</span></a>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Overview</div>
+      <a href="index.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Introduction</span></a>
+      <a href="getting-started.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg><span>Getting Started</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Foundations</div>
+      <a href="colors.html" class="is-active"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>Colors</span></a>
+      <a href="typography.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Typography</span></a>
+      <a href="icons.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg><span>Icons & Illustrations</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Library</div>
+      <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="variations.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
+      <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
+    </div>
+    </aside>
+    <main class="docs-main">
+
+        <div class="docs-hero">
+          <span class="docs-hero__eyebrow"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg> Foundations</span>
+          <h1>Colors</h1>
+          <p>Six palettes with eight tints each — the exact values from the “02. Colors” sheet of the design. Every swatch is exposed as a CSS custom property so you can theme the whole kit by overriding a handful of variables.</p>
+        </div>
+        <section class="docs-section" id="palettes">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Foundations</div>
+            <h2>Color palettes<a class="docs-anchor" href="#palettes" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Each family steps from 100 (full strength) down to 30 (tint). Use the numeric tokens directly — for example <code>var(--spui-primary-100)</code> or <code>var(--spui-red-30)</code>.</p>
+          </div>
+<div class="docs-item" style="margin-top:28px">
+            <div class="docs-label" style="font-size:16px;letter-spacing:0;text-transform:none;color:var(--spui-text-heading);margin-bottom:4px">General <code class="spui-tag" style="margin-left:6px;text-transform:none;letter-spacing:0">--spui-general-*</code></div>
+            
+            <div class="docs-swatches">
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#131523;color:#ffffff">General 100</div><div class="docs-swatch__meta"><strong>General 100</strong><span>#131523</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#333752;color:#ffffff">General 90</div><div class="docs-swatch__meta"><strong>General 90</strong><span>#333752</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#5A607F;color:#ffffff">General 80</div><div class="docs-swatch__meta"><strong>General 80</strong><span>#5A607F</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#7E84A3;color:#ffffff">General 70</div><div class="docs-swatch__meta"><strong>General 70</strong><span>#7E84A3</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#A1A7C4;color:#131523">General 60</div><div class="docs-swatch__meta"><strong>General 60</strong><span>#A1A7C4</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#D7DBEC;color:#131523">General 50</div><div class="docs-swatch__meta"><strong>General 50</strong><span>#D7DBEC</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#E6E9F4;color:#131523">General 40</div><div class="docs-swatch__meta"><strong>General 40</strong><span>#E6E9F4</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#F5F6FA;color:#131523">General 30</div><div class="docs-swatch__meta"><strong>General 30</strong><span>#F5F6FA</span></div></div>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:28px">
+            <div class="docs-label" style="font-size:16px;letter-spacing:0;text-transform:none;color:var(--spui-text-heading);margin-bottom:4px">Primary <code class="spui-tag" style="margin-left:6px;text-transform:none;letter-spacing:0">--spui-primary-*</code></div>
+            
+            <div class="docs-swatches">
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#1E5EFF;color:#ffffff">Primary 100</div><div class="docs-swatch__meta"><strong>Primary 100</strong><span>#1E5EFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#336DFF;color:#ffffff">Primary 90</div><div class="docs-swatch__meta"><strong>Primary 90</strong><span>#336DFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#4F81FF;color:#ffffff">Primary 80</div><div class="docs-swatch__meta"><strong>Primary 80</strong><span>#4F81FF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#608DFF;color:#ffffff">Primary 70</div><div class="docs-swatch__meta"><strong>Primary 70</strong><span>#608DFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#89ABFF;color:#131523">Primary 60</div><div class="docs-swatch__meta"><strong>Primary 60</strong><span>#89ABFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#B6CBFF;color:#131523">Primary 50</div><div class="docs-swatch__meta"><strong>Primary 50</strong><span>#B6CBFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#D9E4FF;color:#131523">Primary 40</div><div class="docs-swatch__meta"><strong>Primary 40</strong><span>#D9E4FF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#ECF2FF;color:#131523">Primary 30</div><div class="docs-swatch__meta"><strong>Primary 30</strong><span>#ECF2FF</span></div></div>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:28px">
+            <div class="docs-label" style="font-size:16px;letter-spacing:0;text-transform:none;color:var(--spui-text-heading);margin-bottom:4px">Secondary <code class="spui-tag" style="margin-left:6px;text-transform:none;letter-spacing:0">--spui-secondary-*</code></div>
+            <p class="spui-body-sm spui-text-muted">Alias of Primary in the source design</p>
+            <div class="docs-swatches">
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#1E5EFF;color:#ffffff">Secondary 100</div><div class="docs-swatch__meta"><strong>Secondary 100</strong><span>#1E5EFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#336DFF;color:#ffffff">Secondary 90</div><div class="docs-swatch__meta"><strong>Secondary 90</strong><span>#336DFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#4F81FF;color:#ffffff">Secondary 80</div><div class="docs-swatch__meta"><strong>Secondary 80</strong><span>#4F81FF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#608DFF;color:#ffffff">Secondary 70</div><div class="docs-swatch__meta"><strong>Secondary 70</strong><span>#608DFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#89ABFF;color:#131523">Secondary 60</div><div class="docs-swatch__meta"><strong>Secondary 60</strong><span>#89ABFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#B6CBFF;color:#131523">Secondary 50</div><div class="docs-swatch__meta"><strong>Secondary 50</strong><span>#B6CBFF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#D9E4FF;color:#131523">Secondary 40</div><div class="docs-swatch__meta"><strong>Secondary 40</strong><span>#D9E4FF</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#ECF2FF;color:#131523">Secondary 30</div><div class="docs-swatch__meta"><strong>Secondary 30</strong><span>#ECF2FF</span></div></div>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:28px">
+            <div class="docs-label" style="font-size:16px;letter-spacing:0;text-transform:none;color:var(--spui-text-heading);margin-bottom:4px">Red <code class="spui-tag" style="margin-left:6px;text-transform:none;letter-spacing:0">--spui-red-*</code></div>
+            <p class="spui-body-sm spui-text-muted">Danger · errors · destructive actions</p>
+            <div class="docs-swatches">
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#F0142F;color:#ffffff">Red 100</div><div class="docs-swatch__meta"><strong>Red 100</strong><span>#F0142F</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#F12B43;color:#ffffff">Red 90</div><div class="docs-swatch__meta"><strong>Red 90</strong><span>#F12B43</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#F34359;color:#ffffff">Red 80</div><div class="docs-swatch__meta"><strong>Red 80</strong><span>#F34359</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#F45A6D;color:#ffffff">Red 70</div><div class="docs-swatch__meta"><strong>Red 70</strong><span>#F45A6D</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#F8919D;color:#131523">Red 60</div><div class="docs-swatch__meta"><strong>Red 60</strong><span>#F8919D</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FAB3BC;color:#131523">Red 50</div><div class="docs-swatch__meta"><strong>Red 50</strong><span>#FAB3BC</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FCD5D9;color:#131523">Red 40</div><div class="docs-swatch__meta"><strong>Red 40</strong><span>#FCD5D9</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FDE7EA;color:#131523">Red 30</div><div class="docs-swatch__meta"><strong>Red 30</strong><span>#FDE7EA</span></div></div>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:28px">
+            <div class="docs-label" style="font-size:16px;letter-spacing:0;text-transform:none;color:var(--spui-text-heading);margin-bottom:4px">Green <code class="spui-tag" style="margin-left:6px;text-transform:none;letter-spacing:0">--spui-green-*</code></div>
+            <p class="spui-body-sm spui-text-muted">Success · growth · paid states</p>
+            <div class="docs-swatches">
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#06A561;color:#ffffff">Green 100</div><div class="docs-swatch__meta"><strong>Green 100</strong><span>#06A561</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#1FD286;color:#ffffff">Green 90</div><div class="docs-swatch__meta"><strong>Green 90</strong><span>#1FD286</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#25E191;color:#131523">Green 80</div><div class="docs-swatch__meta"><strong>Green 80</strong><span>#25E191</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#48E9A5;color:#131523">Green 70</div><div class="docs-swatch__meta"><strong>Green 70</strong><span>#48E9A5</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#74EFB9;color:#131523">Green 60</div><div class="docs-swatch__meta"><strong>Green 60</strong><span>#74EFB9</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#95F6CC;color:#131523">Green 50</div><div class="docs-swatch__meta"><strong>Green 50</strong><span>#95F6CC</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#C4F8E2;color:#131523">Green 40</div><div class="docs-swatch__meta"><strong>Green 40</strong><span>#C4F8E2</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#DAF9EC;color:#131523">Green 30</div><div class="docs-swatch__meta"><strong>Green 30</strong><span>#DAF9EC</span></div></div>
+            </div>
+          </div>
+<div class="docs-item" style="margin-top:28px">
+            <div class="docs-label" style="font-size:16px;letter-spacing:0;text-transform:none;color:var(--spui-text-heading);margin-bottom:4px">Yellow <code class="spui-tag" style="margin-left:6px;text-transform:none;letter-spacing:0">--spui-yellow-*</code></div>
+            <p class="spui-body-sm spui-text-muted">Warning · pending · highlights</p>
+            <div class="docs-swatches">
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#F99600;color:#131523">Yellow 100</div><div class="docs-swatch__meta"><strong>Yellow 100</strong><span>#F99600</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FFC700;color:#131523">Yellow 90</div><div class="docs-swatch__meta"><strong>Yellow 90</strong><span>#FFC700</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FFD613;color:#131523">Yellow 80</div><div class="docs-swatch__meta"><strong>Yellow 80</strong><span>#FFD613</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FFE45F;color:#131523">Yellow 70</div><div class="docs-swatch__meta"><strong>Yellow 70</strong><span>#FFE45F</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FFE582;color:#131523">Yellow 60</div><div class="docs-swatch__meta"><strong>Yellow 60</strong><span>#FFE582</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FFECA3;color:#131523">Yellow 50</div><div class="docs-swatch__meta"><strong>Yellow 50</strong><span>#FFECA3</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FFF4C9;color:#131523">Yellow 40</div><div class="docs-swatch__meta"><strong>Yellow 40</strong><span>#FFF4C9</span></div></div>
+              <div class="docs-swatch"><div class="docs-swatch__chip" style="background:#FFF9E1;color:#131523">Yellow 30</div><div class="docs-swatch__meta"><strong>Yellow 30</strong><span>#FFF9E1</span></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="docs-section" id="semantic">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Foundations</div>
+            <h2>Semantic tokens<a class="docs-anchor" href="#semantic" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Components never reference raw palettes; they use semantic aliases. Override these on <code>:root</code> or add <code>data-spui-theme="dark"</code> to <code>&lt;html&gt;</code> for the built-in dark theme.</p>
+          </div>
+<div class="docs-row" style="gap:12px;flex-wrap:wrap">
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#1E5EFF;border:1px solid var(--spui-border)"></span><code>--spui-color-primary</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#06A561;border:1px solid var(--spui-border)"></span><code>--spui-color-success</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#F99600;border:1px solid var(--spui-border)"></span><code>--spui-color-warning</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#F0142F;border:1px solid var(--spui-border)"></span><code>--spui-color-danger</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#131523;border:1px solid var(--spui-border)"></span><code>--spui-text-heading</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#5A607F;border:1px solid var(--spui-border)"></span><code>--spui-text-body</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#7E84A3;border:1px solid var(--spui-border)"></span><code>--spui-text-muted</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#F5F6FA;border:1px solid var(--spui-border)"></span><code>--spui-bg-body</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#FFFFFF;border:1px solid var(--spui-border)"></span><code>--spui-bg-surface</code></span>
+            <span class="spui-tag spui-tag--lg" style="gap:8px"><span style="width:14px;height:14px;border-radius:4px;background:#E6E9F4;border:1px solid var(--spui-border)"></span><code>--spui-border</code></span>
+          </div>
+          <pre class="docs-code"><code>:root {
+  --spui-color-primary: #1e5eff;
+  --spui-color-danger: #f0142f;
+  --spui-bg-body: #f5f6fa;
+}</code></pre>
+        </section>
+
+    </main>
+  </div>
+
+  <footer class="docs-footer">
+    <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
+    <span>Design reference: Modernize style admin UI · Rewritten as an open learning resource</span>
+  </footer>
+
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  <script src="../tools/docs/docs.js" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers · Simple Portal UI</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Simple Portal UI — a clean, dependency-free admin portal UI kit for learning and reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  
+</head>
+<body class="spui-app">
+  <header class="spui-topbar">
+    <button class="spui-topbar__icon-btn spui-topbar__toggle" type="button" data-spui-sidebar-toggle aria-label="Toggle navigation"><svg class="spui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="spui-topbar__brand" href="dashboard.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal</span>
+    </a>
+    <label class="spui-topbar__search">
+      <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="spui-sr-only">Search</span>
+      <input type="search" placeholder="Search...">
+    </label>
+    <div class="spui-topbar__actions">
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button>
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">
+        <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+        <span class="spui-counter spui-count-dot" style="min-width:18px;height:18px;font-size:10px;padding:0 4px">5</span>
+      </button>
+      <button class="spui-topbar__user" type="button" aria-label="Account menu">
+        <span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span>
+        <span class="spui-topbar__user-name">X'eriya Ponald</span>
+        <svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="spui-shell">
+    <aside class="spui-sidebar" aria-label="Sidebar">
+      <nav class="spui-sidebar__nav" aria-label="Main navigation"><a class="spui-nav-item" href="dashboard.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="orders.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span><span class="spui-nav-item__badge">16</span></a><a class="spui-nav-item" href="products.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="categories.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item is-active" href="customers.html" aria-current="page"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="reports.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a><a class="spui-nav-item" href="coupons.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg><span>Coupons</span></a><a class="spui-nav-item" href="inbox.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg><span>Inbox</span></a><div class="spui-sidebar__label">Other Information</div><a class="spui-nav-item" href="knowledge-base.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.1-2.5 3.6M12 17h.01"/></svg><span>Knowledge Base</span></a><a class="spui-nav-item" href="../docs/index.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Product Updates</span></a><div class="spui-sidebar__label">Settings</div><a class="spui-nav-item" href="settings.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Personal Settings</span></a><a class="spui-nav-item" href="settings-notifications.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Global Settings</span></a></nav><div class="spui-sidebar__banner">
+      <div class="spui-sidebar__banner-title">Grow Business</div>
+      <div class="spui-sidebar__banner-text">Explore our marketing solutions</div>
+      <a class="spui-btn spui-btn--white spui-btn--sm" href="pricing.html">Read More</a>
+    </div>
+    </aside>
+    <main class="spui-main">
+      <header class="spui-page-header">
+        <div>
+          
+          <h1 class="spui-page-title">Customers</h1>
+        </div>
+        <div class="spui-page-actions"><a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="reports.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>Export</span></a>
+          <a class="spui-btn spui-btn--md spui-btn--icon" href="add-customer.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><span>Add Customer</span></a></div>
+      </header>
+      <section class="spui-card">
+        <div class="spui-tabs" role="tablist" data-spui-tabs="#customerPanels">
+          <button class="spui-tab" type="button" role="tab" aria-selected="true" data-spui-tab data-spui-target="all">All Customers</button>
+          <button class="spui-tab" type="button" role="tab" aria-selected="false" data-spui-tab data-spui-target="active">Active</button>
+          <button class="spui-tab" type="button" role="tab" aria-selected="false" data-spui-tab data-spui-target="vip">VIP</button>
+          <button class="spui-tab" type="button" role="tab" aria-selected="false" data-spui-tab data-spui-target="inactive">Inactive</button>
+        </div>
+        <div id="customerPanels">
+          <div data-spui-panel="all">
+            <div class="spui-toolbar spui-mt-6"><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search customers..." data-spui-table-filter="#customersTableAll"></label><span class="spui-toolbar__spacer"></span><div class="spui-dropdown">
+    <button type="button" class="spui-dropdown__toggle" data-spui-dropdown-toggle aria-haspopup="listbox" aria-expanded="false">
+      <span class="spui-dropdown__value is-placeholder">All Locations</span><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="spui-dropdown__menu" role="listbox">
+      <button type="button" class="spui-dropdown__item" role="option" data-value="All Locations">All Locations</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="United States">United States</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="United Kingdom">United Kingdom</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Canada">Canada</button>
+      <button type="button" class="spui-dropdown__item" role="option" data-value="Germany">Germany</button>
+    </div>
+  </div></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="customersTableAll" data-spui-check-scope="#customersTableAll">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#customersTableAll" aria-label="Select all customers"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Customer</th><th>Phone</th><th>Location</th><th>Orders</th><th>Total Spent</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Jessica Smith"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--blue" style="--spui-avatar-size:36px;--spui-avatar-bg:#ecf2ff;--spui-avatar-fg:#1e5eff" aria-hidden="true">JS</span><span><span class="spui-fw-500">Jessica Smith</span><br><small class="spui-text-muted">jessica.smith@example.com</small></span></span></td>
+            <td>+1 (555) 014-2280</td>
+            <td>New York, USA</td>
+            <td>24</td>
+            <td class="spui-fw-500">$2,480.50</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Jessica Smith"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Andrew Brown"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--green" style="--spui-avatar-size:36px;--spui-avatar-bg:#daf9ec;--spui-avatar-fg:#06a561" aria-hidden="true">AB</span><span><span class="spui-fw-500">Andrew Brown</span><br><small class="spui-text-muted">andrew.brown@example.com</small></span></span></td>
+            <td>+44 20 7946 0958</td>
+            <td>London, UK</td>
+            <td>18</td>
+            <td class="spui-fw-500">$1,920.00</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Andrew Brown"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Kevin Miller"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">KM</span><span><span class="spui-fw-500">Kevin Miller</span><br><small class="spui-text-muted">kevin.miller@example.com</small></span></span></td>
+            <td>+1 (555) 017-9032</td>
+            <td>Toronto, Canada</td>
+            <td>31</td>
+            <td class="spui-fw-500">$3,145.20</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Kevin Miller"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Jack Wilson"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--yellow" style="--spui-avatar-size:36px;--spui-avatar-bg:#fff9e1;--spui-avatar-fg:#f99600" aria-hidden="true">JW</span><span><span class="spui-fw-500">Jack Wilson</span><br><small class="spui-text-muted">jack.wilson@example.com</small></span></span></td>
+            <td>+61 2 5550 1428</td>
+            <td>Sydney, Australia</td>
+            <td>9</td>
+            <td class="spui-fw-500">$884.90</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Jack Wilson"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Arthur Clark"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--red" style="--spui-avatar-size:36px;--spui-avatar-bg:#fde7ea;--spui-avatar-fg:#f0142f" aria-hidden="true">AC</span><span><span class="spui-fw-500">Arthur Clark</span><br><small class="spui-text-muted">arthur.clark@example.com</small></span></span></td>
+            <td>+49 30 5550 1284</td>
+            <td>Berlin, Germany</td>
+            <td>14</td>
+            <td class="spui-fw-500">$1,302.10</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Arthur Clark"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Sophia Davis"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--cyan" style="--spui-avatar-size:36px;--spui-avatar-bg:#e0f8ff;--spui-avatar-fg:#0aa5d8" aria-hidden="true">SD</span><span><span class="spui-fw-500">Sophia Davis</span><br><small class="spui-text-muted">sophia.davis@example.com</small></span></span></td>
+            <td>+1 (555) 012-6640</td>
+            <td>Austin, USA</td>
+            <td>27</td>
+            <td class="spui-fw-500">$2,760.00</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Sophia Davis"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Olivia Martinez"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--green" style="--spui-avatar-size:36px;--spui-avatar-bg:#daf9ec;--spui-avatar-fg:#06a561" aria-hidden="true">OM</span><span><span class="spui-fw-500">Olivia Martinez</span><br><small class="spui-text-muted">olivia.martinez@example.com</small></span></span></td>
+            <td>+34 91 555 0147</td>
+            <td>Madrid, Spain</td>
+            <td>11</td>
+            <td class="spui-fw-500">$980.45</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Olivia Martinez"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Liam Anderson"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--blue" style="--spui-avatar-size:36px;--spui-avatar-bg:#ecf2ff;--spui-avatar-fg:#1e5eff" aria-hidden="true">LA</span><span><span class="spui-fw-500">Liam Anderson</span><br><small class="spui-text-muted">liam.anderson@example.com</small></span></span></td>
+            <td>+47 21 555 016</td>
+            <td>Oslo, Norway</td>
+            <td>6</td>
+            <td class="spui-fw-500">$512.30</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Liam Anderson"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Emma Thompson"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">ET</span><span><span class="spui-fw-500">Emma Thompson</span><br><small class="spui-text-muted">emma.thompson@example.com</small></span></span></td>
+            <td>+1 (555) 011-3384</td>
+            <td>Seattle, USA</td>
+            <td>21</td>
+            <td class="spui-fw-500">$2,044.80</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Emma Thompson"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Noah Garcia"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--yellow" style="--spui-avatar-size:36px;--spui-avatar-bg:#fff9e1;--spui-avatar-fg:#f99600" aria-hidden="true">NG</span><span><span class="spui-fw-500">Noah Garcia</span><br><small class="spui-text-muted">noah.garcia@example.com</small></span></span></td>
+            <td>+52 55 5550 1492</td>
+            <td>Mexico City, Mexico</td>
+            <td>8</td>
+            <td class="spui-fw-500">$734.60</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Noah Garcia"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button">3</button><button class="spui-page-btn" type="button">4</button><button class="spui-page-btn" type="button">5</button><button class="spui-page-btn" type="button">6</button><button class="spui-page-btn" type="button">7</button><button class="spui-page-btn" type="button">8</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>154 Results · Showing 1–10</span></div>
+          </div>
+          <div data-spui-panel="active" hidden>
+            <div class="spui-toolbar spui-mt-6"><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search customers..." ></label></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="customersTableActive" data-spui-check-scope="#customersTableActive">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#customersTableActive" aria-label="Select all customers"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Customer</th><th>Phone</th><th>Location</th><th>Orders</th><th>Total Spent</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Jessica Smith"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--blue" style="--spui-avatar-size:36px;--spui-avatar-bg:#ecf2ff;--spui-avatar-fg:#1e5eff" aria-hidden="true">JS</span><span><span class="spui-fw-500">Jessica Smith</span><br><small class="spui-text-muted">jessica.smith@example.com</small></span></span></td>
+            <td>+1 (555) 014-2280</td>
+            <td>New York, USA</td>
+            <td>24</td>
+            <td class="spui-fw-500">$2,480.50</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Jessica Smith"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Andrew Brown"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--green" style="--spui-avatar-size:36px;--spui-avatar-bg:#daf9ec;--spui-avatar-fg:#06a561" aria-hidden="true">AB</span><span><span class="spui-fw-500">Andrew Brown</span><br><small class="spui-text-muted">andrew.brown@example.com</small></span></span></td>
+            <td>+44 20 7946 0958</td>
+            <td>London, UK</td>
+            <td>18</td>
+            <td class="spui-fw-500">$1,920.00</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Andrew Brown"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Kevin Miller"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">KM</span><span><span class="spui-fw-500">Kevin Miller</span><br><small class="spui-text-muted">kevin.miller@example.com</small></span></span></td>
+            <td>+1 (555) 017-9032</td>
+            <td>Toronto, Canada</td>
+            <td>31</td>
+            <td class="spui-fw-500">$3,145.20</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Kevin Miller"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Jack Wilson"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--yellow" style="--spui-avatar-size:36px;--spui-avatar-bg:#fff9e1;--spui-avatar-fg:#f99600" aria-hidden="true">JW</span><span><span class="spui-fw-500">Jack Wilson</span><br><small class="spui-text-muted">jack.wilson@example.com</small></span></span></td>
+            <td>+61 2 5550 1428</td>
+            <td>Sydney, Australia</td>
+            <td>9</td>
+            <td class="spui-fw-500">$884.90</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Jack Wilson"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Arthur Clark"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--red" style="--spui-avatar-size:36px;--spui-avatar-bg:#fde7ea;--spui-avatar-fg:#f0142f" aria-hidden="true">AC</span><span><span class="spui-fw-500">Arthur Clark</span><br><small class="spui-text-muted">arthur.clark@example.com</small></span></span></td>
+            <td>+49 30 5550 1284</td>
+            <td>Berlin, Germany</td>
+            <td>14</td>
+            <td class="spui-fw-500">$1,302.10</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Arthur Clark"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Sophia Davis"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--cyan" style="--spui-avatar-size:36px;--spui-avatar-bg:#e0f8ff;--spui-avatar-fg:#0aa5d8" aria-hidden="true">SD</span><span><span class="spui-fw-500">Sophia Davis</span><br><small class="spui-text-muted">sophia.davis@example.com</small></span></span></td>
+            <td>+1 (555) 012-6640</td>
+            <td>Austin, USA</td>
+            <td>27</td>
+            <td class="spui-fw-500">$2,760.00</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Sophia Davis"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button">3</button><button class="spui-page-btn" type="button">4</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>62 Results · Showing 1–6</span></div>
+          </div>
+          <div data-spui-panel="vip" hidden>
+            <div class="spui-toolbar spui-mt-6"><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search VIP customers..." ></label></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="customersTableVip" data-spui-check-scope="#customersTableVip">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#customersTableVip" aria-label="Select all customers"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Customer</th><th>Phone</th><th>Location</th><th>Orders</th><th>Total Spent</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Jessica Smith"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--blue" style="--spui-avatar-size:36px;--spui-avatar-bg:#ecf2ff;--spui-avatar-fg:#1e5eff" aria-hidden="true">JS</span><span><span class="spui-fw-500">Jessica Smith</span><br><small class="spui-text-muted">jessica.smith@example.com</small></span></span></td>
+            <td>+1 (555) 014-2280</td>
+            <td>New York, USA</td>
+            <td>24</td>
+            <td class="spui-fw-500">$2,480.50</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Jessica Smith"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Kevin Miller"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">KM</span><span><span class="spui-fw-500">Kevin Miller</span><br><small class="spui-text-muted">kevin.miller@example.com</small></span></span></td>
+            <td>+1 (555) 017-9032</td>
+            <td>Toronto, Canada</td>
+            <td>31</td>
+            <td class="spui-fw-500">$3,145.20</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Kevin Miller"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Sophia Davis"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--cyan" style="--spui-avatar-size:36px;--spui-avatar-bg:#e0f8ff;--spui-avatar-fg:#0aa5d8" aria-hidden="true">SD</span><span><span class="spui-fw-500">Sophia Davis</span><br><small class="spui-text-muted">sophia.davis@example.com</small></span></span></td>
+            <td>+1 (555) 012-6640</td>
+            <td>Austin, USA</td>
+            <td>27</td>
+            <td class="spui-fw-500">$2,760.00</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Sophia Davis"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Emma Thompson"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">ET</span><span><span class="spui-fw-500">Emma Thompson</span><br><small class="spui-text-muted">emma.thompson@example.com</small></span></span></td>
+            <td>+1 (555) 011-3384</td>
+            <td>Seattle, USA</td>
+            <td>21</td>
+            <td class="spui-fw-500">$2,044.80</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Emma Thompson"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button">3</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>24 Results · Showing 1–4</span></div>
+          </div>
+          <div data-spui-panel="inactive" hidden>
+            <div class="spui-toolbar spui-mt-6"><label class="spui-search"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="spui-sr-only">Search</span><input type="search" placeholder="Search inactive customers..." ></label></div>
+            <div class="spui-table-wrap">
+            <table class="spui-table spui-table--hover spui-table--lg" id="customersTableInactive" data-spui-check-scope="#customersTableInactive">
+              <thead><tr>
+                <th class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-all="#customersTableInactive" aria-label="Select all customers"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></th>
+                <th>Customer</th><th>Phone</th><th>Location</th><th>Orders</th><th>Total Spent</th><th></th>
+              </tr></thead>
+              <tbody>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Jack Wilson"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--yellow" style="--spui-avatar-size:36px;--spui-avatar-bg:#fff9e1;--spui-avatar-fg:#f99600" aria-hidden="true">JW</span><span><span class="spui-fw-500">Jack Wilson</span><br><small class="spui-text-muted">jack.wilson@example.com</small></span></span></td>
+            <td>+61 2 5550 1428</td>
+            <td>Sydney, Australia</td>
+            <td>9</td>
+            <td class="spui-fw-500">$884.90</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Jack Wilson"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Liam Anderson"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--blue" style="--spui-avatar-size:36px;--spui-avatar-bg:#ecf2ff;--spui-avatar-fg:#1e5eff" aria-hidden="true">LA</span><span><span class="spui-fw-500">Liam Anderson</span><br><small class="spui-text-muted">liam.anderson@example.com</small></span></span></td>
+            <td>+47 21 555 016</td>
+            <td>Oslo, Norway</td>
+            <td>6</td>
+            <td class="spui-fw-500">$512.30</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Liam Anderson"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+          <tr>
+            <td class="spui-check-cell"><label class="spui-check"><input type="checkbox" data-spui-check-item aria-label="Select Noah Garcia"><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span></label></td>
+            <td><span class="spui-table__cell-media"><span class="spui-avatar spui-avatar--36 spui-avatar--yellow" style="--spui-avatar-size:36px;--spui-avatar-bg:#fff9e1;--spui-avatar-fg:#f99600" aria-hidden="true">NG</span><span><span class="spui-fw-500">Noah Garcia</span><br><small class="spui-text-muted">noah.garcia@example.com</small></span></span></td>
+            <td>+52 55 5550 1492</td>
+            <td>Mexico City, Mexico</td>
+            <td>8</td>
+            <td class="spui-fw-500">$734.60</td>
+            <td class="spui-text-right"><a class="spui-btn spui-btn--ghost spui-btn--sm spui-btn--icon-only" href="customer-info.html" aria-label="View Noah Garcia"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a></td>
+          </tr>
+              </tbody>
+            </table>
+          </div>
+            <div class="spui-table-footer"><nav class="spui-pagination" aria-label="Pagination"><button class="spui-page-btn" type="button" aria-label="Previous page" disabled><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><button class="spui-page-btn is-active" type="button" aria-current="page">1</button><button class="spui-page-btn" type="button">2</button><button class="spui-page-btn" type="button" aria-label="Next page"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></nav><span>12 Results · Showing 1–3</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  
+  
+</body>
+</html>

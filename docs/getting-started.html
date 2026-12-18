@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started · Simple Portal UI</title>
+  <meta name="description" content="How to use simple-portal-ui in your project.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  <link rel="stylesheet" href="../dist/css/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-topbar__brand" href="index.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal UI</span>
+    </a>
+    <nav class="docs-topbar__links" aria-label="Documentation">
+      <a href="components.html">Components</a>
+      <a href="colors.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="icons.html">Icons</a>
+      <a href="variations.html">Variations</a>
+    </nav>
+    <span class="docs-topbar__spacer"></span>
+    <span class="docs-topbar__badge">v1.0.0 · MIT</span>
+    <button class="spui-topbar__icon-btn" type="button" data-spui-theme-toggle aria-label="Toggle dark theme" title="Toggle dark theme"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="spui-btn spui-btn--md spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Live Preview</span></a>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Overview</div>
+      <a href="index.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Introduction</span></a>
+      <a href="getting-started.html" class="is-active"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg><span>Getting Started</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Foundations</div>
+      <a href="colors.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>Colors</span></a>
+      <a href="typography.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Typography</span></a>
+      <a href="icons.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg><span>Icons & Illustrations</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Library</div>
+      <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="variations.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
+      <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
+    </div>
+    </aside>
+    <main class="docs-main">
+
+        <div class="docs-hero">
+          <span class="docs-hero__eyebrow"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg> Overview</span>
+          <h1>Getting Started</h1>
+          <p>Everything in this repository is static HTML, CSS and vanilla JavaScript. You can use the compiled files directly in any project, or edit the sources under <code>src/</code> and run the build again.</p>
+        </div>
+
+        <section class="docs-section" id="quick-start">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Step 01</div>
+            <h2>Quick start<a class="docs-anchor" href="#quick-start" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Include the stylesheet, the icon runtime and the core script. That is all you need for every component except charts.</p>
+          </div>
+<pre class="docs-code"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My Portal&lt;/title&gt;
+  &lt;link rel="stylesheet" href="dist/css/simple-portal-ui.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="spui-card"&gt;
+    &lt;button class="spui-btn spui-btn--md" type="button"&gt;Hello Portal&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;script src="dist/js/spui-icons.js" defer&gt;&lt;/script&gt;
+  &lt;script src="dist/js/simple-portal-ui.js" defer&gt;&lt;/script&gt;
+  &lt;!-- optional: charts --&gt;
+  &lt;script src="dist/js/spui-charts.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </section>
+        <section class="docs-section" id="structure">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Step 02</div>
+            <h2>Project structure<a class="docs-anchor" href="#structure" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Source files are small and single-purpose. The build concatenates the CSS modules in numeric order, embeds the icon set into a runtime script and writes the HTML pages.</p>
+          </div>
+<pre class="docs-code"><code>simple-portal-ui/
+├── dist/                 compiled assets — link these in your project
+│   ├── css/simple-portal-ui.css
+│   ├── css/docs.css
+│   └── js/  simple-portal-ui.js · spui-icons.js · spui-charts.js
+├── src/
+│   ├── css/              01-tokens → 12-pages (concatenated into dist)
+│   └── js/               simple-portal-ui.js · spui-charts.js
+├── tools/                zero-dependency Node build + page templates
+│   ├── build.mjs         npm run build
+│   ├── serve.mjs         npm run dev
+│   ├── icons.mjs         icon set source
+│   ├── illustrations.mjs illustration source
+│   ├── pages/            templates for /pages
+│   └── docs/             templates for /docs
+├── docs/                 documentation site (generated)
+├── pages/                designed pages (generated)
+└── assets/img/           logo, favicon</code></pre>
+        </section>
+        <section class="docs-section" id="build">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Step 03</div>
+            <h2>Build &amp; preview<a class="docs-anchor" href="#build" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">The tooling uses only Node.js built-ins — there is nothing to install.</p>
+          </div>
+<pre class="docs-code"><code>npm run dev      # build once and serve on http://localhost:5173
+npm run build    # regenerate dist/ + docs/ + pages/
+npm start        # serve the existing files
+npm run clean    # remove generated output and rebuild</code></pre>
+          <p class="spui-body-sm spui-text-muted spui-mt-4">Pages are generated from small template modules in <code>tools/pages/</code>; shared shell markup lives in <code>tools/lib.mjs</code>. Edit a template and run <code>npm run build</code> to see the change.</p>
+        </section>
+        <section class="docs-section" id="js-api">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Reference</div>
+            <h2>JavaScript API<a class="docs-anchor" href="#js-api" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">All behaviour is wired through data attributes, but a few helpers are exposed on <code>window.SPUI</code>.</p>
+          </div>
+<div class="docs-table-like">
+          <pre class="docs-code"><code>// Toasts
+SPUI.toast('Product saved', { type: 'success', duration: 3200 });
+// types: success · warning · danger · neutral (default primary)
+
+// Modals (or use data-spui-modal-open="#id" on any button)
+SPUI.openModal(document.querySelector('#myModal'));
+SPUI.closeModal(document.querySelector('#myModal'));
+
+// Charts — re-render all [data-spui-chart] elements
+SPUI.charts.refresh();
+
+// Icons at runtime
+SPUI.icon('bell', { size: 20 });</code></pre>
+        </div>
+        </section>
+        <section class="docs-section" id="data-attributes">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Reference</div>
+            <h2>Data attribute reference<a class="docs-anchor" href="#data-attributes" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Add these attributes to your own markup to get the interactive behaviour without writing JavaScript.</p>
+          </div>
+
+        <div class="docs-demo" style="padding:0;overflow:hidden">
+          <table class="spui-table">
+            <thead><tr><th>Attribute</th><th>Where</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>data-spui-dropdown-toggle</code></td><td><code>.spui-dropdown__toggle</code></td><td>Opens / closes the sibling menu; items with <code>data-value</code> update the label.</td></tr>
+              <tr><td><code>data-spui-modal-open="#id"</code></td><td>any button / link</td><td>Opens the modal with that id. Close with <code>data-spui-modal-close</code> or backdrop click.</td></tr>
+              <tr><td><code>data-spui-tabs="#panels"</code> + <code>data-spui-tab data-spui-target="x"</code></td><td>tab list / tabs</td><td>Switches <code>[data-spui-panel="x"]</code> panels.</td></tr>
+              <tr><td><code>data-spui-segment="value"</code></td><td><code>.spui-segmented__item</code></td><td>Toggles the active segment (advanced toggle).</td></tr>
+              <tr><td><code>data-spui-accordion-trigger</code></td><td>accordion header button</td><td>Expands / collapses a panel. Add <code>data-spui-single</code> to the accordion for one-at-a-time.</td></tr>
+              <tr><td><code>data-spui-check-all="#table"</code> / <code>data-spui-check-item</code></td><td>checkboxes</td><td>Select-all with indeterminate state; wrap in <code>data-spui-check-scope="#table"</code>.</td></tr>
+              <tr><td><code>data-spui-table-filter="#table"</code></td><td>search input</td><td>Live filters table rows by text.</td></tr>
+              <tr><td><code>data-spui-toast="Message"</code></td><td>any clickable element</td><td>Shows a success toast when clicked.</td></tr>
+              <tr><td><code>data-spui-tooltip="Text"</code> + <code>data-spui-placement</code></td><td>any element</td><td>Pure-CSS tooltip on hover / focus.</td></tr>
+              <tr><td><code>data-spui-chart='{…}'</code></td><td>any container</td><td>Renders an SVG chart from a JSON config (see <code>spui-charts.js</code>).</td></tr>
+              <tr><td><code>data-spui-theme-toggle</code></td><td>button</td><td>Switches light / dark theme and remembers it in <code>localStorage</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+        <section class="docs-section" id="charts">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Reference</div>
+            <h2>Chart configuration<a class="docs-anchor" href="#charts" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Charts are declarative: put a JSON config in <code>data-spui-chart</code>. The SVG uses a fixed viewBox and scales to its container width.</p>
+          </div>
+<pre class="docs-code"><code>&lt;div class="spui-chart" data-spui-chart='{
+  "type": "line",
+  "width": 760, "height": 280,
+  "labels": ["4am", "5am", "6am", "7am", "8am"],
+  "series": [
+    { "name": "May 21", "color": "#a1a7c4", "values": [25, 8, 5, 5, 8] },
+    { "name": "May 22", "color": "#1e5eff", "values": [10, 5, 15, 10, 23],
+      "marker": { "index": 4, "label": "34 Orders", "sub": "May 22, 8:00 AM" } }
+  ],
+  "area": false
+}'&gt;&lt;/div&gt;
+
+&lt;!-- types: line · area · bar · donut · funnel · map · sparkline --&gt;</code></pre>
+        </section>
+        <section class="docs-section" id="theming">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Reference</div>
+            <h2>Theming<a class="docs-anchor" href="#theming" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Override semantic tokens to re-skin the entire kit. The built-in dark theme is just another set of token overrides triggered by <code>data-spui-theme="dark"</code>.</p>
+          </div>
+<pre class="docs-code"><code>/* your-theme.css — load after simple-portal-ui.css */
+:root {
+  --spui-color-primary: #0f766e;
+  --spui-primary-100: #0f766e;
+  --spui-primary-90: #0d9488;
+  --spui-font-family: "Inter", system-ui, sans-serif;
+  --spui-radius-xl: 14px;
+}</code></pre>
+        </section>
+        <section class="docs-section" id="credits">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Reference</div>
+            <h2>Credits &amp; license<a class="docs-anchor" href="#credits" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Released under the <strong>MIT License</strong> — free for personal and commercial use, modification and redistribution. The visual design follows the Modernize admin UI kit for study purposes; all code, icons and illustrations in this repository are original works created for simple-portal-ui. Brand names and logos shown in social button examples belong to their respective owners.</p>
+          </div>
+<div class="docs-demo"><div class="docs-row"><a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Explore components</span></a><a class="spui-btn spui-btn--md spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Open live dashboard</span></a></div></div>
+        </section>
+    </main>
+  </div>
+
+  <footer class="docs-footer">
+    <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
+    <span>Design reference: Modernize style admin UI · Rewritten as an open learning resource</span>
+  </footer>
+
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  <script src="../tools/docs/docs.js" defer></script>
+  
+</body>
+</html>

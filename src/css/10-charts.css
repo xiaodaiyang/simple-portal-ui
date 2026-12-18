@@ -1,0 +1,106 @@
+/* ==========================================================================
+   simple-portal-ui — Chart shells & chart helpers
+   (rendering itself is done by dist/js/spui-charts.js)
+   ========================================================================== */
+
+.spui-chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.spui-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.spui-chart text { font-family: var(--spui-font-family); }
+
+.spui-chart__tooltip {
+  position: absolute;
+  z-index: 5;
+  min-width: 96px;
+  padding: 8px 12px;
+  border-radius: var(--spui-radius-lg);
+  background: var(--spui-general-90);
+  color: #fff;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  box-shadow: var(--spui-shadow-md);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  transition: opacity var(--spui-duration-fast) var(--spui-ease);
+}
+
+.spui-chart__tooltip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: var(--spui-general-90);
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+
+.spui-chart__tooltip strong { display: block; font-size: 15px; line-height: 20px; font-weight: 600; }
+.spui-chart__tooltip.is-hidden { opacity: 0; }
+.spui-chart__tooltip.is-below { transform: translate(-50%, 8px); }
+.spui-chart__tooltip.is-below::after { bottom: auto; top: -5px; }
+
+.spui-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.spui-chart-head__title { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--spui-text-heading); }
+
+.spui-chart-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border-radius: var(--spui-radius-sm);
+  color: var(--spui-text-body);
+  font-size: 14px;
+  line-height: 20px;
+}
+.spui-chart-dropdown:hover { color: var(--spui-text-heading); }
+.spui-chart-dropdown .spui-icon { width: 20px; height: 20px; }
+
+.spui-chart-metrics { display: flex; gap: 44px; margin: 14px 0 6px; }
+.spui-chart-metric__value { font-size: 24px; line-height: 28px; font-weight: 700; color: var(--spui-text-heading); letter-spacing: -0.01em; }
+.spui-chart-metric__label { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--spui-text-body); }
+
+.spui-chart-legend { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 14px; line-height: 20px; color: var(--spui-text-body); }
+.spui-chart-legend__item { display: inline-flex; align-items: center; gap: 6px; }
+.spui-chart-legend__swatch { width: 12px; height: 12px; border-radius: 2px; background: var(--spui-primary-100); flex: none; }
+
+/* ---- Horizontal bar rows (used for lists, country stats, storage, etc.) ---- */
+.spui-bar-list { display: flex; flex-direction: column; gap: 18px; }
+.spui-bar-row { display: flex; flex-direction: column; gap: 8px; }
+.spui-bar-row__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px; }
+.spui-bar-row__name { display: inline-flex; align-items: center; gap: 10px; color: var(--spui-text-strong); font-weight: 500; }
+.spui-bar-row__value { color: var(--spui-text-heading); font-weight: 600; font-variant-numeric: tabular-nums; }
+.spui-bar-row__value small { margin-left: 6px; font-weight: 400; color: var(--spui-text-muted); }
+
+/* ---- Key/value list ----------------------------------------------------------- */
+.spui-list { display: flex; flex-direction: column; }
+.spui-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--spui-border);
+}
+.spui-list__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.spui-list__item:first-child { padding-top: 0; }
+.spui-list__title { font-size: 15px; line-height: 22px; font-weight: 500; color: var(--spui-text-heading); }
+.spui-list__meta { font-size: 13px; line-height: 18px; color: var(--spui-text-muted); }
+.spui-list__end { margin-left: auto; text-align: right; font-size: 14px; color: var(--spui-text-body); white-space: nowrap; }
+
+/* ---- Funnel / map shells ------------------------------------------------------- */
+.spui-funnel { width: 100%; }
+.spui-map { width: 100%; }
+.spui-map svg { width: 100%; height: auto; }

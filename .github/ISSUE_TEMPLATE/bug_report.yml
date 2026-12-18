@@ -1,0 +1,36 @@
+name: Bug report
+description: Report something that is broken or does not match the design.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug, including the page URL or component name.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & version
+      placeholder: "Chrome 131 / Windows 11"
+  - type: input
+    id: viewport
+    attributes:
+      label: Viewport width
+      placeholder: "1440px"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open pages/dashboard.html
+        2. Click ...
+        3. See error

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Variations · Simple Portal UI</title>
+  <meta name="description" content="Shell variations of simple-portal-ui: classic, compact, dark and white navigation.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  <link rel="stylesheet" href="../dist/css/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-topbar__brand" href="index.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal UI</span>
+    </a>
+    <nav class="docs-topbar__links" aria-label="Documentation">
+      <a href="components.html">Components</a>
+      <a href="colors.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="icons.html">Icons</a>
+      <a href="variations.html" class="is-active">Variations</a>
+    </nav>
+    <span class="docs-topbar__spacer"></span>
+    <span class="docs-topbar__badge">v1.0.0 · MIT</span>
+    <button class="spui-topbar__icon-btn" type="button" data-spui-theme-toggle aria-label="Toggle dark theme" title="Toggle dark theme"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="spui-btn spui-btn--md spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Live Preview</span></a>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Overview</div>
+      <a href="index.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Introduction</span></a>
+      <a href="getting-started.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg><span>Getting Started</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Foundations</div>
+      <a href="colors.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>Colors</span></a>
+      <a href="typography.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Typography</span></a>
+      <a href="icons.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg><span>Icons & Illustrations</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Library</div>
+      <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="variations.html" class="is-active"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
+      <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
+    </div>
+    </aside>
+    <main class="docs-main">
+
+        <div class="docs-hero">
+          <span class="docs-hero__eyebrow"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg> Showcase</span>
+          <h1>Design Variations</h1>
+          <p>Four shell variations from the “06. Design Variations” sheet. Each variation changes only the sidebar treatment — the top bar, page background and content components stay identical, which is exactly what makes them swappable.</p>
+        </div>
+        <section class="docs-section" id="variations">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Showcase</div>
+            <h2>Navigation variations<a class="docs-anchor" href="#variations" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Swap a single modifier class on the sidebar (<code>.spui-sidebar--dark</code> or <code>.spui-sidebar--white</code>) to move between variations.</p>
+          </div>
+<div class="docs-variation">
+          <div class="docs-row docs-row--between" style="align-items:flex-end;margin-bottom:12px">
+            <div><div class="docs-label" style="margin-bottom:4px">01 · Design variation</div><h3 style="margin:0;font-size:18px">01 Variation · Classic</h3></div>
+            <a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open live page</span></a>
+          </div>
+          <div class="docs-variation__stage"><div class="docs-variation__frame">
+        <header class="spui-topbar">
+          <span class="spui-topbar__brand"><span class="spui-brand-mark"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span><span>Simple Portal</span></span>
+          <label class="spui-topbar__search" style="max-width:260px"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search..."></label>
+          <div class="spui-topbar__actions" style="padding-right:18px"><button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg></button><span class="spui-avatar spui-avatar--32 spui-avatar--purple" style="--spui-avatar-size:32px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span></div>
+        </header>
+        <div class="spui-shell">
+          <aside class="spui-sidebar">
+            <nav class="spui-sidebar__nav">
+              <a class="spui-nav-item is-active" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a>
+            </nav>
+            <div class="spui-sidebar__banner" style="margin-top:14px;padding:16px">
+              <div class="spui-sidebar__banner-title" style="font-size:14px;margin-bottom:2px">Grow Business</div>
+              <div class="spui-sidebar__banner-text" style="font-size:11px;margin-bottom:10px;max-width:110px">Explore our marketing solutions</div>
+              <span class="spui-btn spui-btn--white spui-btn--sm" style="height:30px;font-size:12px;padding:0 10px">Read More</span>
+            </div>
+          </aside>
+          <main class="spui-main">
+            <h1 class="spui-page-title" style="font-size:22px;margin-bottom:16px">Dashboard</h1>
+            <div class="spui-card spui-stat-strip" style="padding:0;grid-template-columns:repeat(4,1fr)">
+              <div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">$10.540</div><div class="spui-stat__label" style="font-size:11px">Total Revenue</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">1,056</div><div class="spui-stat__label" style="font-size:11px">Orders</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">48</div><div class="spui-stat__label" style="font-size:11px">Active Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">5.420</div><div class="spui-stat__label" style="font-size:11px">Total Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div>
+            </div>
+            <div class="spui-row" style="margin-top:14px;gap:14px">
+              <div class="spui-card spui-col-8" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Orders Over Time</div>
+                <div class="spui-chart" data-spui-chart='{"type":"line","width":520,"height":170,"labels":["4am","5am","6am","7am","8am","9am","10am","11am","12pm","1pm","2pm","3pm"],"series":[{"name":"May 21","color":"#a1a7c4","values":[25,8,5,5,8,24,25,28,30,10,18,33]},{"name":"May 22","color":"#1e5eff","values":[10,5,15,10,23,34,30,37,50,43,25,32]}],"yMin":0,"yMax":50,"yTicks":3,"padding":{"top":10,"right":8,"bottom":22,"left":28}}'></div>
+              </div>
+              <div class="spui-card spui-col-4" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Last 7 Days Sales</div>
+                <div class="spui-stat__value" style="font-size:20px">1,259</div>
+                <div class="spui-stat__label" style="font-size:11px">Items Sold</div>
+                <div class="spui-chart" style="margin-top:8px" data-spui-chart='{"type":"bar","width":150,"height":90,"values":[39,55,47,56,75,94,88],"color":"#25e191","barWidth":8,"yMax":100,"labels":["12","13","14","15","16","17","18"],"padding":{"top":8,"right":4,"bottom":20,"left":4}}'></div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div></div>
+          <p class="spui-body-sm spui-text-muted spui-mt-4" style="max-width:720px">Light navigation surface with the primary-blue active item and the “Grow Business” promo banner pinned to the bottom. This is the default used across the kit.</p>
+        </div>
+<div class="docs-variation">
+          <div class="docs-row docs-row--between" style="align-items:flex-end;margin-bottom:12px">
+            <div><div class="docs-label" style="margin-bottom:4px">02 · Design variation</div><h3 style="margin:0;font-size:18px">02 Variation · Compact</h3></div>
+            <a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../pages/dashboard-2.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open live page</span></a>
+          </div>
+          <div class="docs-variation__stage"><div class="docs-variation__frame">
+        <header class="spui-topbar">
+          <span class="spui-topbar__brand"><span class="spui-brand-mark"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span><span>Simple Portal</span></span>
+          <label class="spui-topbar__search" style="max-width:260px"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search..."></label>
+          <div class="spui-topbar__actions" style="padding-right:18px"><button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg></button><span class="spui-avatar spui-avatar--32 spui-avatar--purple" style="--spui-avatar-size:32px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span></div>
+        </header>
+        <div class="spui-shell">
+          <aside class="spui-sidebar">
+            <nav class="spui-sidebar__nav">
+              <a class="spui-nav-item is-active" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a>
+            </nav>
+            <div class="spui-sidebar__banner" style="margin-top:14px;padding:16px">
+              <div class="spui-sidebar__banner-title" style="font-size:14px;margin-bottom:2px">Grow Business</div>
+              <div class="spui-sidebar__banner-text" style="font-size:11px;margin-bottom:10px;max-width:110px">Explore our marketing solutions</div>
+              <span class="spui-btn spui-btn--white spui-btn--sm" style="height:30px;font-size:12px;padding:0 10px">Read More</span>
+            </div>
+          </aside>
+          <main class="spui-main">
+            <h1 class="spui-page-title" style="font-size:22px;margin-bottom:16px">Dashboard</h1>
+            <div class="spui-card spui-stat-strip" style="padding:0;grid-template-columns:repeat(4,1fr)">
+              <div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">$10.540</div><div class="spui-stat__label" style="font-size:11px">Total Revenue</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">1,056</div><div class="spui-stat__label" style="font-size:11px">Orders</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">48</div><div class="spui-stat__label" style="font-size:11px">Active Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">5.420</div><div class="spui-stat__label" style="font-size:11px">Total Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div>
+            </div>
+            <div class="spui-row" style="margin-top:14px;gap:14px">
+              <div class="spui-card spui-col-8" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Orders Over Time</div>
+                <div class="spui-chart" data-spui-chart='{"type":"line","width":520,"height":170,"labels":["4am","5am","6am","7am","8am","9am","10am","11am","12pm","1pm","2pm","3pm"],"series":[{"name":"May 21","color":"#a1a7c4","values":[25,8,5,5,8,24,25,28,30,10,18,33]},{"name":"May 22","color":"#1e5eff","values":[10,5,15,10,23,34,30,37,50,43,25,32]}],"yMin":0,"yMax":50,"yTicks":3,"padding":{"top":10,"right":8,"bottom":22,"left":28}}'></div>
+              </div>
+              <div class="spui-card spui-col-4" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Last 7 Days Sales</div>
+                <div class="spui-stat__value" style="font-size:20px">1,259</div>
+                <div class="spui-stat__label" style="font-size:11px">Items Sold</div>
+                <div class="spui-chart" style="margin-top:8px" data-spui-chart='{"type":"bar","width":150,"height":90,"values":[39,55,47,56,75,94,88],"color":"#25e191","barWidth":8,"yMax":100,"labels":["12","13","14","15","16","17","18"],"padding":{"top":8,"right":4,"bottom":20,"left":4}}'></div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div></div>
+          <p class="spui-body-sm spui-text-muted spui-mt-4" style="max-width:720px">Same shell as variation 01 with a more compact sidebar rhythm. Applied to dashboard, orders and empty-state frames in the source file.</p>
+        </div>
+<div class="docs-variation">
+          <div class="docs-row docs-row--between" style="align-items:flex-end;margin-bottom:12px">
+            <div><div class="docs-label" style="margin-bottom:4px">03 · Design variation</div><h3 style="margin:0;font-size:18px">03 Variation · Dark navigation</h3></div>
+            <a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../pages/dashboard-dark.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open live page</span></a>
+          </div>
+          <div class="docs-variation__stage"><div class="docs-variation__frame">
+        <header class="spui-topbar">
+          <span class="spui-topbar__brand"><span class="spui-brand-mark"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span><span>Simple Portal</span></span>
+          <label class="spui-topbar__search" style="max-width:260px"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search..."></label>
+          <div class="spui-topbar__actions" style="padding-right:18px"><button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg></button><span class="spui-avatar spui-avatar--32 spui-avatar--purple" style="--spui-avatar-size:32px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span></div>
+        </header>
+        <div class="spui-shell">
+          <aside class="spui-sidebar spui-sidebar--dark">
+            <nav class="spui-sidebar__nav">
+              <a class="spui-nav-item is-active" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a>
+            </nav>
+            <div class="spui-sidebar__banner" style="margin-top:14px;padding:16px">
+              <div class="spui-sidebar__banner-title" style="font-size:14px;margin-bottom:2px">Grow Business</div>
+              <div class="spui-sidebar__banner-text" style="font-size:11px;margin-bottom:10px;max-width:110px">Explore our marketing solutions</div>
+              <span class="spui-btn spui-btn--white spui-btn--sm" style="height:30px;font-size:12px;padding:0 10px">Read More</span>
+            </div>
+          </aside>
+          <main class="spui-main">
+            <h1 class="spui-page-title" style="font-size:22px;margin-bottom:16px">Dashboard</h1>
+            <div class="spui-card spui-stat-strip" style="padding:0;grid-template-columns:repeat(4,1fr)">
+              <div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">$10.540</div><div class="spui-stat__label" style="font-size:11px">Total Revenue</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">1,056</div><div class="spui-stat__label" style="font-size:11px">Orders</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">48</div><div class="spui-stat__label" style="font-size:11px">Active Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">5.420</div><div class="spui-stat__label" style="font-size:11px">Total Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div>
+            </div>
+            <div class="spui-row" style="margin-top:14px;gap:14px">
+              <div class="spui-card spui-col-8" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Orders Over Time</div>
+                <div class="spui-chart" data-spui-chart='{"type":"line","width":520,"height":170,"labels":["4am","5am","6am","7am","8am","9am","10am","11am","12pm","1pm","2pm","3pm"],"series":[{"name":"May 21","color":"#a1a7c4","values":[25,8,5,5,8,24,25,28,30,10,18,33]},{"name":"May 22","color":"#1e5eff","values":[10,5,15,10,23,34,30,37,50,43,25,32]}],"yMin":0,"yMax":50,"yTicks":3,"padding":{"top":10,"right":8,"bottom":22,"left":28}}'></div>
+              </div>
+              <div class="spui-card spui-col-4" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Last 7 Days Sales</div>
+                <div class="spui-stat__value" style="font-size:20px">1,259</div>
+                <div class="spui-stat__label" style="font-size:11px">Items Sold</div>
+                <div class="spui-chart" style="margin-top:8px" data-spui-chart='{"type":"bar","width":150,"height":90,"values":[39,55,47,56,75,94,88],"color":"#25e191","barWidth":8,"yMax":100,"labels":["12","13","14","15","16","17","18"],"padding":{"top":8,"right":4,"bottom":20,"left":4}}'></div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div></div>
+          <p class="spui-body-sm spui-text-muted spui-mt-4" style="max-width:720px">Near-black (#131523) sidebar with muted icons and the promo banner kept in color for contrast. Top bar stays light for readability.</p>
+        </div>
+<div class="docs-variation">
+          <div class="docs-row docs-row--between" style="align-items:flex-end;margin-bottom:12px">
+            <div><div class="docs-label" style="margin-bottom:4px">04 · Design variation</div><h3 style="margin:0;font-size:18px">04 Variation · White navigation</h3></div>
+            <a class="spui-btn spui-btn--secondary spui-btn--sm spui-btn--icon" href="../pages/dashboard-white.html"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Open live page</span></a>
+          </div>
+          <div class="docs-variation__stage"><div class="docs-variation__frame">
+        <header class="spui-topbar">
+          <span class="spui-topbar__brand"><span class="spui-brand-mark"><svg class="spui-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span><span>Simple Portal</span></span>
+          <label class="spui-topbar__search" style="max-width:260px"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Search..."></label>
+          <div class="spui-topbar__actions" style="padding-right:18px"><button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg></button><span class="spui-avatar spui-avatar--32 spui-avatar--purple" style="--spui-avatar-size:32px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span></div>
+        </header>
+        <div class="spui-shell">
+          <aside class="spui-sidebar spui-sidebar--white">
+            <nav class="spui-sidebar__nav">
+              <a class="spui-nav-item is-active" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="#"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a>
+            </nav>
+            <div class="spui-sidebar__banner" style="margin-top:14px;padding:16px">
+              <div class="spui-sidebar__banner-title" style="font-size:14px;margin-bottom:2px">Grow Business</div>
+              <div class="spui-sidebar__banner-text" style="font-size:11px;margin-bottom:10px;max-width:110px">Explore our marketing solutions</div>
+              <span class="spui-btn spui-btn--white spui-btn--sm" style="height:30px;font-size:12px;padding:0 10px">Read More</span>
+            </div>
+          </aside>
+          <main class="spui-main">
+            <h1 class="spui-page-title" style="font-size:22px;margin-bottom:16px">Dashboard</h1>
+            <div class="spui-card spui-stat-strip" style="padding:0;grid-template-columns:repeat(4,1fr)">
+              <div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">$10.540</div><div class="spui-stat__label" style="font-size:11px">Total Revenue</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">1,056</div><div class="spui-stat__label" style="font-size:11px">Orders</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">48</div><div class="spui-stat__label" style="font-size:11px">Active Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div><div class="spui-stat" style="padding:14px;display:block"><div class="spui-stat__value" style="font-size:16px">5.420</div><div class="spui-stat__label" style="font-size:11px">Total Sessions</div><div class="spui-stat__delta spui-stat__delta--up" style="font-size:11px;margin-top:4px">22.45%<svg class="spui-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div></div>
+            </div>
+            <div class="spui-row" style="margin-top:14px;gap:14px">
+              <div class="spui-card spui-col-8" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Orders Over Time</div>
+                <div class="spui-chart" data-spui-chart='{"type":"line","width":520,"height":170,"labels":["4am","5am","6am","7am","8am","9am","10am","11am","12pm","1pm","2pm","3pm"],"series":[{"name":"May 21","color":"#a1a7c4","values":[25,8,5,5,8,24,25,28,30,10,18,33]},{"name":"May 22","color":"#1e5eff","values":[10,5,15,10,23,34,30,37,50,43,25,32]}],"yMin":0,"yMax":50,"yTicks":3,"padding":{"top":10,"right":8,"bottom":22,"left":28}}'></div>
+              </div>
+              <div class="spui-card spui-col-4" style="padding:16px">
+                <div class="spui-chart-card__title" style="font-size:14px;margin-bottom:10px">Last 7 Days Sales</div>
+                <div class="spui-stat__value" style="font-size:20px">1,259</div>
+                <div class="spui-stat__label" style="font-size:11px">Items Sold</div>
+                <div class="spui-chart" style="margin-top:8px" data-spui-chart='{"type":"bar","width":150,"height":90,"values":[39,55,47,56,75,94,88],"color":"#25e191","barWidth":8,"yMax":100,"labels":["12","13","14","15","16","17","18"],"padding":{"top":8,"right":4,"bottom":20,"left":4}}'></div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div></div>
+          <p class="spui-body-sm spui-text-muted spui-mt-4" style="max-width:720px">Pure white sidebar separated by a hairline border — the calmest option. The page background and content cards remain unchanged.</p>
+        </div>
+        </section>
+        <section class="docs-section" id="apply">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Showcase</div>
+            <h2>How to switch<a class="docs-anchor" href="#apply" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">In the static templates the sidebar variant is a single option passed to <code>appPage({ sidebarVariant: "dark" })</code>. In your own markup, add the modifier class to the aside element.</p>
+          </div>
+<pre class="docs-code"><code>&lt;aside class="spui-sidebar spui-sidebar--dark" aria-label="Sidebar"&gt;
+  &lt;!-- same nav markup as the default --&gt;
+&lt;/aside&gt;</code></pre>
+        </section>
+    </main>
+  </div>
+
+  <footer class="docs-footer">
+    <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
+    <span>Design reference: Modernize style admin UI · Rewritten as an open learning resource</span>
+  </footer>
+
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  <script src="../tools/docs/docs.js" defer></script>
+  
+</body>
+</html>

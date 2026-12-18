@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories · Simple Portal UI</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Simple Portal UI — a clean, dependency-free admin portal UI kit for learning and reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  
+</head>
+<body class="spui-app">
+  <header class="spui-topbar">
+    <button class="spui-topbar__icon-btn spui-topbar__toggle" type="button" data-spui-sidebar-toggle aria-label="Toggle navigation"><svg class="spui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="spui-topbar__brand" href="dashboard.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal</span>
+    </a>
+    <label class="spui-topbar__search">
+      <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="spui-sr-only">Search</span>
+      <input type="search" placeholder="Search...">
+    </label>
+    <div class="spui-topbar__actions">
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button>
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">
+        <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+        <span class="spui-counter spui-count-dot" style="min-width:18px;height:18px;font-size:10px;padding:0 4px">5</span>
+      </button>
+      <button class="spui-topbar__user" type="button" aria-label="Account menu">
+        <span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span>
+        <span class="spui-topbar__user-name">X'eriya Ponald</span>
+        <svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="spui-shell">
+    <aside class="spui-sidebar" aria-label="Sidebar">
+      <nav class="spui-sidebar__nav" aria-label="Main navigation"><a class="spui-nav-item" href="dashboard.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="orders.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span><span class="spui-nav-item__badge">16</span></a><a class="spui-nav-item" href="products.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item is-active" href="categories.html" aria-current="page"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="customers.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="reports.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a><a class="spui-nav-item" href="coupons.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg><span>Coupons</span></a><a class="spui-nav-item" href="inbox.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg><span>Inbox</span></a><div class="spui-sidebar__label">Other Information</div><a class="spui-nav-item" href="knowledge-base.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.1-2.5 3.6M12 17h.01"/></svg><span>Knowledge Base</span></a><a class="spui-nav-item" href="../docs/index.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Product Updates</span></a><div class="spui-sidebar__label">Settings</div><a class="spui-nav-item" href="settings.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Personal Settings</span></a><a class="spui-nav-item" href="settings-notifications.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Global Settings</span></a></nav><div class="spui-sidebar__banner">
+      <div class="spui-sidebar__banner-title">Grow Business</div>
+      <div class="spui-sidebar__banner-text">Explore our marketing solutions</div>
+      <a class="spui-btn spui-btn--white spui-btn--sm" href="pricing.html">Read More</a>
+    </div>
+    </aside>
+    <main class="spui-main">
+      <header class="spui-page-header">
+        <div>
+          
+          <h1 class="spui-page-title">Categories</h1>
+        </div>
+        <div class="spui-page-actions"><a class="spui-btn spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Create Category</span></a></div>
+      </header>
+      <div class="spui-category-grid">
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#e8efff 0%,#ffffff 100%);color:#1e5eff">
+    <span class="spui-category-cover__blob" style="background:#1e5eff"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3 3 6l3 6 3-2v11h12V10l3 2 3-6-5-3a5 5 0 0 1-8 0 5 5 0 0 1-8 0Z"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Women Clothes</h3>
+            <p class="spui-category-card__meta">146 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#e9f9f1 0%,#ffffff 100%);color:#06a561">
+    <span class="spui-category-cover__blob" style="background:#06a561"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3 3 6l3 6 3-2v11h12V10l3 2 3-6-5-3a5 5 0 0 1-8 0 5 5 0 0 1-8 0Z"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Men Clothes</h3>
+            <p class="spui-category-card__meta">112 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#fff6df 0%,#ffffff 100%);color:#f99600">
+    <span class="spui-category-cover__blob" style="background:#f99600"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6"/><path d="m9 2 1 4M15 2l-1 4M9 22l1-4M15 22l-1-4M12 9v3l2 1.5"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Accessories</h3>
+            <p class="spui-category-card__meta">64 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#fdecef 0%,#ffffff 100%);color:#f0142f">
+    <span class="spui-category-cover__blob" style="background:#f0142f"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16V7l5 1 3 4 5 1c3 .5 5 2 5 4v1H3Z"/><path d="M3 17h18M11 12l2-2M14 13l2-2"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Shoes</h3>
+            <p class="spui-category-card__meta">58 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#f0ebff 0%,#ffffff 100%);color:#7b4dff">
+    <span class="spui-category-cover__blob" style="background:#7b4dff"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2 4 6v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4Z"/><path d="M4 6h16M16 10a4 4 0 0 1-8 0"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Bags</h3>
+            <p class="spui-category-card__meta">37 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#e3f7ff 0%,#ffffff 100%);color:#0aa5d8">
+    <span class="spui-category-cover__blob" style="background:#0aa5d8"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Kids & Baby</h3>
+            <p class="spui-category-card__meta">41 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#eef1f8 0%,#ffffff 100%);color:#5a607f">
+    <span class="spui-category-cover__blob" style="background:#5a607f"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h8l-1 8 11-13h-8Z"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Sportswear</h3>
+            <p class="spui-category-card__meta">28 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#ffeef5 0%,#ffffff 100%);color:#e23d8b">
+    <span class="spui-category-cover__blob" style="background:#e23d8b"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H7a5 5 0 0 1-.9-9.9A7 7 0 0 1 19.6 11 4 4 0 0 1 17.5 19Z"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Winter Wear</h3>
+            <p class="spui-category-card__meta">22 Products</p>
+          </div>
+        </article>
+        <article class="spui-category-card">
+          <div class="spui-category-card__media">
+            <div class="spui-category-cover" style="background:linear-gradient(135deg,#eaf6ff 0%,#ffffff 100%);color:#336dff">
+    <span class="spui-category-cover__blob" style="background:#336dff"></span>
+    <span class="spui-category-cover__glyph"><svg class="spui-icon" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg></span>
+  </div>
+            <div class="spui-category-card__overlay">
+              <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="create-category.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Edit</span></a>
+            </div>
+          </div>
+          <div class="spui-category-card__body">
+            <h3 class="spui-category-card__title">Home & Living</h3>
+            <p class="spui-category-card__meta">19 Products</p>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  
+  
+</body>
+</html>

@@ -1,0 +1,196 @@
+/* ==========================================================================
+   simple-portal-ui — Design tokens
+   Palette, typography scale, spacing, radii, shadows and motion.
+   Every value below is the single source of truth used by all components.
+   ========================================================================== */
+
+:root {
+  /* ---- General (neutral) ------------------------------------------------ */
+  --spui-general-100: #131523;
+  --spui-general-90: #333752;
+  --spui-general-80: #5a607f;
+  --spui-general-70: #7e84a3;
+  --spui-general-60: #a1a7c4;
+  --spui-general-50: #d7dbec;
+  --spui-general-40: #e6e9f4;
+  --spui-general-30: #f5f6fa;
+
+  /* ---- Primary ---------------------------------------------------------- */
+  --spui-primary-100: #1e5eff;
+  --spui-primary-90: #336dff;
+  --spui-primary-80: #4f81ff;
+  --spui-primary-70: #608dff;
+  --spui-primary-60: #89abff;
+  --spui-primary-50: #b6cbff;
+  --spui-primary-40: #d9e4ff;
+  --spui-primary-30: #ecf2ff;
+
+  /* ---- Secondary (alias of primary in the source design) ---------------- */
+  --spui-secondary-100: #1e5eff;
+  --spui-secondary-90: #336dff;
+  --spui-secondary-80: #4f81ff;
+  --spui-secondary-70: #608dff;
+  --spui-secondary-60: #89abff;
+  --spui-secondary-50: #b6cbff;
+  --spui-secondary-40: #d9e4ff;
+  --spui-secondary-30: #ecf2ff;
+
+  /* ---- Red (danger) ----------------------------------------------------- */
+  --spui-red-100: #f0142f;
+  --spui-red-90: #f12b43;
+  --spui-red-80: #f34359;
+  --spui-red-70: #f45a6d;
+  --spui-red-60: #f8919d;
+  --spui-red-50: #fab3bc;
+  --spui-red-40: #fcd5d9;
+  --spui-red-30: #fde7ea;
+
+  /* ---- Green (success) -------------------------------------------------- */
+  --spui-green-100: #06a561;
+  --spui-green-90: #1fd286;
+  --spui-green-80: #25e191;
+  --spui-green-70: #48e9a5;
+  --spui-green-60: #74efb9;
+  --spui-green-50: #95f6cc;
+  --spui-green-40: #c4f8e2;
+  --spui-green-30: #daf9ec;
+
+  /* ---- Yellow (warning) ------------------------------------------------- */
+  --spui-yellow-100: #f99600;
+  --spui-yellow-90: #ffc700;
+  --spui-yellow-80: #ffd613;
+  --spui-yellow-70: #ffe45f;
+  --spui-yellow-60: #ffe582;
+  --spui-yellow-50: #ffeca3;
+  --spui-yellow-40: #fff4c9;
+  --spui-yellow-30: #fff9e1;
+
+  /* ---- Semantic colors -------------------------------------------------- */
+  --spui-color-primary: var(--spui-primary-100);
+  --spui-color-primary-hover: var(--spui-primary-90);
+  --spui-color-primary-active: var(--spui-primary-80);
+  --spui-color-success: var(--spui-green-100);
+  --spui-color-warning: var(--spui-yellow-100);
+  --spui-color-danger: var(--spui-red-100);
+  --spui-color-info: var(--spui-primary-100);
+
+  /* ---- Text ------------------------------------------------------------- */
+  --spui-text-heading: var(--spui-general-100);
+  --spui-text-strong: var(--spui-general-90);
+  --spui-text-body: var(--spui-general-80);
+  --spui-text-muted: var(--spui-general-70);
+  --spui-text-placeholder: var(--spui-general-60);
+  --spui-text-on-primary: #ffffff;
+
+  /* ---- Surfaces & borders ----------------------------------------------- */
+  --spui-bg-body: var(--spui-general-30);
+  --spui-bg-surface: #ffffff;
+  --spui-bg-subtle: var(--spui-general-30);
+  --spui-bg-muted: var(--spui-general-40);
+  --spui-border: var(--spui-general-40);
+  --spui-border-strong: var(--spui-general-50);
+  --spui-border-focus: var(--spui-primary-100);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --spui-font-family: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --spui-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+  --spui-font-size-h1: 80px;
+  --spui-line-height-h1: 112px;
+  --spui-font-size-h2: 64px;
+  --spui-line-height-h2: 90px;
+  --spui-font-size-h3: 48px;
+  --spui-line-height-h3: 66px;
+  --spui-font-size-h4: 32px;
+  --spui-line-height-h4: 44px;
+  --spui-font-size-h5: 24px;
+  --spui-line-height-h5: 34px;
+  --spui-font-size-h6: 20px;
+  --spui-line-height-h6: 28px;
+
+  --spui-font-size-subtitle-1: 20px;
+  --spui-line-height-subtitle-1: 28px;
+  --spui-font-size-subtitle-2: 24px;
+  --spui-line-height-subtitle-2: 34px;
+
+  --spui-font-size-body-lg: 18px;
+  --spui-line-height-body-lg: 28px;
+  --spui-font-size-body: 16px;
+  --spui-line-height-body: 24px;
+  --spui-font-size-body-sm: 14px;
+  --spui-line-height-body-sm: 20px;
+  --spui-font-size-caption: 12px;
+  --spui-line-height-caption: 16px;
+
+  --spui-font-weight-regular: 400;
+  --spui-font-weight-medium: 500;
+  --spui-font-weight-semibold: 600;
+  --spui-font-weight-bold: 700;
+
+  /* ---- Spacing (4px base) ------------------------------------------------ */
+  --spui-space-1: 4px;
+  --spui-space-2: 8px;
+  --spui-space-3: 12px;
+  --spui-space-4: 16px;
+  --spui-space-5: 20px;
+  --spui-space-6: 24px;
+  --spui-space-7: 28px;
+  --spui-space-8: 32px;
+  --spui-space-10: 40px;
+  --spui-space-12: 48px;
+  --spui-space-16: 64px;
+  --spui-space-20: 80px;
+  --spui-space-24: 96px;
+
+  /* ---- Radii ------------------------------------------------------------- */
+  --spui-radius-xs: 2px;
+  --spui-radius-sm: 4px;
+  --spui-radius-md: 6px;
+  --spui-radius-lg: 8px;
+  --spui-radius-xl: 10px;
+  --spui-radius-2xl: 16px;
+  --spui-radius-pill: 999px;
+
+  /* ---- Shadows ----------------------------------------------------------- */
+  --spui-shadow-xs: 0 1px 2px rgba(19, 21, 35, 0.06);
+  --spui-shadow-sm: 0 2px 8px rgba(19, 21, 35, 0.06);
+  --spui-shadow-md: 0 4px 16px rgba(19, 21, 35, 0.08);
+  --spui-shadow-lg: 0 12px 32px rgba(19, 21, 35, 0.12);
+  --spui-shadow-card: 0 1px 2px rgba(19, 21, 35, 0.03), 0 6px 20px rgba(19, 21, 35, 0.05);
+  --spui-shadow-focus: 0 0 0 3px var(--spui-primary-40);
+
+  /* ---- Layout ------------------------------------------------------------ */
+  --spui-topbar-height: 68px;
+  --spui-sidebar-width: 250px;
+  --spui-content-padding: 30px 40px 40px;
+
+  /* ---- Motion ------------------------------------------------------------ */
+  --spui-ease: cubic-bezier(0.2, 0, 0, 1);
+  --spui-duration-fast: 120ms;
+  --spui-duration: 200ms;
+
+  /* ---- Z-index ----------------------------------------------------------- */
+  --spui-z-sidebar: 100;
+  --spui-z-topbar: 200;
+  --spui-z-dropdown: 300;
+  --spui-z-modal: 400;
+  --spui-z-toast: 500;
+  --spui-z-tooltip: 600;
+}
+
+/* Dark theme (applied by setting data-spui-theme="dark" on <html>) */
+[data-spui-theme="dark"] {
+  --spui-bg-body: #0d1020;
+  --spui-bg-surface: #161a2e;
+  --spui-bg-subtle: #1c2140;
+  --spui-bg-muted: #232948;
+  --spui-border: #262c4a;
+  --spui-border-strong: #333a5e;
+  --spui-text-heading: #f2f4fb;
+  --spui-text-strong: #e2e6f3;
+  --spui-text-body: #b3bad4;
+  --spui-text-muted: #8c93b3;
+  --spui-text-placeholder: #6f7699;
+  --spui-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,240 @@
+/* ==========================================================================
+   simple-portal-ui — Base styles, typography & utilities
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--spui-bg-body);
+  color: var(--spui-text-body);
+  font-family: var(--spui-font-family);
+  font-size: var(--spui-font-size-body);
+  line-height: var(--spui-line-height-body);
+  font-weight: var(--spui-font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd {
+  margin: 0;
+}
+
+ul[class],
+ol[class] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--spui-color-primary);
+  text-decoration: none;
+  transition: color var(--spui-duration-fast) var(--spui-ease);
+}
+
+a:hover {
+  color: var(--spui-color-primary-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--spui-border);
+  margin: 0;
+}
+
+::selection {
+  background: var(--spui-primary-40);
+  color: var(--spui-general-100);
+}
+
+:focus-visible {
+  outline: 2px solid var(--spui-primary-100);
+  outline-offset: 2px;
+}
+
+/* ---- Typography scale (matches the Figma typography sheet) --------------- */
+.spui-h1, .spui-h2, .spui-h3, .spui-h4, .spui-h5, .spui-h6 {
+  color: var(--spui-text-heading);
+  font-weight: var(--spui-font-weight-bold);
+  letter-spacing: -0.01em;
+}
+
+.spui-h1 { font-size: var(--spui-font-size-h1); line-height: var(--spui-line-height-h1); }
+.spui-h2 { font-size: var(--spui-font-size-h2); line-height: var(--spui-line-height-h2); }
+.spui-h3 { font-size: var(--spui-font-size-h3); line-height: var(--spui-line-height-h3); }
+.spui-h4 { font-size: var(--spui-font-size-h4); line-height: var(--spui-line-height-h4); }
+.spui-h5 { font-size: var(--spui-font-size-h5); line-height: var(--spui-line-height-h5); }
+.spui-h6 { font-size: var(--spui-font-size-h6); line-height: var(--spui-line-height-h6); }
+
+.spui-subtitle-1 {
+  font-size: var(--spui-font-size-subtitle-1);
+  line-height: var(--spui-line-height-subtitle-1);
+  font-weight: var(--spui-font-weight-semibold);
+  color: var(--spui-text-heading);
+}
+
+.spui-subtitle-2 {
+  font-size: var(--spui-font-size-subtitle-2);
+  line-height: var(--spui-line-height-subtitle-2);
+  font-weight: var(--spui-font-weight-semibold);
+  color: var(--spui-text-heading);
+}
+
+.spui-body-lg { font-size: var(--spui-font-size-body-lg); line-height: var(--spui-line-height-body-lg); }
+.spui-body    { font-size: var(--spui-font-size-body); line-height: var(--spui-line-height-body); }
+.spui-body-sm { font-size: var(--spui-font-size-body-sm); line-height: var(--spui-line-height-body-sm); }
+.spui-caption { font-size: var(--spui-font-size-caption); line-height: var(--spui-line-height-caption); }
+
+.spui-caption,
+.spui-text-muted { color: var(--spui-text-muted); }
+.spui-text-heading { color: var(--spui-text-heading); }
+.spui-text-strong { color: var(--spui-text-strong); }
+.spui-text-body { color: var(--spui-text-body); }
+.spui-text-primary { color: var(--spui-color-primary); }
+.spui-text-success { color: var(--spui-color-success); }
+.spui-text-danger { color: var(--spui-color-danger); }
+.spui-text-warning { color: var(--spui-color-warning); }
+
+.spui-fw-400 { font-weight: 400; }
+.spui-fw-500 { font-weight: 500; }
+.spui-fw-600 { font-weight: 600; }
+.spui-fw-700 { font-weight: 700; }
+.spui-fw-800 { font-weight: 800; }
+
+.spui-italic { font-style: italic; }
+.spui-underline { text-decoration: underline; }
+.spui-nowrap { white-space: nowrap; }
+.spui-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- Icons ---------------------------------------------------------------- */
+.spui-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spui-icon--sm { width: 1rem; height: 1rem; }
+.spui-icon--md { width: 1.25rem; height: 1.25rem; }
+.spui-icon--lg { width: 1.75rem; height: 1.75rem; }
+.spui-icon--solid { fill: currentColor; stroke: none; }
+
+/* ---- Small utilities ------------------------------------------------------ */
+.spui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spui-d-flex { display: flex; }
+.spui-d-grid { display: grid; }
+.spui-d-none { display: none !important; }
+.spui-items-center { align-items: center; }
+.spui-justify-between { justify-content: space-between; }
+.spui-justify-center { justify-content: center; }
+.spui-flex-wrap { flex-wrap: wrap; }
+.spui-gap-1 { gap: var(--spui-space-1); }
+.spui-gap-2 { gap: var(--spui-space-2); }
+.spui-gap-3 { gap: var(--spui-space-3); }
+.spui-gap-4 { gap: var(--spui-space-4); }
+.spui-gap-6 { gap: var(--spui-space-6); }
+.spui-gap-8 { gap: var(--spui-space-8); }
+.spui-mt-2 { margin-top: var(--spui-space-2); }
+.spui-mt-4 { margin-top: var(--spui-space-4); }
+.spui-mt-6 { margin-top: var(--spui-space-6); }
+.spui-mb-2 { margin-bottom: var(--spui-space-2); }
+.spui-mb-4 { margin-bottom: var(--spui-space-4); }
+.spui-mb-6 { margin-bottom: var(--spui-space-6); }
+.spui-w-100 { width: 100%; }
+.spui-text-center { text-align: center; }
+.spui-text-right { text-align: right; }
+
+/* Spacer helpers (mirrors the Figma "Spacer" component) */
+.spui-spacer-16 { height: 16px; }
+.spui-spacer-24 { height: 24px; }
+.spui-spacer-32 { height: 32px; }
+.spui-spacer-48 { height: 48px; }
+.spui-spacer-64 { height: 64px; }
+.spui-spacer-80 { height: 80px; }
+.spui-spacer-96 { height: 96px; }
+
+.spui-kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--spui-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--spui-bg-subtle);
+  font-family: var(--spui-font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--spui-text-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

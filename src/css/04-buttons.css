@@ -1,0 +1,173 @@
+/* ==========================================================================
+   simple-portal-ui — Buttons
+   5 variants × 3 sizes × 3 compositions, states and social examples.
+   ========================================================================== */
+
+.spui-btn {
+  --spui-btn-bg: var(--spui-color-primary);
+  --spui-btn-bg-hover: var(--spui-color-primary-hover);
+  --spui-btn-bg-active: var(--spui-color-primary-active);
+  --spui-btn-fg: #ffffff;
+  --spui-btn-border: transparent;
+  --spui-btn-shadow: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--spui-btn-border);
+  border-radius: var(--spui-radius-sm);
+  background: var(--spui-btn-bg);
+  color: var(--spui-btn-fg);
+  box-shadow: var(--spui-btn-shadow);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--spui-duration-fast) var(--spui-ease),
+    border-color var(--spui-duration-fast) var(--spui-ease),
+    color var(--spui-duration-fast) var(--spui-ease),
+    box-shadow var(--spui-duration-fast) var(--spui-ease),
+    transform var(--spui-duration-fast) var(--spui-ease);
+}
+
+.spui-btn:hover {
+  background: var(--spui-btn-bg-hover);
+  color: var(--spui-btn-fg);
+  text-decoration: none;
+}
+
+.spui-btn:active {
+  background: var(--spui-btn-bg-active);
+  transform: translateY(1px);
+}
+
+.spui-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--spui-shadow-focus);
+}
+
+.spui-btn:disabled,
+.spui-btn.is-disabled,
+.spui-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.55;
+  transform: none;
+}
+
+.spui-btn .spui-icon { width: 24px; height: 24px; }
+
+/* ---- Sizes ---------------------------------------------------------------- */
+.spui-btn--md {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.spui-btn--sm {
+  height: 36px;
+  padding: 0 16px;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.spui-btn--sm .spui-icon { width: 20px; height: 20px; }
+
+.spui-btn--pill { border-radius: var(--spui-radius-pill); }
+.spui-btn--block { display: flex; width: 100%; }
+
+/* Icon-only square */
+.spui-btn--icon-only {
+  width: 48px;
+  padding: 0;
+}
+
+.spui-btn--icon-only.spui-btn--md { width: 40px; }
+.spui-btn--icon-only.spui-btn--sm { width: 36px; }
+
+/* Icon + label (slightly tighter padding) */
+.spui-btn--icon { padding-left: 18px; padding-right: 20px; }
+.spui-btn--icon.spui-btn--sm { padding-left: 12px; padding-right: 14px; }
+
+/* ---- Variants ------------------------------------------------------------- */
+.spui-btn--primary {
+  --spui-btn-bg: var(--spui-primary-100);
+  --spui-btn-bg-hover: var(--spui-primary-90);
+  --spui-btn-bg-active: var(--spui-primary-80);
+  --spui-btn-fg: #ffffff;
+}
+
+.spui-btn--secondary {
+  --spui-btn-bg: var(--spui-primary-30);
+  --spui-btn-bg-hover: var(--spui-primary-40);
+  --spui-btn-bg-active: var(--spui-primary-50);
+  --spui-btn-fg: var(--spui-primary-100);
+}
+
+.spui-btn--white {
+  --spui-btn-bg: #ffffff;
+  --spui-btn-bg-hover: var(--spui-general-30);
+  --spui-btn-bg-active: var(--spui-general-40);
+  --spui-btn-fg: var(--spui-general-80);
+  --spui-btn-border: var(--spui-general-50);
+  --spui-btn-shadow: var(--spui-shadow-xs);
+}
+
+.spui-btn--white:hover { color: var(--spui-general-100); border-color: var(--spui-general-60); }
+
+.spui-btn--destructive {
+  --spui-btn-bg: var(--spui-red-100);
+  --spui-btn-bg-hover: var(--spui-red-90);
+  --spui-btn-bg-active: var(--spui-red-80);
+  --spui-btn-fg: #ffffff;
+}
+
+.spui-btn--destructive-secondary {
+  --spui-btn-bg: var(--spui-red-30);
+  --spui-btn-bg-hover: var(--spui-red-40);
+  --spui-btn-bg-active: var(--spui-red-50);
+  --spui-btn-fg: var(--spui-red-100);
+}
+
+.spui-btn--ghost {
+  --spui-btn-bg: transparent;
+  --spui-btn-bg-hover: var(--spui-general-40);
+  --spui-btn-bg-active: var(--spui-general-50);
+  --spui-btn-fg: var(--spui-general-80);
+}
+
+.spui-btn--link {
+  --spui-btn-bg: transparent;
+  --spui-btn-bg-hover: transparent;
+  --spui-btn-bg-active: transparent;
+  --spui-btn-fg: var(--spui-primary-100);
+  height: auto;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.spui-btn--link:hover { text-decoration: underline; }
+
+/* ---- Social / payment examples -------------------------------------------- */
+.spui-btn--google   { --spui-btn-bg: #4285f4; --spui-btn-bg-hover: #3376e6; --spui-btn-bg-active: #2a67cf; --spui-btn-fg: #fff; }
+.spui-btn--facebook { --spui-btn-bg: #1877f2; --spui-btn-bg-hover: #0f66d8; --spui-btn-bg-active: #0c57b8; --spui-btn-fg: #fff; }
+.spui-btn--apple    { --spui-btn-bg: #131523; --spui-btn-bg-hover: #262a45; --spui-btn-bg-active: #333752; --spui-btn-fg: #fff; }
+.spui-btn--paypal   { --spui-btn-bg: #0070ba; --spui-btn-bg-hover: #005ea0; --spui-btn-bg-active: #004d85; --spui-btn-fg: #fff; }
+
+/* ---- Groups --------------------------------------------------------------- */
+.spui-btn-group { display: inline-flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.spui-btn-group--attached { gap: 0; }
+.spui-btn-group--attached .spui-btn { border-radius: 0; margin-left: -1px; }
+.spui-btn-group--attached .spui-btn:first-child { border-radius: var(--spui-radius-sm) 0 0 var(--spui-radius-sm); margin-left: 0; }
+.spui-btn-group--attached .spui-btn:last-child { border-radius: 0 var(--spui-radius-sm) var(--spui-radius-sm) 0; }

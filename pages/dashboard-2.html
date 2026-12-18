@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Funnel · Simple Portal UI</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Simple Portal UI — a clean, dependency-free admin portal UI kit for learning and reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  
+</head>
+<body class="spui-app">
+  <header class="spui-topbar">
+    <button class="spui-topbar__icon-btn spui-topbar__toggle" type="button" data-spui-sidebar-toggle aria-label="Toggle navigation"><svg class="spui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="spui-topbar__brand" href="dashboard.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal</span>
+    </a>
+    <label class="spui-topbar__search">
+      <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="spui-sr-only">Search</span>
+      <input type="search" placeholder="Search...">
+    </label>
+    <div class="spui-topbar__actions">
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button>
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">
+        <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+        <span class="spui-counter spui-count-dot" style="min-width:18px;height:18px;font-size:10px;padding:0 4px">5</span>
+      </button>
+      <button class="spui-topbar__user" type="button" aria-label="Account menu">
+        <span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span>
+        <span class="spui-topbar__user-name">X'eriya Ponald</span>
+        <svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="spui-shell">
+    <aside class="spui-sidebar" aria-label="Sidebar">
+      <nav class="spui-sidebar__nav" aria-label="Main navigation"><a class="spui-nav-item is-active" href="dashboard.html" aria-current="page"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="orders.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span><span class="spui-nav-item__badge">16</span></a><a class="spui-nav-item" href="products.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="categories.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="customers.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="reports.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a><a class="spui-nav-item" href="coupons.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg><span>Coupons</span></a><a class="spui-nav-item" href="inbox.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg><span>Inbox</span></a><div class="spui-sidebar__label">Other Information</div><a class="spui-nav-item" href="knowledge-base.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.1-2.5 3.6M12 17h.01"/></svg><span>Knowledge Base</span></a><a class="spui-nav-item" href="../docs/index.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Product Updates</span></a><div class="spui-sidebar__label">Settings</div><a class="spui-nav-item" href="settings.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Personal Settings</span></a><a class="spui-nav-item" href="settings-notifications.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Global Settings</span></a></nav><div class="spui-sidebar__banner">
+      <div class="spui-sidebar__banner-title">Grow Business</div>
+      <div class="spui-sidebar__banner-text">Explore our marketing solutions</div>
+      <a class="spui-btn spui-btn--white spui-btn--sm" href="pricing.html">Read More</a>
+    </div>
+    </aside>
+    <main class="spui-main">
+      <header class="spui-page-header">
+        <div>
+          
+          <h1 class="spui-page-title">Dashboard</h1>
+        </div>
+        <div class="spui-page-actions"><a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="settings.html"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Manage</span></a></div>
+      </header>
+      <div class="spui-stack">
+        <div class="spui-row spui-row--gap-sm" style="grid-template-columns:repeat(3,1fr)">
+          <div class="spui-mini-card">
+      <div>
+        <div class="spui-mini-card__label">Existing Users</div>
+        <div class="spui-mini-card__value">5.653</div>
+        <div class="spui-mini-card__delta spui-text-success">22.45%<svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div>
+      </div>
+      <div class="spui-mini-card__chart spui-chart" data-spui-chart='{"type":"sparkline","width":148,"height":80,"color":"#1e5eff","values":[12,18,14,22,20,28,26,34,32,40]}'></div>
+    </div>
+          <div class="spui-mini-card">
+      <div>
+        <div class="spui-mini-card__label">New Users</div>
+        <div class="spui-mini-card__value">1.650</div>
+        <div class="spui-mini-card__delta spui-text-success">15.34%<svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></div>
+      </div>
+      <div class="spui-mini-card__chart spui-chart" data-spui-chart='{"type":"sparkline","width":148,"height":80,"color":"#25e191","values":[8,12,10,16,14,20,24,22,30,36]}'></div>
+    </div>
+          <div class="spui-mini-card">
+      <div>
+        <div class="spui-mini-card__label">Unique Visits</div>
+        <div class="spui-mini-card__value">5.420</div>
+        <div class="spui-mini-card__delta spui-text-danger">10.24%<svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
+      <div class="spui-mini-card__chart spui-chart" data-spui-chart='{"type":"sparkline","width":148,"height":80,"color":"#f99600","values":[30,28,24,26,20,22,18,16,14,12]}'></div>
+    </div>
+        </div>
+
+        <div class="spui-row">
+          <section class="spui-card spui-col-9">
+            <div class="spui-chart-card__head">
+              <div>
+                <div class="spui-d-flex spui-items-center spui-gap-3">
+                  <h2 class="spui-chart-card__title">Store Funnel</h2>
+                  <span class="spui-badge spui-badge--success spui-badge--dot">28% Conversion</span>
+                </div>
+                <p class="spui-body-sm spui-text-muted spui-mt-2">Conversion Rate: <strong class="spui-text-heading">28%</strong></p>
+              </div>
+              <button type="button" class="spui-chart-dropdown">Last 7 Days <svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+            <div class="spui-chart" data-spui-chart='{"type":"bar","width":760,"height":280,"values":[190,140,100,70],"labels":["Visited Site","Added to Cart","Proceed to Checkout","Made a Purchase"],"color":"#1e5eff","barWidth":64,"yMax":200,"grid":true,"yTicks":4,"padding":{"top":20,"right":16,"bottom":34,"left":44},"title":"Store funnel"}'></div>
+          </section>
+
+          <section class="spui-card spui-col-3" style="padding:28px">
+            <h2 class="spui-chart-card__title">Age Distribution</h2>
+            <div class="spui-donut-layout spui-mt-4">
+              <div class="spui-chart" style="width:112px" data-spui-chart='{"type":"donut","size":112,"stroke":16,"center":"50%","centerLabel":"0-18","segments":[{"value":50,"color":"#1e5eff"},{"value":30,"color":"#4f81ff"},{"value":10,"color":"#89abff"},{"value":10,"color":"#d9e4ff"}],"title":"Age distribution"}'></div>
+              <div class="spui-donut-legend">
+                <div class="spui-donut-legend__item"><span class="spui-donut-legend__swatch" style="background:#1e5eff"></span>0-18 years<strong>50%</strong></div>
+                <div class="spui-donut-legend__item"><span class="spui-donut-legend__swatch" style="background:#4f81ff"></span>18-30 years<strong>30%</strong></div>
+                <div class="spui-donut-legend__item"><span class="spui-donut-legend__swatch" style="background:#89abff"></span>30-40 years<strong>10%</strong></div>
+                <div class="spui-donut-legend__item"><span class="spui-donut-legend__swatch" style="background:#d9e4ff"></span>Other<strong>10%</strong></div>
+              </div>
+            </div>
+            <div class="spui-age-card__foot"><a href="reports.html" class="spui-body-sm spui-fw-500">Find out more <svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+          </section>
+
+          <section class="spui-card spui-col-6">
+            <h2 class="spui-card__title spui-mb-6">Most Visited Pages</h2>
+            <table class="spui-table spui-table--hover">
+              <thead><tr><th>Page</th><th>Visits</th><th>Bounce Rate</th></tr></thead>
+              <tbody>
+                <tr><td>/products/men-grey-hoodie</td><td>8,420</td><td>24.5%</td></tr>
+                <tr><td>/collections/women-clothes</td><td>6,218</td><td>31.2%</td></tr>
+                <tr><td>/products/women-striped-t-shirt</td><td>5,904</td><td>27.8%</td></tr>
+                <tr><td>/pricing</td><td>4,382</td><td>38.4%</td></tr>
+                <tr><td>/blog/summer-lookbook</td><td>3,715</td><td>42.1%</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="spui-card spui-col-6">
+            <h2 class="spui-card__title spui-mb-6">Social Media Performance</h2>
+            <div class="spui-bar-list">
+              <div class="spui-bar-row">
+                <div class="spui-bar-row__head"><span class="spui-bar-row__name">Facebook</span><span class="spui-bar-row__value">80%</span></div>
+                <div class="spui-progress"><div class="spui-progress__bar" style="--spui-value:80%;background:#1877f2"></div></div>
+              </div>
+              <div class="spui-bar-row">
+                <div class="spui-bar-row__head"><span class="spui-bar-row__name">Instagram</span><span class="spui-bar-row__value">74%</span></div>
+                <div class="spui-progress"><div class="spui-progress__bar" style="--spui-value:74%;background:#e23d8b"></div></div>
+              </div>
+              <div class="spui-bar-row">
+                <div class="spui-bar-row__head"><span class="spui-bar-row__name">Twitter / X</span><span class="spui-bar-row__value">61%</span></div>
+                <div class="spui-progress"><div class="spui-progress__bar" style="--spui-value:61%;background:#131523"></div></div>
+              </div>
+              <div class="spui-bar-row">
+                <div class="spui-bar-row__head"><span class="spui-bar-row__name">TikTok</span><span class="spui-bar-row__value">45%</span></div>
+                <div class="spui-progress"><div class="spui-progress__bar" style="--spui-value:45%;background:#0aa5d8"></div></div>
+              </div>
+              <div class="spui-bar-row">
+                <div class="spui-bar-row__head"><span class="spui-bar-row__name">YouTube</span><span class="spui-bar-row__value">26%</span></div>
+                <div class="spui-progress"><div class="spui-progress__bar" style="--spui-value:26%;background:#f0142f"></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typography · Simple Portal UI</title>
+  <meta name="description" content="Typography scale of simple-portal-ui.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  <link rel="stylesheet" href="../dist/css/docs.css">
+</head>
+<body>
+  <header class="docs-topbar">
+    <a class="docs-topbar__brand" href="index.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal UI</span>
+    </a>
+    <nav class="docs-topbar__links" aria-label="Documentation">
+      <a href="components.html">Components</a>
+      <a href="colors.html">Colors</a>
+      <a href="typography.html" class="is-active">Typography</a>
+      <a href="icons.html">Icons</a>
+      <a href="variations.html">Variations</a>
+    </nav>
+    <span class="docs-topbar__spacer"></span>
+    <span class="docs-topbar__badge">v1.0.0 · MIT</span>
+    <button class="spui-topbar__icon-btn" type="button" data-spui-theme-toggle aria-label="Toggle dark theme" title="Toggle dark theme"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    <a class="spui-btn spui-btn--md spui-btn--sm spui-btn--icon" href="../pages/dashboard.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Live Preview</span></a>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Docs navigation">
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Overview</div>
+      <a href="index.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Introduction</span></a>
+      <a href="getting-started.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2a12.9 12.9 0 0 1-6.1 11 22 22 0 0 1-3.9 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></svg><span>Getting Started</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Foundations</div>
+      <a href="colors.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 1.5 1.5 0 0 1-1.1 2.5 12 12 0 0 1-2.4 1.2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg><span>Colors</span></a>
+      <a href="typography.html" class="is-active"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Typography</span></a>
+      <a href="icons.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg><span>Icons & Illustrations</span></a>
+    </div>
+    <div class="docs-sidebar__group">
+      <div class="docs-sidebar__title">Library</div>
+      <a href="components.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Components</span></a>
+      <a href="variations.html"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 12 10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Variations</span></a>
+      <a href="index.html#designed-pages"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Designed Pages</span></a>
+    </div>
+    </aside>
+    <main class="docs-main">
+
+        <div class="docs-hero">
+          <span class="docs-hero__eyebrow"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg> Foundations</span>
+          <h1>Typography</h1>
+          <p>The type system from the “03. Typography” sheet: six heading levels, two subtitles, three body sizes and a caption — all built on Inter with a 1.4× line-height rhythm.</p>
+        </div>
+        <section class="docs-section" id="headings">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Foundations</div>
+            <h2>Headings<a class="docs-anchor" href="#headings" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Use one <code>&lt;h1&gt;</code> per page. In the app shell the page title uses a 28px size that sits between Heading 4 and Heading 5.</p>
+          </div>
+<div class="docs-demo"><div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-h1</strong>Heading 1<br>80px / 112px · Bold · 700</div>
+            <div class="docs-type-sample spui-h1">Heading 1</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-h2</strong>Heading 2<br>64px / 90px · Bold · 700</div>
+            <div class="docs-type-sample spui-h2">Heading 2</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-h3</strong>Heading 3<br>48px / 66px · Bold · 700</div>
+            <div class="docs-type-sample spui-h3">Heading 3</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-h4</strong>Heading 4<br>32px / 44px · Bold · 700</div>
+            <div class="docs-type-sample spui-h4">Heading 4</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-h5</strong>Heading 5<br>24px / 34px · Bold · 700</div>
+            <div class="docs-type-sample spui-h5">Heading 5</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-h6</strong>Heading 6<br>20px / 28px · Bold · 700</div>
+            <div class="docs-type-sample spui-h6">Heading 6</div>
+          </div></div>
+        </section>
+        <section class="docs-section" id="subtitles-text">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Foundations</div>
+            <h2>Subtitles, body & captions<a class="docs-anchor" href="#subtitles-text" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Utility classes for every remaining step in the scale. Combine with <code>.spui-fw-500/600/700</code> to adjust weight.</p>
+          </div>
+<div class="docs-demo"><div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-subtitle-1</strong>Subtitle 1<br>20px / 28px · SemiBold · 600</div>
+            <div class="docs-type-sample spui-subtitle-1">Subtitle 1 — Section heading for cards and panels</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-subtitle-2</strong>Subtitle 2<br>24px / 34px · SemiBold · 600</div>
+            <div class="docs-type-sample spui-subtitle-2">Subtitle 2 — Featured card heading</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-body-lg</strong>Body Large<br>18px / 28px · Regular · 400</div>
+            <div class="docs-type-sample spui-body-lg">Body large is used for lead paragraphs and article intros.</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-body</strong>Body<br>16px / 24px · Regular · 400</div>
+            <div class="docs-type-sample spui-body">Body text is the default paragraph style — 16px with a comfortable 24px line height.</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-body-sm</strong>Body Small<br>14px / 20px · Regular · 400</div>
+            <div class="docs-type-sample spui-body-sm">Body small for secondary labels, table headers and helper text.</div>
+          </div>
+<div class="docs-type-row">
+            <div class="docs-type-row__meta"><strong>.spui-caption</strong>Caption<br>12px / 16px · Regular · 400</div>
+            <div class="docs-type-sample spui-caption">Caption — time stamps, meta information and fine print.</div>
+          </div></div>
+        </section>
+        <section class="docs-section" id="weights">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Foundations</div>
+            <h2>Font weights<a class="docs-anchor" href="#weights" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">Inter is loaded in five weights from Google Fonts.</p>
+          </div>
+<div class="docs-row" style="gap:32px;flex-wrap:wrap">
+            <div><div class="docs-label">Regular · 400</div><div style="font-size:28px;line-height:36px;font-weight:400;color:var(--spui-text-heading)">Simple Portal Aa</div></div>
+            <div><div class="docs-label">Medium · 500</div><div style="font-size:28px;line-height:36px;font-weight:500;color:var(--spui-text-heading)">Simple Portal Aa</div></div>
+            <div><div class="docs-label">SemiBold · 600</div><div style="font-size:28px;line-height:36px;font-weight:600;color:var(--spui-text-heading)">Simple Portal Aa</div></div>
+            <div><div class="docs-label">Bold · 700</div><div style="font-size:28px;line-height:36px;font-weight:700;color:var(--spui-text-heading)">Simple Portal Aa</div></div>
+            <div><div class="docs-label">ExtraBold · 800</div><div style="font-size:28px;line-height:36px;font-weight:800;color:var(--spui-text-heading)">Simple Portal Aa</div></div>
+          </div>
+          <p class="spui-body-sm spui-text-muted spui-mt-6">The whole kit uses <strong>Inter</strong> with a system fallback stack. Numbers in metrics and tables use <code>font-variant-numeric: tabular-nums</code> where alignment matters.</p>
+        </section>
+        <section class="docs-section" id="themes">
+          <div class="docs-section__head">
+            <div class="docs-section__kicker">Foundations</div>
+            <h2>Light & dark surfaces<a class="docs-anchor" href="#themes" aria-label="Link to section">#</a></h2>
+            <p class="docs-section__lead">The same tokens adapt automatically — set <code>data-spui-theme="dark"</code> on the root element or press the moon button in the top bar.</p>
+          </div>
+<div class="docs-grid docs-grid--2">
+            <div class="docs-demo">
+              <div class="docs-label">Light surface</div>
+              <div class="spui-h4">Heading 4</div>
+              <p class="spui-subtitle-1" style="margin-top:10px">Subtitle 1</p>
+              <p style="margin-top:8px">Body text on a light background uses <code>--spui-text-body</code> (#5A607F) with headings in <code>--spui-text-heading</code> (#131523).</p>
+              <p class="spui-caption" style="margin-top:10px">Caption · Updated 2 minutes ago</p>
+            </div>
+            <div class="docs-demo docs-demo--dark">
+              <div class="docs-label">Dark surface</div>
+              <div class="spui-h4" style="color:#fff">Heading 4</div>
+              <p class="spui-subtitle-1" style="margin-top:10px;color:#e2e6f3">Subtitle 1</p>
+              <p style="margin-top:8px;color:#b3bad4">On dark surfaces headings switch to near-white while body copy keeps a softer contrast so long text stays comfortable to read.</p>
+              <p class="spui-caption" style="margin-top:10px;color:#8c93b3">Caption · Updated 2 minutes ago</p>
+            </div>
+          </div>
+        </section>
+
+    </main>
+  </div>
+
+  <footer class="docs-footer">
+    <span>simple-portal-ui · Built with zero dependencies · Released under the MIT License</span>
+    <span>Design reference: Modernize style admin UI · Rewritten as an open learning resource</span>
+  </footer>
+
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  <script src="../dist/js/spui-charts.js" defer></script>
+  <script src="../tools/docs/docs.js" defer></script>
+  
+</body>
+</html>

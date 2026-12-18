@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account · Simple Portal UI</title>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../dist/css/simple-portal-ui.css">
+</head>
+<body class="spui-auth-body">
+  <main class="spui-auth">
+    <a class="spui-auth__brand" href="../../docs/index.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal</span>
+    </a>
+    <section class="spui-auth__card">
+    <h1 class="spui-auth__title">Create Account</h1>
+    <p class="spui-auth__subtitle">Start your 14-day free trial — no credit card required.</p>
+    <form onsubmit="event.preventDefault()">
+      <label class="spui-field spui-field--lg spui-mb-4" style="display:flex">
+      <span class="spui-field__label">Full Name</span>
+      <span class="spui-input-wrap spui-w-100">
+        <input class="spui-input spui-input--lg" id="regName" type="text" placeholder="X'eriya Ponald">
+        
+      </span>
+    </label>
+      <label class="spui-field spui-field--lg spui-mb-4" style="display:flex">
+      <span class="spui-field__label">Email Address</span>
+      <span class="spui-input-wrap spui-w-100">
+        <input class="spui-input spui-input--lg" id="regEmail" type="email" placeholder="name@example.com">
+        
+      </span>
+    </label>
+      <label class="spui-field spui-field--lg spui-mb-4" style="display:flex">
+      <span class="spui-field__label">Password</span>
+      <span class="spui-input-wrap spui-w-100">
+        <input class="spui-input spui-input--lg" id="regPassword" type="password" placeholder="At least 8 characters">
+        <button class="spui-input-action" type="button" data-spui-password-toggle="#regPassword" aria-label="Show password"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </span>
+    </label>
+      <label class="spui-check spui-mb-6"><input type="checkbox" required><span class="spui-check__box"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span><span class="spui-body-sm">I agree to the <a href="../pricing.html">Terms of Service</a> and <a href="../settings-notifications.html">Privacy Policy</a></span></label>
+      <button class="spui-btn spui-btn--block" type="submit">Create Account</button>
+      <div class="spui-divider-text">Or sign up with:</div>
+      <div class="spui-form-stack" style="gap:12px">
+        <button class="spui-btn spui-btn--white spui-btn--block spui-btn--icon" type="button"><svg class="spui-icon spui-icon--solid" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5a6 6 0 0 1-9-3.2H3.1v2.6A10 10 0 0 0 12 22Z"/><path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3.1a10 10 0 0 0 0 9Z"/><path d="M12 6a5.4 5.4 0 0 1 3.8 1.5l2.9-2.9A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.9 5.5l3.3 2.6A6 6 0 0 1 12 6Z"/></svg><span>Sign up with Google</span></button>
+        <button class="spui-btn spui-btn--white spui-btn--block spui-btn--icon" type="button"><svg class="spui-icon spui-icon--solid" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.4 12.7c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.2-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1ZM14 5.3c.7-.9 1.2-2.1 1-3.3-1 .1-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3.1-1.5Z"/></svg><span>Sign up with Apple</span></button>
+      </div>
+    </form>
+    <p class="spui-auth__footer">Already have an account? <a href="login.html" class="spui-fw-600">Sign In</a></p>
+  </section>
+  </main>
+  <script src="../../dist/js/spui-icons.js" defer></script>
+  <script src="../../dist/js/simple-portal-ui.js" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modals · Simple Portal UI</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Simple Portal UI — a clean, dependency-free admin portal UI kit for learning and reference.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/css/simple-portal-ui.css">
+  
+</head>
+<body class="spui-app">
+  <header class="spui-topbar">
+    <button class="spui-topbar__icon-btn spui-topbar__toggle" type="button" data-spui-sidebar-toggle aria-label="Toggle navigation"><svg class="spui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a class="spui-topbar__brand" href="dashboard.html">
+      <span class="spui-brand-mark"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8ZM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9ZM5 3l.7 1.8L7.5 5.5 5.7 6.2 5 8l-.7-1.8L2.5 5.5l1.8-.7Z"/></svg></span>
+      <span>Simple Portal</span>
+    </a>
+    <label class="spui-topbar__search">
+      <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span class="spui-sr-only">Search</span>
+      <input type="search" placeholder="Search...">
+    </label>
+    <div class="spui-topbar__actions">
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Messages"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></button>
+      <button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">
+        <svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+        <span class="spui-counter spui-count-dot" style="min-width:18px;height:18px;font-size:10px;padding:0 4px">5</span>
+      </button>
+      <button class="spui-topbar__user" type="button" aria-label="Account menu">
+        <span class="spui-avatar spui-avatar--36 spui-avatar--purple" style="--spui-avatar-size:36px;--spui-avatar-bg:#f0e9ff;--spui-avatar-fg:#7b4dff" aria-hidden="true">XP</span>
+        <span class="spui-topbar__user-name">X'eriya Ponald</span>
+        <svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="spui-shell">
+    <aside class="spui-sidebar" aria-label="Sidebar">
+      <nav class="spui-sidebar__nav" aria-label="Main navigation"><a class="spui-nav-item" href="dashboard.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>Dashboard</span></a><a class="spui-nav-item" href="orders.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Orders</span><span class="spui-nav-item__badge">16</span></a><a class="spui-nav-item" href="products.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Products</span></a><a class="spui-nav-item" href="categories.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Categories</span></a><a class="spui-nav-item" href="customers.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3a6 6 0 0 1 4 5.7"/></svg><span>Customers</span></a><a class="spui-nav-item" href="reports.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-8"/></svg><span>Reports</span></a><a class="spui-nav-item" href="coupons.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg><span>Coupons</span></a><a class="spui-nav-item" href="inbox.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg><span>Inbox</span></a><div class="spui-sidebar__label">Other Information</div><a class="spui-nav-item" href="knowledge-base.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.1-2.5 3.6M12 17h.01"/></svg><span>Knowledge Base</span></a><a class="spui-nav-item" href="../docs/index.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><span>Product Updates</span></a><div class="spui-sidebar__label">Settings</div><a class="spui-nav-item" href="settings.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Personal Settings</span></a><a class="spui-nav-item" href="settings-notifications.html"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span>Global Settings</span></a></nav><div class="spui-sidebar__banner">
+      <div class="spui-sidebar__banner-title">Grow Business</div>
+      <div class="spui-sidebar__banner-text">Explore our marketing solutions</div>
+      <a class="spui-btn spui-btn--white spui-btn--sm" href="pricing.html">Read More</a>
+    </div>
+    </aside>
+    <main class="spui-main">
+      <header class="spui-page-header">
+        <div>
+          <a class="spui-breadcrumb-back" href="../docs/components.html"><svg class="spui-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg><span>Back</span></a>
+          <h1 class="spui-page-title">Modals</h1>
+        </div>
+        <div class="spui-page-actions"><a class="spui-btn spui-btn--white spui-btn--md" href="ui-cards.html">UI Cards</a></div>
+      </header>
+      <section class="spui-card">
+        <h2 class="spui-card__title">Modal Types</h2>
+        <p class="spui-card__subtitle spui-mb-6">Click any button to preview the modal. Press <kbd class="spui-kbd">Esc</kbd> or click the backdrop to close.</p>
+        <div class="spui-modal-demo">
+          <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#modalRegular"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Regular Modal</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#modalDestructive"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg><span>Destructive Modal</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#modalMessage"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg><span>Message Modal</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#modalSuccess"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg><span>Success Modal</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#modalForm"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg><span>Form Modal</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#modalPromo"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Promotional Modal</span></button>
+          <button class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" type="button" data-spui-modal-open="#modalBlank"><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><span>Blank Modal</span></button>
+        </div>
+      </section>
+  <!-- 1 · Regular -->
+  <div class="spui-modal" id="modalRegular" role="dialog" aria-modal="true" aria-labelledby="modalRegularTitle">
+    <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+    <div class="spui-modal__dialog">
+      <div class="spui-modal__header"><h2 class="spui-modal__title" id="modalRegularTitle">Save Changes?</h2><button class="spui-modal__close" type="button" data-spui-modal-close aria-label="Close"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="spui-modal__body">You have unsaved changes to your store settings. Would you like to save them before leaving this page?</div>
+      <div class="spui-modal__footer"><button class="spui-btn spui-btn--ghost spui-btn--md" type="button" data-spui-modal-close>Cancel</button><button class="spui-btn spui-btn--md" type="button" data-spui-modal-close data-spui-toast="Changes saved">Save Changes</button></div>
+    </div>
+  </div>
+
+  <!-- 2 · Destructive -->
+  <div class="spui-modal" id="modalDestructive" role="dialog" aria-modal="true" aria-labelledby="modalDestructiveTitle">
+    <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+    <div class="spui-modal__dialog">
+      <div class="spui-modal__header"><h2 class="spui-modal__title" id="modalDestructiveTitle">Delete Product</h2><button class="spui-modal__close" type="button" data-spui-modal-close aria-label="Close"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="spui-modal__body">Are you sure you want to delete this product? This action cannot be undone and will remove the product from all collections.</div>
+      <div class="spui-modal__footer"><button class="spui-btn spui-btn--ghost spui-btn--md" type="button" data-spui-modal-close>Cancel</button><button class="spui-btn spui-btn--destructive spui-btn--md" type="button" data-spui-modal-close data-spui-toast="Product deleted">Delete Product</button></div>
+    </div>
+  </div>
+
+  <!-- 3 · Message -->
+  <div class="spui-modal" id="modalMessage" role="dialog" aria-modal="true" aria-labelledby="modalMessageTitle">
+    <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+    <div class="spui-modal__dialog">
+      <button class="spui-modal__close" type="button" data-spui-modal-close aria-label="Close" style="position:absolute;top:16px;right:16px"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div class="spui-modal__hero" style="padding-bottom:0">
+        <span class="spui-modal__icon"><svg class="spui-icon" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></span>
+        <h2 class="spui-modal__title" id="modalMessageTitle">Message Sent Successfully</h2>
+        <p class="spui-modal__subtitle">Your message has been delivered to the customer. You will get a notification when they reply.</p>
+      </div>
+      <div class="spui-modal__footer" style="justify-content:center;padding-bottom:28px"><button class="spui-btn spui-btn--md" type="button" data-spui-modal-close>Got it</button></div>
+    </div>
+  </div>
+
+  <!-- 4 · Success -->
+  <div class="spui-modal" id="modalSuccess" role="dialog" aria-modal="true" aria-labelledby="modalSuccessTitle">
+    <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+    <div class="spui-modal__dialog">
+      <button class="spui-modal__close" type="button" data-spui-modal-close aria-label="Close" style="position:absolute;top:16px;right:16px"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div class="spui-modal__hero">
+        <span class="spui-modal__icon spui-modal__icon--success"><svg class="spui-icon" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg></span>
+        <h2 class="spui-modal__title" id="modalSuccessTitle">Order Completed Successfully</h2>
+        <p class="spui-modal__subtitle">The order has been marked as paid and a receipt was emailed to the customer.</p>
+      </div>
+      <div class="spui-modal__body" style="padding-top:0">
+        <div class="spui-note spui-note--success"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 2v20l2.5-1.5L9 22l3-1.5L15 22l2.5-1.5L20 22V2l-2.5 1.5L15 2l-3 1.5L9 2 6.5 3.5Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><div><strong>Order #ORD-7841</strong> · $124.97 · Men Grey Hoodie × 1</div></div>
+        <div class="spui-d-flex spui-gap-3 spui-justify-center spui-mt-6">
+          <button class="spui-btn spui-btn--white spui-btn--md" type="button" data-spui-modal-close>Close</button>
+          <button class="spui-btn spui-btn--md spui-btn--icon" type="button" data-spui-modal-close><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span>Print Receipt</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 · Form -->
+  <div class="spui-modal" id="modalForm" role="dialog" aria-modal="true" aria-labelledby="modalFormTitle">
+    <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+    <div class="spui-modal__dialog">
+      <div class="spui-modal__header"><h2 class="spui-modal__title" id="modalFormTitle">Add New Category</h2><button class="spui-modal__close" type="button" data-spui-modal-close aria-label="Close"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="spui-modal__body">
+        <div class="spui-form-stack">
+          <label class="spui-field spui-field--lg"><span class="spui-field__label">Category Name</span><input class="spui-input spui-input--lg" type="text" placeholder="e.g. Women Clothes"></label>
+          <div class="spui-field spui-field--lg"><span class="spui-field__label">Parent Category</span>
+            <div class="spui-dropdown spui-w-100" style="width:100%"><button type="button" class="spui-dropdown__toggle" data-spui-dropdown-toggle aria-expanded="false"><span class="spui-dropdown__value is-placeholder">Select parent category</span><svg class="spui-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="spui-dropdown__menu"><button type="button" class="spui-dropdown__item" data-value="None">None</button><button type="button" class="spui-dropdown__item" data-value="Men Clothes">Men Clothes</button><button type="button" class="spui-dropdown__item" data-value="Women Clothes">Women Clothes</button><button type="button" class="spui-dropdown__item" data-value="Accessories">Accessories</button><button type="button" class="spui-dropdown__item" data-value="Shoes">Shoes</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spui-modal__footer"><button class="spui-btn spui-btn--ghost spui-btn--md" type="button" data-spui-modal-close>Cancel</button><button class="spui-btn spui-btn--md spui-btn--icon" type="button" data-spui-modal-close data-spui-toast="Category created"><svg class="spui-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Create Category</span></button></div>
+    </div>
+  </div>
+
+  <!-- 6 · Promotional -->
+  <div class="spui-modal" id="modalPromo" role="dialog" aria-modal="true" aria-labelledby="modalPromoTitle">
+    <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+    <div class="spui-modal__dialog">
+      <button class="spui-modal__close" type="button" data-spui-modal-close aria-label="Close" style="position:absolute;top:12px;right:12px;z-index:2;color:#fff;background:rgba(255,255,255,.16)"><svg class="spui-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div class="spui-modal__promo">
+        <div><h3 id="modalPromoTitle">Summer Sale is Live!</h3><p>Boost sales with a 25% storewide discount. Offer ends August 31.</p></div>
+        <div style="width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,.16);display:grid;place-items:center"><svg class="spui-icon" width="48" height="48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+      </div>
+      <div class="spui-modal__footer" style="padding-top:20px"><button class="spui-btn spui-btn--ghost spui-btn--md" type="button" data-spui-modal-close>Maybe later</button><button class="spui-btn spui-btn--md" type="button" data-spui-modal-close data-spui-toast="Coupon SUMMER25 created" onclick="location.href='create-coupon.html'">Create Coupon</button></div>
+    </div>
+  </div>
+
+  <!-- 7 · Blank -->
+  <div class="spui-modal" id="modalBlank" role="dialog" aria-modal="true" aria-label="Blank modal">
+    <div class="spui-modal__overlay" data-spui-modal-overlay></div>
+    <div class="spui-modal__dialog">
+      <div class="spui-modal__body" style="padding:28px 28px 8px">
+        <div class="spui-d-flex spui-items-center spui-gap-3"><span class="spui-modal__icon" style="width:48px;height:48px"><svg class="spui-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div><strong class="spui-text-heading" style="font-size:17px">Heads up!</strong><p class="spui-body-sm spui-text-muted">This is a blank modal — compose any layout you need inside it.</p></div></div>
+      </div>
+      <div class="spui-modal__footer"><button class="spui-btn spui-btn--ghost spui-btn--md" type="button" data-spui-modal-close>Dismiss</button><button class="spui-btn spui-btn--md" type="button" data-spui-modal-close>Continue</button></div>
+    </div>
+  </div>
+    </main>
+  </div>
+  <script src="../dist/js/spui-icons.js" defer></script>
+  <script src="../dist/js/simple-portal-ui.js" defer></script>
+  
+  
+</body>
+</html>

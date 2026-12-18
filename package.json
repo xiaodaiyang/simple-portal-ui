@@ -1,0 +1,37 @@
+{
+  "name": "simple-portal-ui",
+  "version": "1.0.0",
+  "description": "A clean, dependency-free admin portal UI kit — design tokens, components, charts and ready-to-use pages. Built for learning and reference.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "files": [
+    "dist",
+    "src",
+    "assets",
+    "docs",
+    "pages",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs && node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "clean": "node tools/build.mjs --clean"
+  },
+  "keywords": [
+    "ui-kit",
+    "admin-dashboard",
+    "design-system",
+    "html",
+    "css",
+    "vanilla-js",
+    "charts",
+    "figma",
+    "reference"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
