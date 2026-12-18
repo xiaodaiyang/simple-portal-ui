@@ -67,9 +67,9 @@ export function homeDoc() {
 
   const content = `
         <div class="docs-hero">
-          <span class="docs-hero__eyebrow">${icon('sparkles', { size: 14 })} v1.0.0 · MIT License · Zero dependencies</span>
-          <h1>A complete admin portal UI kit you can read, copy and learn from.</h1>
-          <p>Simple Portal UI is an open reference implementation of a modern admin dashboard design system — design tokens, 11 component groups, an icon &amp; illustration set, charts and ${totalPages} ready-made pages, written in plain HTML, CSS and vanilla JavaScript.</p>
+          <span class="docs-hero__eyebrow">${icon('sparkles', { size: 14 })} Version 1.0.0 · MIT License · Zero dependencies</span>
+          <h1>An admin portal UI kit built as an open reference implementation.</h1>
+          <p>Simple Portal UI translates a modern admin dashboard design system into plain HTML, CSS and JavaScript: six color palettes, a complete type scale, 11 component groups, an icon and illustration set, an SVG chart library and ${totalPages} ready-to-use pages — with no frameworks and no build step required to consume it.</p>
           <div class="docs-hero__actions">
             <a class="spui-btn spui-btn--icon" href="components.html">${icon('grid', { size: 20 })}<span>Browse components</span></a>
             <a class="spui-btn spui-btn--white spui-btn--icon" href="../pages/dashboard.html">${icon('monitor', { size: 20 })}<span>Open live dashboard</span></a>
@@ -84,12 +84,12 @@ export function homeDoc() {
         </div>
 
         <div class="docs-feature-grid">
-          <div class="docs-feature"><span class="docs-feature__icon">${icon('palette', { size: 22 })}</span><h3>Design tokens</h3><p>Six color palettes, a full type scale, spacing, radii, shadows and a dark theme — all as CSS custom properties.</p><a href="colors.html">Colors →</a></div>
-          <div class="docs-feature"><span class="docs-feature__icon">${icon('grid', { size: 22 })}</span><h3>Components</h3><p>Buttons, inputs, dropdowns, selection controls, navigation, feedback, tables, modals, pickers and data display.</p><a href="components.html">Components →</a></div>
-          <div class="docs-feature"><span class="docs-feature__icon">${icon('bar-chart', { size: 22 })}</span><h3>Charts without a library</h3><p>Line, area, bar, donut, funnel, sparkline and dot-map charts rendered as SVG by a tiny 300-line script.</p><a href="../pages/reports.html">Reports page →</a></div>
-          <div class="docs-feature"><span class="docs-feature__icon">${icon('layers', { size: 22 })}</span><h3>Design variations</h3><p>Light, dark and white navigation layouts with the sidebar promo banner — see them side by side.</p><a href="variations.html">Variations →</a></div>
-          <div class="docs-feature"><span class="docs-feature__icon">${icon('monitor', { size: 22 })}</span><h3>Designed pages</h3><p>Dashboards, commerce, content, settings, pricing, reports, authentication, empty states and showcases.</p><a href="#designed-pages">All pages →</a></div>
-          <div class="docs-feature"><span class="docs-feature__icon">${icon('code', { size: 22 })}</span><h3>No build step required</h3><p>Link one CSS file and two JS files, then write HTML. The optional Node script only regenerates the static site.</p><a href="getting-started.html">Getting started →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon">${icon('palette', { size: 22 })}</span><h3>Design tokens</h3><p>Six color palettes, a complete type scale, spacing, radii, shadows and a dark theme — defined once as CSS custom properties.</p><a href="colors.html">Color system →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon">${icon('grid', { size: 22 })}</span><h3>Component library</h3><p>Buttons, inputs, dropdowns, selection controls, navigation, feedback, tables, modals, pickers and data display.</p><a href="components.html">Components →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon">${icon('bar-chart', { size: 22 })}</span><h3>SVG charts, no chart library</h3><p>Line, area, bar, donut, funnel, sparkline and dot-map charts rendered as SVG by a small, dependency-free script.</p><a href="../pages/reports.html">Reports page →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon">${icon('layers', { size: 22 })}</span><h3>Layout variations</h3><p>Light, dark and white navigation treatments with the sidebar promo banner — shown side by side.</p><a href="variations.html">Variations →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon">${icon('monitor', { size: 22 })}</span><h3>Page templates</h3><p>Dashboards, commerce, content, settings, pricing, reports, authentication, empty states and component showcases.</p><a href="#designed-pages">All pages →</a></div>
+          <div class="docs-feature"><span class="docs-feature__icon">${icon('code', { size: 22 })}</span><h3>No build step to consume</h3><p>Link one stylesheet and two scripts, then write HTML. The optional Node script only regenerates the static site.</p><a href="getting-started.html">Getting started →</a></div>
         </div>
 
 ${docsSection('designed-pages', 'Showcase', 'Designed Pages', 'Every screen from the “05. Designed Pages” sheet, rebuilt as a working page. Open any card to view it live.', pageGrid)}`;
@@ -221,7 +221,7 @@ function miniShell(variant) {
   const nav = [['home', 'Dashboard', true], ['list', 'Orders', false], ['tag', 'Products', false], ['folder', 'Categories', false], ['users', 'Customers', false], ['bar-chart', 'Reports', false]];
   return `<div class="docs-variation__frame">
         <header class="spui-topbar">
-          <span class="spui-topbar__brand"><span class="spui-brand-mark">${icon('sparkles', { size: 16 })}</span><span>Simple Portal</span></span>
+          <span class="spui-topbar__brand"><span>Simple Portal</span></span>
           <label class="spui-topbar__search" style="max-width:260px">${icon('search', { size: 20 })}<input type="search" placeholder="Search..."></label>
           <div class="spui-topbar__actions" style="padding-right:18px"><button class="spui-topbar__icon-btn" type="button" aria-label="Messages">${icon('message', { size: 20 })}</button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">${icon('bell', { size: 20 })}</button>${avatar('XP', { size: 32, tone: 'purple' })}</div>
         </header>

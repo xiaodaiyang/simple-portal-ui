@@ -340,10 +340,10 @@ ${demo('Side navigation', `
 ${demo('Top navigation', `
             <div class="docs-stack">
               <div class="docs-demo--flush" style="border:1px solid var(--spui-border);border-radius:var(--spui-radius-lg);overflow:hidden">
-                <div class="spui-topnav" style="border:0;border-radius:0"><a class="spui-topbar__brand" style="width:auto;padding-left:0" href="#"><span class="spui-brand-mark">${icon('sparkles', { size: 20 })}</span><span>Simple Portal</span></a><label class="spui-topbar__search">${icon('search', { size: 22 })}<input type="search" placeholder="Search..."></label><span class="spui-topnav__spacer"></span><button class="spui-topbar__icon-btn" type="button" aria-label="Messages">${icon('message', { size: 22 })}</button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">${icon('bell', { size: 22 })}</button>${avatar('XP', { size: 36, tone: 'purple' })}</div>
+                <div class="spui-topnav" style="border:0;border-radius:0"><a class="spui-topbar__brand" style="width:auto;padding-left:0" href="#"><span>Simple Portal</span></a><label class="spui-topbar__search">${icon('search', { size: 22 })}<input type="search" placeholder="Search..."></label><span class="spui-topnav__spacer"></span><button class="spui-topbar__icon-btn" type="button" aria-label="Messages">${icon('message', { size: 22 })}</button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">${icon('bell', { size: 22 })}</button>${avatar('XP', { size: 36, tone: 'purple' })}</div>
               </div>
               <div class="docs-demo--flush" style="border:1px solid var(--spui-border);border-radius:var(--spui-radius-lg);overflow:hidden">
-                <div class="spui-topnav spui-topnav--dark" style="border:0;border-radius:0"><a class="spui-topbar__brand" href="#"><span class="spui-brand-mark">${icon('sparkles', { size: 20 })}</span><span>Simple Portal</span></a><label class="spui-topbar__search">${icon('search', { size: 22 })}<input type="search" placeholder="Search..."></label><span class="spui-topnav__spacer"></span><button class="spui-topbar__icon-btn" type="button" aria-label="Messages">${icon('message', { size: 22 })}</button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">${icon('bell', { size: 22 })}</button>${avatar('XP', { size: 36, tone: 'purple' })}</div>
+                <div class="spui-topnav spui-topnav--dark" style="border:0;border-radius:0"><a class="spui-topbar__brand" href="#"><span>Simple Portal</span></a><label class="spui-topbar__search">${icon('search', { size: 22 })}<input type="search" placeholder="Search..."></label><span class="spui-topnav__spacer"></span><button class="spui-topbar__icon-btn" type="button" aria-label="Messages">${icon('message', { size: 22 })}</button><button class="spui-topbar__icon-btn" type="button" aria-label="Notifications">${icon('bell', { size: 22 })}</button>${avatar('XP', { size: 36, tone: 'purple' })}</div>
               </div>
             </div>`)}`;
   return docsSection('navigation', '05 · Navigation', 'Navigation', 'Tabs, breadcrumbs, pagination, steps, progress indicators, accordions and both navigation bars used by the app shell.', body);
@@ -614,7 +614,7 @@ export function componentsDoc() {
         <div class="docs-hero">
           <span class="docs-hero__eyebrow">${icon('grid', { size: 14 })} Library · 11 groups</span>
           <h1>Components</h1>
-          <p>Every component from the Figma “01. Components” page, rebuilt as clean HTML, CSS custom properties and small vanilla-JS hooks. Click, type and toggle — everything on this page is live.</p>
+          <p>All eleven component groups from the design system, implemented with semantic HTML, CSS custom properties and small vanilla JavaScript hooks. Every example on this page is interactive — open a menu, switch a tab, submit a form state.</p>
           <div class="docs-hero__actions">
             <a class="spui-btn spui-btn--md spui-btn--icon" href="../pages/dashboard.html">${icon('monitor', { size: 18 })}<span>Open a live page</span></a>
             <a class="spui-btn spui-btn--white spui-btn--md spui-btn--icon" href="getting-started.html">${icon('book', { size: 18 })}<span>How to use it</span></a>

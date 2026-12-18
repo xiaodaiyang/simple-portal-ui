@@ -49,7 +49,6 @@ export function docsPage({ title, slug = '', description = '', content = '', scr
 <body>
   <header class="docs-topbar">
     <a class="docs-topbar__brand" href="index.html">
-      <span class="spui-brand-mark">${icon('sparkles', { size: 20 })}</span>
       <span>Simple Portal UI</span>
     </a>
     <nav class="docs-topbar__links" aria-label="Documentation">

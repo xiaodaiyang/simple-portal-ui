@@ -129,7 +129,6 @@ export function topbar({ prefix = '', searchPlaceholder = 'Search...', brandHref
   return `<header class="spui-topbar">
     <button class="spui-topbar__icon-btn spui-topbar__toggle" type="button" data-spui-sidebar-toggle aria-label="Toggle navigation">${icon('menu')}</button>
     <a class="spui-topbar__brand" href="${brandHref || prefix + 'dashboard.html'}">
-      <span class="spui-brand-mark">${icon('sparkles', { size: 20 })}</span>
       <span>Simple Portal</span>
     </a>
     <label class="spui-topbar__search">
@@ -219,7 +218,6 @@ export function authPage({ title, card = '', prefix = '../', scripts = [] }) {
 <body class="spui-auth-body">
   <main class="spui-auth">
     <a class="spui-auth__brand" href="${prefix}docs/index.html">
-      <span class="spui-brand-mark">${icon('sparkles', { size: 20 })}</span>
       <span>Simple Portal</span>
     </a>
     ${card}

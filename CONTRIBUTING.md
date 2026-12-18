@@ -37,7 +37,7 @@ git status         # dist/ docs/ pages/ 的生成物需要一起提交
 | 文档模板 | `tools/docs/*.mjs` |
 | 共享布局、导航、头像、缩略图等模板工具 | `tools/lib.mjs` |
 
-> ⚠️ `dist/`、`docs/`、`pages/`、`index.html` 都是构建产物。**不要直接手改**，改 `src/` 或 `tools/` 后执行 `npm run build`。
+> 注意：`dist/`、`docs/`、`pages/`、`index.html` 都是构建产物。**不要直接手改**，请修改 `src/` 或 `tools/` 后执行 `npm run build`。
 
 ## 代码约定 · Conventions
 
