@@ -246,7 +246,7 @@ gsap.fromTo('.spui-stat', { autoAlpha: 0, y: 24 },
             <span class="spui-tag">GSAP 3.15.1 · Standard no-charge license</span>
             <span class="spui-tag spui-tag--warning">+448 kB gzip vs zero-dependency chart runtime</span>
           </div>
-          <p class="spui-body-sm spui-text-muted spui-mt-4">Bundle sizes from the production build of the showcase: JavaScript 447.5 kB gzip (G2 + GSAP) and CSS 16.4 kB gzip. The default kit keeps charts at roughly 8 kB gzip with no third-party code — choose per project.</p>`)}
+          <p class="spui-body-sm spui-text-muted spui-mt-4">Bundle sizes from the production build of the showcase: JavaScript 447.5 kB gzip (G2 + GSAP) and CSS 16.4 kB gzip. The default kit keeps its chart runtime at roughly 4.7 kB gzip with no third-party code — choose per project.</p>`)}
 `;
   return docsPage({ title: 'Framework Bindings', slug: 'frameworks', description: 'Vue 3, React and Svelte bindings for Simple Portal UI — shared tokens, typed components and interactive examples.', content });
 }
